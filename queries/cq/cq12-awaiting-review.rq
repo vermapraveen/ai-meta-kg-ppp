@@ -1,0 +1,7 @@
+# CQ12: Which knowledge entities are still awaiting human review?
+SELECT ?id ?status ?draftedBy
+WHERE {
+  ?e a/rdfs:subClassOf* mkg:KnowledgeEntity ; mkg:id ?id ; mkg:reviewStatus ?status ; mkg:draftedBy ?draftedBy .
+  FILTER (?status != "approved")
+}
+ORDER BY ?id

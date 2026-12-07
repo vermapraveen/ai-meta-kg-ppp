@@ -1,0 +1,8 @@
+# CQ10: Which metrics measure a given quality attribute?
+SELECT ?id ?unit ?direction
+WHERE {
+  ?m a mkg:Metric ; mkg:measures {{quality}} ; mkg:id ?id .
+  OPTIONAL { ?m mkg:unit ?unit }
+  OPTIONAL { ?m mkg:direction ?direction }
+}
+ORDER BY ?id

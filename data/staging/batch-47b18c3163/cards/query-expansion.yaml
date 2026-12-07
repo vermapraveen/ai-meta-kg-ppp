@@ -1,0 +1,68 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: query-expansion
+type: Technique
+label: Query expansion
+aliases:
+  - query term expansion
+  - semantic query expansion
+definition: The technique of augmenting a user's original query with semantically related terms or paraphrases so that the retrieval system can match a broader set of relevant documents while striving to keep precision acceptable.
+classification_rationale: Query expansion is an active method applied during the retrieval pipeline to modify input queries; it is therefore a Technique rather than a static artifact. A borderline alternative would be to view it as a Process, but its primary purpose is to provide a repeatable method for improving recall.
+domains:
+  - search
+  - retrieval
+  - query-and-ranking
+  - semantic-technologies
+  - rag
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - optimize
+context: Often used when the user's vocabulary differs from that of the document collection, such as synonyms, acronyms, or domain‑specific jargon. It can be applied as a preprocessing step before lexical or dense retrieval, or as part of a multi‑stage retrieval cascade.
+forces:
+  - Recall versus precision – expanding terms improves coverage but may introduce noise.
+  - Latency versus coverage – generating expansions adds computational cost that can affect response time.
+when_not_to_use:
+  - strict-latency-budget
+  - access-controlled-content
+  - repeated-similar-queries
+failure_modes:
+  - Expansion adds ambiguous terms, causing a drop in precision.
+  - Over‑expansion leads to query drift, retrieving off‑topic documents.
+  - Generated paraphrases exceed token limits, causing downstream errors.
+worked_example: A user searches for "heart attack". The system expands the query to include "myocardial infarction", "cardiac arrest", and "coronary thrombosis" before running BM25, resulting in higher recall of relevant medical articles.
+counter_example: A query for "Apple" (the company) is expanded with fruit‑related terms like "banana" and "orange"; the added terms cause the engine to retrieve grocery pages, reducing relevance for the intended corporate information need.
+misconceptions:
+  - Expanding every query always improves results.
+  - Synonym lists alone are sufficient; contextual paraphrases are unnecessary.
+self_test_question: When would you choose to disable query expansion in a real‑time search service?
+relations:
+  alternative_to:
+    - query-rewriting
+  complements:
+    - entity-linking-for-query-and-ranking
+  conflicts_with:
+    - latency
+  depends_on:
+    - semantic-search
+prerequisites:
+  - semantic-search
+  - lexical-search
+distinguished_from:
+  - entity: query-rewriting
+    criterion: Query rewriting transforms the original wording while preserving meaning, whereas query expansion adds extra terms alongside the original query to broaden retrieval.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::expansion'
+    - 'dropped unresolved references: relation implemented_by'
+    - 'pruned references: addresses -> bm25, addresses -> dense-retrieval, addresses -> semantic-search'

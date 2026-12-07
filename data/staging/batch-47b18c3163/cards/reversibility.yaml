@@ -1,0 +1,75 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: reversibility
+type: Principle
+label: Reversibility
+aliases:
+  - Undoability
+  - Rollback Capability
+definition: A design principle that ensures every observable system action can be safely undone or rolled back to a prior consistent state without loss of integrity.
+classification_rationale: Fits the Principle meta‑class because it prescribes a high‑level constraint on system behavior rather than describing a concrete technique; a borderline alternative would be a Pattern (e.g., Command pattern) that implements reversibility, but the principle itself is broader.
+domains:
+  - governance
+  - testing
+  - observability
+  - quality
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Reversibility is relevant for any AI‑enhanced retrieval or generation pipeline that mutates state—such as indexing updates, user‑driven relevance feedback, or context augmentation—where mistakes or changing requirements must be mitigated.
+forces:
+  - Safety and auditability demand the ability to revert erroneous actions.
+  - Performance and latency pressures discourage extra bookkeeping for rollback.
+when_not_to_use:
+  - Systems that operate on immutable data stores where rollback is impossible.
+  - Ultra‑low‑latency scenarios where snapshot overhead exceeds latency budget.
+failure_modes:
+  - Rollback operation fails, leaving the system in a corrupted state.
+  - Partial reversal causes divergence between cached and authoritative data.
+  - Automated undo triggers cascade deletions that violate referential integrity.
+worked_example: A multi‑stage retrieval pipeline stores each reranking result in a versioned cache. When a user flags the top‑k results as irrelevant, the system rolls back to the previous cache version, re‑applies a different ranking model, and presents the new list without persisting the bad rerank.
+counter_example: A chatbot that immediately deletes the conversation transcript after responding, with no backup; if the user later requests the transcript, the system cannot recover it.
+misconceptions:
+  - Reversibility means the system must keep every historic state forever.
+  - Undo capability eliminates the need for testing, because mistakes can always be fixed later.
+self_test_question: Which of the following best illustrates reversibility in a retrieval‑augmented generation system? A) Overwriting the original index without backup. B) Storing each query‑response pair in a versioned log that can be restored on error.
+statement: A reversible system can always restore its exact prior state after any operation.
+rationale: 'The statement captures the core promise of reversibility: the ability to return to a known good state without data loss or inconsistency.'
+tensions:
+  - Granularity of snapshots vs. storage cost
+  - User‑perceived latency vs. time needed to checkpoint state
+relations:
+  motivates:
+    - fail-closed
+    - idempotency-by-design
+  requires:
+    - traceability
+    - observability-by-default
+  applicable_when:
+    - frequently-changing-corpus
+    - access-controlled-content
+prerequisites:
+  - traceability
+  - observability-by-default
+  - fail-closed
+distinguished_from:
+  - entity: determinism
+    criterion: Determinism ensures identical inputs produce identical outputs; reversibility focuses on undoing an effect after it has occurred, regardless of output repeatability.
+  - entity: idempotency-by-design
+    criterion: Idempotency guarantees that repeating the same request does not change system state, while reversibility permits a separate operation that actively restores a previous state.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::reversibility'
+    - 'dropped unresolved references: relation contrindicated_when'
+    - 'pruned references: addresses -> reliability'

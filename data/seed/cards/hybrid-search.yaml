@@ -1,0 +1,70 @@
+id: hybrid-search
+type: DesignPattern
+label: Hybrid search
+aliases: [Hybrid retrieval, Lexical-plus-dense retrieval]
+definition: >
+  Run a lexical retriever and a dense retriever over the same corpus and fuse their ranked lists into one ranking,
+  so that each compensates for the other's characteristic misses.
+classification_rationale: >
+  A named, implementation-agnostic solution to a recurring problem (no single retriever handles both exact terms and
+  paraphrase) with identifiable forces and variants (score fusion, rank fusion); not a single algorithm.
+domains: [search, retrieval]
+lifecycle: [design, implement, optimize]
+sources: [cormack-2009-rrf, thakur-2021-beir]
+prerequisites: [bm25, dense-retrieval]
+problem: Lexical retrieval misses paraphrases; dense retrieval misses rare identifiers and out-of-domain terminology.
+solution: >
+  Retrieve top-N candidates from each retriever independently, then fuse - e.g. Reciprocal Rank Fusion,
+  score(d) = sum over lists of 1 / (k + rank(d)), with k = 60 - and return the fused top-K.
+resulting_context: >
+  Two indexes to build, version and keep in sync; a fusion parameter to choose; recall that is usually at least as
+  good as the better single retriever on mixed query sets.
+consequences:
+  - Two indexes and two query paths to operate and monitor.
+  - Fusion by rank avoids calibrating incompatible score scales; fusion by score needs normalization.
+tradeoffs:
+  - Recall versus latency and infrastructure cost (two retrievers per query, parallelizable).
+  - Robustness across query types versus peak performance on any single type.
+context: Search or RAG over corpora with both natural-language paraphrase and exact identifiers.
+forces:
+  - Users mix query styles; no single retriever wins on all of them.
+  - Every extra retriever adds latency, cost and operational surface.
+  - Score scales of BM25 and cosine similarity are not comparable.
+when_not_to_use:
+  - Query logs show one retriever dominates on every slice and the other adds latency without recall.
+  - Extremely tight latency budgets where even parallel retrieval does not fit.
+failure_modes:
+  - Naive score addition lets one retriever's scale dominate.
+  - The two indexes drift (documents deleted from one but not the other).
+worked_example: >
+  The slice experiment fuses BM25 top-100 and dense top-100 with RRF (k=60) and compares Recall@10 and p95 latency against each alone.
+counter_example: >
+  Adding a second retriever to a product-code lookup service where BM25 already reaches Recall@10 of 0.99.
+misconceptions:
+  - Hybrid always beats both components - it can underperform the stronger one when the weaker one adds noise.
+  - Hybrid search means a vector database feature flag.
+self_test_question: >
+  Why does Reciprocal Rank Fusion not need BM25 and cosine scores to be on the same scale?
+relations:
+  requires: [lexical-search, dense-retrieval]
+  complements: [cross-encoder-reranking]
+assertions:
+  - id: hybrid-search-improves-accuracy
+    predicate: mayImprove
+    object: accuracy
+    metric: recall-at-k
+    conditions: [rare-identifier-queries, vocabulary-mismatch]
+    rationale: Each retriever recovers documents the other misses on mixed query sets.
+    evidence:
+      - {source: cormack-2009-rrf, locator: "to locate: fusion vs best single run results", stance: supports}
+  - id: hybrid-search-degrades-latency
+    predicate: mayDegrade
+    object: latency
+    metric: p95-latency
+    conditions: [cpu-only-inference]
+    rationale: The query path includes both retrievers plus fusion; the dense encoder dominates on CPU unless run in parallel.
+evidence_status: source-cited
+implementation_maturity: tested
+drafted_by: agent
+created: 2026-11-30
+review: {status: proposed}

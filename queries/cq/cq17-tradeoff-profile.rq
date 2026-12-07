@@ -1,0 +1,9 @@
+# CQ17: What does a given entity possibly improve and possibly degrade?
+SELECT ?effect ?id ?metric
+WHERE {
+  ?a a mkg:Assertion ; mkg:assertionSubject {{target}} ; mkg:assertionPredicate ?p ; mkg:assertionObject ?q .
+  VALUES (?p ?effect) { (mkg:mayImprove "mayImprove") (mkg:mayDegrade "mayDegrade") }
+  ?q mkg:id ?id .
+  OPTIONAL { ?a mkg:measuredWith/mkg:id ?metric }
+}
+ORDER BY ?effect ?id

@@ -1,0 +1,11 @@
+# CQ07: Which architectures are not contraindicated under the given conditions?
+# Open world: "not contraindicated" means no recorded contraindication, not proven suitability.
+SELECT ?id
+WHERE {
+  ?arch a mkg:Architecture ; mkg:id ?id .
+  FILTER NOT EXISTS {
+    VALUES ?condition { {{conditions}} }
+    ?arch mkg:contraindicatedWhen ?condition .
+  }
+}
+ORDER BY ?id

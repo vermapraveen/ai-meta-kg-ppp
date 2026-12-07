@@ -1,0 +1,7 @@
+# CQ13: Which principles motivate which entities?
+SELECT ?id ?motivates
+WHERE {
+  ?p a mkg:Principle ; mkg:id ?id ; mkg:motivates ?x .
+  ?x mkg:id ?motivates .
+}
+ORDER BY ?id ?motivates

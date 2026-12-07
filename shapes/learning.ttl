@@ -1,0 +1,28 @@
+@prefix mkg: <https://ai-mkg.example.org/ontology#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix shp: <https://ai-mkg.example.org/shapes#> .
+
+# Learning fields (spec §3.5): required on every knowledge entity.
+
+shp:LearningShape a sh:NodeShape ;
+    sh:targetClass mkg:KnowledgeEntity ;
+    sh:property
+        [ sh:path mkg:context ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:forces ; sh:minCount 2 ; sh:message "Forces are competing pressures: name at least two" ] ,
+        [ sh:path mkg:whenNotToUse ; sh:minCount 1 ] ,
+        [ sh:path mkg:failureModes ; sh:minCount 1 ] ,
+        [ sh:path mkg:workedExample ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:counterExample ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:misconceptions ; sh:minCount 1 ] ,
+        [ sh:path mkg:selfTestQuestion ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+# Warning only: not every entity has a well-known near-neighbour.
+shp:DistinctionCoverageShape a sh:NodeShape ;
+    sh:targetClass mkg:KnowledgeEntity ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "No 'distinguished from' entry: which near-neighbour is this most often confused with?" ;
+        sh:prefixes shp:prefixes ;
+        sh:select "SELECT $this WHERE { FILTER NOT EXISTS { ?d mkg:between $this } }" ;
+    ] .

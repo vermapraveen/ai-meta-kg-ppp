@@ -1,0 +1,78 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: separation-of-retrieval-and-generation
+type: Principle
+label: Separation of Retrieval and Generation
+aliases:
+  - Decoupled Retrieval and Generation
+  - Separate Retrieval from Generation
+definition: A design principle that recommends implementing the document‑retrieval component and the text‑generation component as independent, loosely‑coupled modules, allowing each to be scaled, replaced, and evaluated without requiring changes to the other.
+classification_rationale: The concept describes a high‑level architectural guideline rather than a concrete technique; it belongs to the Principle meta‑class. A borderline alternative would be an Architecture Pattern, but the focus on “guideline” and “why we do it” fits the Principle framing.
+domains:
+  - retrieval
+  - rag
+  - llm
+  - integration
+  - performance
+  - quality
+  - governance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Applied when building Retrieval‑Augmented Generation (RAG) pipelines, chat‑bots, or any system where an LLM must be grounded in external knowledge.
+forces:
+  - Latency pressure versus the flexibility to swap retrieval models
+  - Maintainability pressure versus the desire for end‑to‑end optimisation
+when_not_to_use:
+  - When token‑level retrieval integration is required, e.g., models that attend directly to retrieved embeddings inside the same transformer.
+  - In ultra‑rapid prototypes where the overhead of separate services outweighs benefits.
+failure_modes:
+  - Orchestration latency spikes because the retrieval service adds network round‑trips.
+  - Tight coupling re‑introduced via shared mutable state, eroding the intended modularity.
+  - Grounding gaps when the retrieval component is not synchronised with generation updates, leading to stale or inconsistent facts.
+worked_example: A search service (BM25 or dense retrieval) exposes a REST endpoint that returns the top‑k passages for a query. A separate LLM service receives those passages, formats them into a prompt, and generates the answer. The retrieval backend can be swapped from lexical to vector search without touching the generation code, and each component can be monitored independently.
+counter_example: A monolithic model that internally concatenates the query with an index and generates output in one forward pass, offering no external retrieval API or distinct generation module. Changes to the indexing strategy require retraining the whole model, violating the principle.
+misconceptions:
+  - Separate components automatically guarantee higher accuracy.
+  - Decoupling eliminates all latency concerns.
+  - The principle mandates a specific retrieval technique (e.g., only dense retrieval).
+self_test_question: Why does separating retrieval from generation improve observability, and what trade‑off does it introduce regarding end‑to‑end latency?
+statement: Separating retrieval and generation improves maintainability and observability without sacrificing grounding quality.
+rationale: Independent modules can be versioned, scaled, and instrumented separately, making it easier to detect failures (e.g., retrieval misses) and replace components as technology evolves.
+tensions:
+  - Observability vs. Latency
+  - Modularity vs. End‑to‑end performance optimisation
+  - Flexibility vs. Simplicity of deployment
+relations:
+  motivates:
+    - ground-before-generate
+  addresses:
+    - hallucination
+  complements:
+    - modular-rag
+  conflicts_with:
+    - agent-overengineering
+prerequisites:
+  - modular-rag
+  - dense-retrieval
+  - ground-before-generate
+distinguished_from:
+  - entity: separation-of-policy-and-mechanism
+    criterion: While both advocate decoupling, separation of retrieval and generation focuses on the data‑flow between knowledge sources and the LLM output, whereas separation of policy and mechanism concerns how access rules are enforced independently of the underlying mechanisms.
+  - entity: agentic-rag
+    criterion: Agentic RAG emphasizes autonomous planning and tool use, often tightly coupling retrieval actions with the agent’s reasoning loop, whereas the principle of separation of retrieval and generation preserves a clear boundary between the search service and the language model.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::separation of retrieval and generation'

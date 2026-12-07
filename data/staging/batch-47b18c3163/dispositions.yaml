@@ -1,0 +1,282 @@
+dispositions:
+  Anti-patterns::LLM everywhere:
+    canonical_id: llm-everywhere
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Anti-patterns::agent overengineering:
+    canonical_id: agent-overengineering
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Anti-patterns::benchmark overfitting:
+    canonical_id: benchmark-overfitting
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Anti-patterns::blind LLM trust:
+    canonical_id: blind-llm-trust
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Anti-patterns::evaluation by intuition:
+    canonical_id: evaluation-by-intuition
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Anti-patterns::infinite loops:
+    canonical_id: infinite-loops
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Anti-patterns::premature vectorization:
+    canonical_id: premature-vectorization
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Anti-patterns::semantic overengineering:
+    canonical_id: semantic-overengineering
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Anti-patterns::silent failure:
+    canonical_id: silent-failure
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Anti-patterns::unbounded tools:
+    canonical_id: unbounded-tools
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::defense in depth:
+    canonical_id: defense-in-depth
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::determinism where possible / probabilism where needed:
+    canonical_id: determinism
+    disposition: mapped
+    note: 'alias proposed by batch-47b18c3163: The existing entity “determinism” already captures the core concept;
+      the added nuance about probabilism is a complementary guideline rather than a separate concept.'
+  Principles::evidence over intuition:
+    canonical_id: evidence-over-intuition
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::explicit over implicit context:
+    canonical_id: explicit-over-implicit-context
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::fail closed:
+    canonical_id: fail-closed
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::graceful degradation:
+    canonical_id: graceful-degradation
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::human accountability for consequential decisions:
+    canonical_id: human-accountability-for-consequential-decisions
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::idempotency by design:
+    canonical_id: idempotency-by-design
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::least context:
+    canonical_id: least-context
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::observability by default:
+    canonical_id: observability-by-default
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::provider independence:
+    canonical_id: provider-independence
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::reversibility:
+    canonical_id: reversibility
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::separation of policy and mechanism:
+    canonical_id: separation-of-policy-and-mechanism
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::separation of retrieval and generation:
+    canonical_id: separation-of-retrieval-and-generation
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::simplest sufficient solution:
+    canonical_id: simplest-sufficient-solution
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Principles::single source of truth for semantics:
+    canonical_id: single-source-of-truth-for-semantics
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::completeness:
+    canonical_id: completeness
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::consistency:
+    canonical_id: consistency
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::controllability:
+    canonical_id: controllability
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::explainability:
+    canonical_id: explainability
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::freshness:
+    canonical_id: freshness
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::interoperability:
+    canonical_id: interoperability
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::privacy:
+    canonical_id: privacy
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::relevance:
+    canonical_id: relevance
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::reliability:
+    canonical_id: reliability
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::reproducibility:
+    canonical_id: reproducibility
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::robustness:
+    canonical_id: robustness
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::scalability:
+    canonical_id: scalability
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::security:
+    canonical_id: security
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Quality::traceability:
+    canonical_id: traceability
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::HyDE:
+    canonical_id: hyde-hypothetical-document-embedding
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::business rule boosting:
+    canonical_id: business-rule-boosting
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::clarification:
+    canonical_id: clarification
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::decomposition:
+    canonical_id: query-decomposition
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::disambiguation:
+    canonical_id: query-disambiguation
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::entity linking:
+    canonical_id: entity-linking-for-query-and-ranking
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::expansion:
+    canonical_id: query-expansion
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::intent classification:
+    canonical_id: intent-classification-for-query-and-ranking
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::learning to rank:
+    canonical_id: learning-to-rank
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::reciprocal rank fusion:
+    canonical_id: reciprocal-rank-fusion
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::routing:
+    canonical_id: query-routing
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::semantic query planning:
+    canonical_id: semantic-query-planning
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Query and ranking::signal/context/freshness/diversity/confidence ranking:
+    canonical_id: multi-signal-contextual-ranking
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  RAG::Self-RAG:
+    canonical_id: self-rag
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  RAG::advanced:
+    canonical_id: advanced-rag
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  RAG::agentic:
+    canonical_id: agentic-rag
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  RAG::modular:
+    canonical_id: modular-rag
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  RAG::naive:
+    canonical_id: naive-rag
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::adaptive:
+    canonical_id: adaptive-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::corrective retrieval:
+    canonical_id: corrective-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::cross-domain:
+    canonical_id: cross-domain-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::diversity-aware:
+    canonical_id: diversity-aware-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::hierarchical:
+    canonical_id: hierarchical-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::iterative:
+    canonical_id: iterative-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::metadata-filtered:
+    canonical_id: metadata-filtered-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::multi-hop:
+    canonical_id: multi-hop-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::multi-stage:
+    canonical_id: multi-stage-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::parent-child:
+    canonical_id: parent-child-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::sparse:
+    canonical_id: sparse-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163
+  Retrieval::temporal:
+    canonical_id: temporal-retrieval
+    disposition: mapped
+    note: new entity drafted by batch-47b18c3163

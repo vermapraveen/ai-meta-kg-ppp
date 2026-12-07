@@ -1,0 +1,71 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: silent-failure
+type: AntiPattern
+label: Silent Failure
+aliases:
+  - Unreported Failure
+  - Hidden Error
+definition: A situation where a system component encounters an error but does not emit logs, metrics, or alerts, making the failure invisible to operators and difficult to diagnose.
+classification_rationale: It is an anti‑pattern because it undermines observability and reliability; a borderline alternative would be a fail‑closed design, which at least guarantees a safe system state even without explicit reporting.
+domains:
+  - observability
+  - testing
+  - governance
+  - performance
+lifecycle:
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Occurs in AI‑augmented retrieval pipelines, LLM‑driven agents, and any production service that relies on implicit error handling without explicit instrumentation.
+forces:
+  - Desire for minimal instrumentation to reduce overhead
+  - Need for high availability that discourages disruptive alerts
+when_not_to_use:
+  - Safety‑critical workloads where silent degradation can cause harm
+  - Regulated environments that require audit trails
+failure_modes:
+  - Degraded answer quality goes unnoticed
+  - Resource leaks accumulate until system crash
+  - User trust erodes due to unexplained inconsistencies
+worked_example: A RAG service fails to retrieve relevant documents due to a mis‑indexed vector; the retrieval layer returns an empty set but does not log the event, so the downstream LLM produces a hallucinated answer and the issue remains hidden until a user reports it.
+counter_example: A monitoring stack that captures every retrieval exception, tags it with the query ID, and raises an alert; the failure is visible and can be acted upon immediately.
+misconceptions:
+  - Silence is acceptable if the system still returns a response
+  - Logging every minor error will overwhelm operators and should be avoided
+self_test_question: What observable symptom would indicate that a silent failure is occurring in a retrieval‑augmented generation pipeline?
+apparent_benefit: Reduces immediate alert noise and appears to simplify the codebase.
+consequences:
+  - Root‑cause analysis becomes time‑consuming
+  - System reliability metrics become inaccurate
+  - Potential compliance violations due to missing audit records
+symptoms:
+  - Unexpected drops in relevance or accuracy without corresponding error logs
+  - Increasing latency spikes without explicit error messages
+  - User complaints about inconsistent outputs that cannot be reproduced
+refactored_solution: Introduce structured observability (e.g., use Observability‑by‑Default) that automatically emits contextual metrics and traces for every retrieval call, and ensure failures are mapped to explicit alerts or fail‑closed fallbacks.
+relations:
+  conflicts_with:
+    - observability-by-default
+    - fail-closed
+  requires:
+    - traceability
+prerequisites:
+  - observability-by-default
+  - traceability
+distinguished_from:
+  - entity: blind-llm-trust
+    criterion: Blind LLM Trust assumes the model is always correct, whereas Silent Failure describes missing system‑level signals that hide when the model output is actually incorrect.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Anti-patterns::silent failure'
+    - 'pruned references: addresses -> observability-by-default'

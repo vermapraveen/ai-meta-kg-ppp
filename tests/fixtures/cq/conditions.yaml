@@ -1,0 +1,5 @@
+conditions:
+  - {id: cond-strict-latency, label: Strict latency budget}
+  - {id: cond-frequent-updates, label: Corpus changes frequently}
+  - {id: cond-needs-citations, label: Answers must cite sources}
+  - {id: cond-rare-identifiers, label: Queries contain rare identifiers}

@@ -1,0 +1,9 @@
+# CQ14: Which entities directly specialize, or are variants of, a given entity?
+SELECT ?id ?relation
+WHERE {
+  { ?x mkg:specializes {{target}} . BIND("specializes" AS ?relation) }
+  UNION
+  { ?x mkg:variantOf {{target}} . BIND("variantOf" AS ?relation) }
+  ?x mkg:id ?id .
+}
+ORDER BY ?id

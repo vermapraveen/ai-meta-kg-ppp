@@ -1,0 +1,51 @@
+id: measure-before-optimizing
+type: Principle
+label: Measure before optimizing
+aliases: [Measure first, No optimization without measurement]
+definition: >
+  Establish a baseline measurement of the quality attribute you want to change, with a metric and a
+  dataset you trust, before changing the system to improve it.
+classification_rationale: >
+  Normative and technology-agnostic ("do not optimize what you have not measured"); it cannot be implemented
+  directly but motivates metrics, baselines and evaluation practices.
+domains: [research, testing]
+lifecycle: [validate, optimize, research]
+statement: Do not change a system to improve a quality attribute until you can measure that attribute on a baseline.
+rationale: >
+  Intuition about where quality or latency is lost is frequently wrong; without a baseline you cannot tell
+  whether a change helped, hurt, or merely moved the problem, and you cannot detect regressions later.
+tensions:
+  - Bias for action - measurement infrastructure delays the first improvement.
+  - Simplest sufficient solution - a heavy benchmark can be more complex than the change it evaluates.
+context: Any change intended to improve retrieval quality, latency, cost or groundedness of an AI system.
+forces:
+  - Building a trustworthy evaluation set takes time and domain expertise.
+  - Stakeholders want visible improvements quickly.
+  - Metrics are proxies; optimizing a proxy can diverge from user value.
+  - Measurement itself costs compute and money (e.g. repeated latency runs, LLM-judge calls).
+when_not_to_use:
+  - Throwaway prototypes whose only purpose is to discover whether an idea is feasible at all.
+  - Fixes for unambiguous defects (a crash, a security hole) where any change is better than none.
+failure_modes:
+  - Measuring what is easy (mean latency) instead of what matters (tail latency, task success).
+  - Baseline measured on a different dataset or hardware than the candidate, making the comparison invalid.
+  - A single run treated as a measurement; variance never estimated.
+worked_example: >
+  Before adding a cross-encoder reranker, record Recall@10 and p95 latency for the current hybrid retriever on a
+  fixed query set; after adding it, rerun the same harness and report both deltas with their run-to-run variance.
+counter_example: >
+  Adding semantic caching "because it will make the bot faster" without knowing what share of requests repeat
+  or where the latency actually goes (retrieval, generation, network).
+misconceptions:
+  - Measuring means building a large benchmark - a small, fixed, versioned set beats none.
+  - A metric improvement proves a user-facing improvement.
+self_test_question: >
+  You must cut chatbot latency. Name the two measurements you need before touching the code, and why the mean is not one of them.
+relations:
+  motivates: [recall-at-k, p95-latency, context-ablation-testing]
+sources: [knuth-1974]
+evidence_status: proposed
+implementation_maturity: documented
+drafted_by: agent
+created: 2026-11-30
+review: {status: proposed}

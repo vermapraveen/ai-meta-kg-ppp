@@ -1,0 +1,73 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: evidence-over-intuition
+type: Principle
+label: Evidence over Intuition
+aliases:
+  - Data‑driven decision making
+  - Empirical over gut
+definition: A guiding principle that mandates AI‑engineering design and operational choices be rooted in measured, reproducible data rather than untested gut feelings or anecdotal experience.
+classification_rationale: The statement prescribes a normative guideline for how decisions should be made, matching the definition of a Principle. A borderline alternative would be a Heuristic, but heuristics describe shortcuts, whereas this rule insists on systematic evidence.
+domains:
+  - foundations
+  - quality
+  - performance
+  - governance
+  - testing
+  - research
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: In retrieval, ranking, prompting, and orchestration of LLM‑powered pipelines, teams often rely on senior engineers' intuition. This principle reminds them that decisions should be justified by observable metrics such as relevance, latency, or cost before committing to a design.
+forces:
+  - Speed of delivery versus reliability of outcomes
+  - Cost savings versus long‑term maintainability
+  - Expert confidence versus data‑driven risk assessment
+when_not_to_use:
+  - During early‑stage brainstorming when no measurement infrastructure exists
+  - In domains with legally mandated design patterns that cannot be altered
+  - When data collection would violate privacy or compliance constraints
+failure_modes:
+  - Bias persists because decisions were made without consulting performance data
+  - Over‑optimizing to historical metrics leads to fragility under distribution shift
+  - Misinterpretation of noisy metrics causes premature abandonment of promising ideas
+worked_example: A team observed low relevance in a hybrid‑search prototype. Instead of trusting their intuition that a larger BM25 keyword weight would help, they ran an A/B test measuring Recall@K and latency. The data showed that increasing the lexical weight hurt latency without quality gains, so they reverted to the original balance and added a dense retriever, improving relevance by 12% while keeping latency under budget.
+counter_example: When launching a zero‑shot RAG system for a brand‑new regulatory domain, no labeled relevance data existed. The team had to rely on domain experts' intuition to craft initial prompts, because waiting for empirical evidence would delay the MVP indefinitely.
+misconceptions:
+  - More data automatically guarantees better decisions
+  - Intuition is inherently unscientific and should never be used
+  - Empirical evidence eliminates the need for expert judgment
+self_test_question: Before changing a ranking hyper‑parameter, what quantitative evidence should you gather, and how would you use it to decide whether to apply the change?
+statement: Prefer empirical evidence to intuition when making AI‑engineering decisions.
+rationale: Empirical evidence grounds choices in observable reality, reduces hidden biases, and provides a repeatable basis for iteration, whereas intuition can be inconsistent and untraceable.
+tensions:
+  - Speed vs. rigor
+  - Cost of measurement vs. perceived value of intuition
+  - Stakeholder confidence in expert opinion vs. confidence in metric trends
+relations:
+  motivates:
+    - measure-before-optimizing
+  conflicts_with:
+    - evaluation-by-intuition
+  requires:
+    - observability-by-default
+    - accuracy
+prerequisites:
+  - observability-by-default
+  - accuracy
+  - reliability
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::evidence over intuition'

@@ -1,0 +1,73 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: adaptive-retrieval
+type: Technique
+label: Adaptive Retrieval
+aliases:
+  - Dynamic Retrieval
+  - Query‑Sensitive Retrieval
+definition: A technique that changes the retrieval method or its parameters at run‑time based on characteristics of the incoming query or on feedback from earlier retrieval steps.
+classification_rationale: Fits the Technique meta‑class because it describes a concrete procedural approach rather than a principle or artifact; the borderline alternative would be a Strategy, but the focus is on the operational adjustment mechanism.
+domains:
+  - retrieval
+  - query-and-ranking
+  - semantic-technologies
+  - performance
+  - context
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Used when a single static retrieval method cannot satisfy all query types, such as when some queries are rare, ambiguous, or require different latency‑accuracy trade‑offs.
+forces:
+  - relevance vs latency
+  - precision vs recall
+  - cost vs performance
+when_not_to_use:
+  - strict‑latency‑budget scenarios where any extra decision overhead is unacceptable
+  - cpu‑only‑inference environments with limited compute headroom
+  - situations where the query distribution is homogeneous and a single method already meets requirements
+failure_modes:
+  - Mis‑classifying a query and selecting a sub‑optimal retrieval path, leading to lower relevance
+  - Frequent switching between methods causing thrashing and increased latency
+  - Feedback loops that reinforce a biased retrieval strategy over time
+worked_example: A user asks for a niche regulatory clause. The system first classifies the query as a rare‑identifier case, switches from BM25 to dense retrieval with a specialized legal embedding, and returns the correct clause, improving recall.
+counter_example: A financial‑trading chatbot must reply within 30 ms. Adaptive logic adds a classification step that pushes total latency to 45 ms, causing missed SLAs and making the technique unsuitable.
+misconceptions:
+  - Adaptive retrieval always improves accuracy regardless of overhead.
+  - It replaces the need for a well‑engineered index.
+self_test_question: 'Which condition most strongly argues against using adaptive retrieval: a strict latency budget or a frequently changing corpus?'
+relations:
+  alternative_to:
+    - bm25
+  complements:
+    - dense-retrieval
+  conflicts_with:
+    - latency
+  depends_on:
+    - intent-classification-for-query-and-ranking
+  variant_of:
+    - hierarchical-retrieval
+prerequisites:
+  - intent-classification-for-query-and-ranking
+  - dense-retrieval
+  - bm25
+distinguished_from:
+  - entity: hybrid-search
+    criterion: Hybrid search uses a fixed blend of lexical and dense methods for all queries, whereas adaptive retrieval chooses or re‑weights methods per individual query.
+  - entity: semantic-search
+    criterion: Semantic search applies a single semantic similarity model uniformly, while adaptive retrieval can switch between lexical, semantic, or hybrid models based on query signals.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::adaptive'
+    - 'pruned references: addresses -> hybrid-search'

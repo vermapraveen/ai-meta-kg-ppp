@@ -1,0 +1,70 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: least-context
+type: Principle
+label: Least Context
+aliases:
+  - Minimal Context
+  - Context Minimalism
+definition: A design principle that advises deliberately limiting the amount of contextual information a component receives, so that it can function correctly with the smallest, most essential input needed for the task.
+classification_rationale: It fits the Principle meta‑class because it prescribes a rule of thumb for system design rather than describing a concrete technique or artifact. An alternative classification could be a Strategy, but the focus is on a guiding norm rather than a step‑by‑step plan.
+domains:
+  - context
+  - retrieval
+  - query-and-ranking
+  - rag
+  - llm
+  - agents
+  - performance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Often applied when building retrieval or generation pipelines that must meet strict latency or privacy constraints, or when operating on devices with limited resources.
+forces:
+  - Latency and compute budget pressure
+  - Need for information completeness and relevance
+when_not_to_use:
+  - When the task intrinsically requires rich background (e.g., multi‑turn dialog)
+  - When disambiguation depends on session history or user profile
+  - When regulatory compliance demands full provenance of data
+failure_modes:
+  - Component returns irrelevant or low‑quality results because critical cues were omitted
+  - System hallucinates due to insufficient grounding information
+  - User experience degrades as follow‑up queries lack necessary context
+worked_example: A document‑ranking module receives only the current search query string, not the previous query list or user session data. Because the query is self‑contained (e.g., "latest Nvidia GPU release"), the module can still retrieve the correct set of documents without extra context, satisfying the latency budget.
+counter_example: A chatbot tasked with answering follow‑up questions like "What about the warranty?" after the user asked about a product. Providing only the last utterance without the earlier product details causes the model to miss the warranty information and generate an unrelated answer.
+misconceptions:
+  - Removing context always improves speed.
+  - Large models can infer any missing context, so explicit context is unnecessary.
+self_test_question: Why might applying Least Context to a multi‑turn retrieval system lead to a higher rate of irrelevant results?
+statement: Design components to operate with the least amount of context necessary for correct behavior.
+rationale: Limiting required context reduces coupling, improves latency, and simplifies testing, but only when the omitted information does not affect the decision logic.
+tensions:
+  - Speed vs. Accuracy
+  - Simplicity vs. Completeness
+relations:
+  motivates:
+    - context-compression
+prerequisites:
+  - explicit-over-implicit-context
+  - context-provenance
+distinguished_from:
+  - entity: simplest-sufficient-solution
+    criterion: Least Context focuses specifically on reducing input data size, whereas Simplest Sufficient Solution is about choosing the smallest overall system design that meets requirements.
+  - entity: least-privilege
+    criterion: Least Privilege restricts permissions granted to components, while Least Context restricts the amount of informational state passed to them.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::least context'

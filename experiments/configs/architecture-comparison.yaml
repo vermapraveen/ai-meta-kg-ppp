@@ -1,0 +1,17 @@
+# Phase 7 matched comparison of discovery architectures on experiments/fixtures/golden/discovery.yaml.
+# Same questions, same graph layer, same LLM and prompts for every LLM arm. Hypotheses are agent-drafted: edit BEFORE predicting.
+id: architecture-comparison
+title: "LLM-only vs RAG vs GraphRAG vs ontology-guided retrieval vs ontology-guided reasoning"
+kind: discovery-comparison
+llm: remote
+seed: 13
+repetitions: 1
+bootstrap: 1000
+arms: [llm-only, rag, graphrag, ontology-retrieval, ontology-reasoning]
+hypotheses:
+  - {id: A1, statement: "GraphRAG cites more of the expected entities than RAG.", metric: entity_recall, compare: [graphrag, rag], comparison: difference}
+  - {id: A2, statement: "Ontology-guided retrieval (SPARQL templates) cites more expected entities than GraphRAG.", metric: entity_recall, compare: [ontology-retrieval, graphrag], comparison: difference}
+  - {id: A3, statement: "RAG abstains correctly on unanswerable/adversarial questions more often than LLM-only.", metric: abstention_accuracy, compare: [rag, llm-only], comparison: difference}
+  - {id: A4, statement: "GraphRAG uses more tokens per question than RAG (ratio graphrag / rag).", metric: tokens, compare: [graphrag, rag], comparison: ratio}
+  - {id: A5, statement: "Ontology-guided reasoning (templates over the OWL RL closure) differs from ontology-guided retrieval on entity recall.", metric: entity_recall, compare: [ontology-reasoning, ontology-retrieval], comparison: difference}
+  - {id: A6, statement: "GraphRAG p95 latency is higher than ontology-guided retrieval (ratio).", metric: p95_ms, compare: [graphrag, ontology-retrieval], comparison: ratio}

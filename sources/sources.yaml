@@ -1,0 +1,308 @@
+# Reading list (spec §5). EVERY entry is a `lead`: a pointer recalled by the agent, NOT a verified citation.
+# To verify: locate the document, read the relevant passage, then set
+#   status: verified, locator: <DOI | ISBN | URL | arXiv id>, verified_by: <you>, verified_date: <date>
+# and correct any title/author/year errors you find. Approved assertions may only cite verified sources.
+sources:
+  - id: saltzer-schroeder-1975
+    type: ResearchPaper
+    status: lead
+    year: 1975
+    title: The Protection of Information in Computer Systems
+    authors:
+      - Jerome H. Saltzer
+      - Michael D. Schroeder
+  - id: knuth-1974
+    type: ResearchPaper
+    status: lead
+    year: 1974
+    title: Structured Programming with go to Statements
+    authors:
+      - Donald E. Knuth
+    notes: Commonly cited origin of "premature optimization is the root of all evil"; check the exact wording and context.
+  - id: iso-iec-25010
+    type: SpecificationDocument
+    status: lead
+    title: ISO/IEC 25010 Systems and software Quality Requirements and Evaluation (SQuaRE) - Product quality model
+    authors:
+      - ISO/IEC
+    notes: Check which edition (2011 or 2023) you cite.
+  - id: rashkin-2021-attribution
+    type: ResearchPaper
+    status: lead
+    year: 2021
+    title: Measuring Attribution in Natural Language Generation Models
+    authors:
+      - Hannah Rashkin
+      - et al.
+  - id: es-2023-ragas
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: 'RAGAS: Automated Evaluation of Retrieval Augmented Generation'
+    authors:
+      - Shahul Es
+      - et al.
+  - id: ji-2023-hallucination-survey
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: Survey of Hallucination in Natural Language Generation
+    authors:
+      - Ziwei Ji
+      - et al.
+    venue: ACM Computing Surveys
+  - id: evans-2003-ddd
+    type: Book
+    status: lead
+    year: 2003
+    title: 'Domain-Driven Design: Tackling Complexity in the Heart of Software'
+    authors:
+      - Eric Evans
+  - id: liu-2023-lost-in-the-middle
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: 'Lost in the Middle: How Language Models Use Long Contexts'
+    authors:
+      - Nelson F. Liu
+      - et al.
+  - id: manning-2008-iir
+    type: Book
+    status: lead
+    year: 2008
+    title: Introduction to Information Retrieval
+    authors:
+      - Christopher D. Manning
+      - Prabhakar Raghavan
+      - Hinrich Schütze
+  - id: robertson-zaragoza-2009
+    type: ResearchPaper
+    status: lead
+    year: 2009
+    title: 'The Probabilistic Relevance Framework: BM25 and Beyond'
+    authors:
+      - Stephen Robertson
+      - Hugo Zaragoza
+    venue: Foundations and Trends in Information Retrieval
+  - id: reimers-gurevych-2019-sbert
+    type: ResearchPaper
+    status: lead
+    year: 2019
+    title: 'Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks'
+    authors:
+      - Nils Reimers
+      - Iryna Gurevych
+  - id: karpukhin-2020-dpr
+    type: ResearchPaper
+    status: lead
+    year: 2020
+    title: Dense Passage Retrieval for Open-Domain Question Answering
+    authors:
+      - Vladimir Karpukhin
+      - et al.
+  - id: cormack-2009-rrf
+    type: ResearchPaper
+    status: lead
+    year: 2009
+    title: Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods
+    authors:
+      - Gordon V. Cormack
+      - Charles L. A. Clarke
+      - Stefan Büttcher
+  - id: thakur-2021-beir
+    type: ResearchPaper
+    status: lead
+    year: 2021
+    title: 'BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models'
+    authors:
+      - Nandan Thakur
+      - et al.
+  - id: nogueira-cho-2019
+    type: ResearchPaper
+    status: lead
+    year: 2019
+    title: Passage Re-ranking with BERT
+    authors:
+      - Rodrigo Nogueira
+      - Kyunghyun Cho
+  - id: ma-2023-query-rewriting
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: Query Rewriting for Retrieval-Augmented Large Language Models
+    authors:
+      - Xinbei Ma
+      - et al.
+  - id: gao-2022-hyde
+    type: ResearchPaper
+    status: lead
+    year: 2022
+    title: Precise Zero-Shot Dense Retrieval without Relevance Labels
+    authors:
+      - Luyu Gao
+      - et al.
+  - id: bang-2023-gptcache
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: 'GPTCache: An Open-Source Semantic Cache for LLM Applications'
+    authors:
+      - Fu Bang
+  - id: jiang-2023-llmlingua
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: 'LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models'
+    authors:
+      - Huiqiang Jiang
+      - et al.
+  - id: xu-2023-recomp
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: 'RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation'
+    authors:
+      - Fangyuan Xu
+      - et al.
+  - id: w3c-prov-o-2013
+    type: SpecificationDocument
+    status: lead
+    year: 2013
+    title: 'PROV-O: The PROV Ontology'
+    authors:
+      - W3C
+  - id: willard-louf-2023
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: Efficient Guided Generation for Large Language Models
+    authors:
+      - Brandon T. Willard
+      - Rémi Louf
+  - id: lewis-2020-rag
+    type: ResearchPaper
+    status: lead
+    year: 2020
+    title: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+    authors:
+      - Patrick Lewis
+      - et al.
+  - id: edge-2024-graphrag
+    type: ResearchPaper
+    status: lead
+    year: 2024
+    title: 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization'
+    authors:
+      - Darren Edge
+      - et al.
+  - id: dbt-semantic-layer-docs
+    type: Documentation
+    status: lead
+    title: dbt Semantic Layer documentation
+    authors:
+      - dbt Labs
+  - id: hogan-2021-knowledge-graphs
+    type: ResearchPaper
+    status: lead
+    year: 2021
+    title: Knowledge Graphs
+    authors:
+      - Aidan Hogan
+      - et al.
+    venue: ACM Computing Surveys
+  - id: w3c-owl2-overview-2012
+    type: SpecificationDocument
+    status: lead
+    year: 2012
+    title: OWL 2 Web Ontology Language Document Overview (Second Edition)
+    authors:
+      - W3C OWL Working Group
+  - id: w3c-owl2-profiles-2012
+    type: SpecificationDocument
+    status: lead
+    year: 2012
+    title: OWL 2 Web Ontology Language Profiles (Second Edition)
+    authors:
+      - W3C OWL Working Group
+  - id: w3c-shacl-2017
+    type: SpecificationDocument
+    status: lead
+    year: 2017
+    title: Shapes Constraint Language (SHACL)
+    authors:
+      - W3C RDF Data Shapes Working Group
+  - id: bitol-odcs
+    type: SpecificationDocument
+    status: lead
+    title: Open Data Contract Standard (ODCS)
+    authors:
+      - Bitol project
+  - id: wang-2023-plan-and-solve
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: 'Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models'
+    authors:
+      - Lei Wang
+      - et al.
+  - id: yao-2022-react
+    type: ResearchPaper
+    status: lead
+    year: 2022
+    title: 'ReAct: Synergizing Reasoning and Acting in Language Models'
+    authors:
+      - Shunyu Yao
+      - et al.
+  - id: schick-2023-toolformer
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: 'Toolformer: Language Models Can Teach Themselves to Use Tools'
+    authors:
+      - Timo Schick
+      - et al.
+  - id: patil-2023-gorilla
+    type: ResearchPaper
+    status: lead
+    year: 2023
+    title: 'Gorilla: Large Language Model Connected with Massive APIs'
+    authors:
+      - Shishir G. Patil
+      - et al.
+  - id: dean-barroso-2013
+    type: ResearchPaper
+    status: lead
+    year: 2013
+    title: The Tail at Scale
+    authors:
+      - Jeffrey Dean
+      - Luiz André Barroso
+    venue: Communications of the ACM
+  - id: chen-1998-metamorphic
+    type: ResearchPaper
+    status: lead
+    year: 1998
+    title: 'Metamorphic Testing: A New Approach for Generating Next Test Cases'
+    authors:
+      - T. Y. Chen
+      - S. C. Cheung
+      - S. M. Yiu
+    notes: Technical report; confirm institution and report number.
+  - id: segura-2016-metamorphic-survey
+    type: ResearchPaper
+    status: lead
+    year: 2016
+    title: A Survey on Metamorphic Testing
+    authors:
+      - Sergio Segura
+      - et al.
+    venue: IEEE Transactions on Software Engineering
+  - id: wadden-2020-scifact
+    type: ResearchPaper
+    status: lead
+    year: 2020
+    title: 'Fact or Fiction: Verifying Scientific Claims'
+    authors:
+      - David Wadden
+      - et al.
+    notes: Source of the SciFact dataset used in the slice experiment (via BEIR).

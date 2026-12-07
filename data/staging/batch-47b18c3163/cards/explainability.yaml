@@ -1,0 +1,69 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: explainability
+type: QualityAttribute
+label: Explainability
+aliases:
+  - interpretability
+definition: The extent to which a system can produce human‑readable reasons that justify its decisions, outputs, or behavior.
+classification_rationale: Explainability describes a non‑functional property of a system—how well its internal reasoning can be communicated—so it fits the QualityAttribute meta‑class. A borderline alternative would be Usability, but usability focuses on the ease of using the system, whereas explainability focuses on the clarity of its rationale.
+domains:
+  - foundations
+  - quality
+  - llm
+  - governance
+  - observability
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+context: Crucial for AI‑driven applications such as RAG chatbots, autonomous agents, or decision‑support tools where users need to trust and verify system outputs.
+forces:
+  - User trust and regulatory accountability demand clear rationales
+  - Performance constraints (latency, compute cost) push for minimal overhead
+when_not_to_use:
+  - strict‑latency‑budget
+  - cpu‑only‑inference
+  - rare‑identifier‑queries where explanations would add negligible value
+failure_modes:
+  - Spurious or misleading rationales that do not reflect true model reasoning
+  - Explanations that unintentionally expose sensitive or proprietary data
+  - Significant degradation of response time or resource usage due to explanation generation
+worked_example: A retrieval‑augmented generation system logs the retrieved documents for each answer and displays them as citations, allowing the user to see exactly which sources informed the response.
+counter_example: A black‑box LLM returns an answer without any source information, confidence scores, or reasoning steps, leaving the user unable to verify the result.
+misconceptions:
+  - More detailed explanations always mean the system is more accurate
+  - Explainability can be added after deployment without affecting the underlying model
+  - If a model is deterministic, it is automatically explainable
+self_test_question: Which trade‑off does increasing explainability typically introduce in latency‑sensitive AI services?
+relations:
+  complements:
+    - observability-by-default
+  conflicts_with:
+    - latency
+  depends_on:
+    - traceability
+  validated_by:
+    - metamorphic-testing
+prerequisites:
+  - traceability
+  - observability-by-default
+  - groundedness
+distinguished_from:
+  - entity: determinism
+    criterion: Explainability concerns why a decision was made, whereas determinism concerns whether the same inputs always produce the same outputs.
+  - entity: consistency
+    criterion: Explainability provides human‑readable reasons for outcomes; consistency ensures that similar inputs lead to similar outputs regardless of the explanation.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::explainability'
+    - 'pruned references: addresses -> groundedness, motivates -> human-accountability-for-consequential-decisions'

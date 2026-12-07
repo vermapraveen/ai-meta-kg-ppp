@@ -1,0 +1,71 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: self-rag
+type: Technique
+label: Self‑RAG
+aliases:
+  - Self‑Contained Retrieval‑Augmented Generation
+  - Self‑RAG
+definition: A technique where the language model performs retrieval, updates its internal knowledge store, and generates responses in a closed loop without invoking external search services.
+classification_rationale: Fits the Technique meta‑class because it prescribes a concrete procedural pattern for generation. It borders on a Architectural style (e.g., Modular RAG) but those focus on system decomposition rather than the iterative self‑retrieval loop.
+domains:
+  - rag
+  - llm
+  - agents
+  - integration
+  - performance
+  - governance
+  - semantic-technologies
+lifecycle:
+  - discover
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Self‑RAG is useful when the corpus evolves rapidly or when external retrieval APIs are unavailable, allowing the model to keep its own index fresh and contextually relevant.
+forces:
+  - need for up‑to‑date internal knowledge vs. latency constraints
+  - desire for autonomy vs. limited compute resources
+when_not_to_use:
+  - strict‑latency‑budget
+  - cpu‑only‑inference
+  - access‑controlled‑content that cannot be stored internally
+failure_modes:
+  - knowledge drift when internal index is not refreshed
+  - infinite‑loop retrieval if update criteria are mis‑specified
+  - hallucination due to stale or corrupted internal store
+worked_example: A customer‑support bot receives a query about a newly released product. It first retrieves relevant internal documents, updates its vector store with the new product spec, and then generates an answer, all without calling an external search endpoint.
+counter_example: A chatbot that calls a third‑party search API for every user query, never storing the results locally, is a conventional RAG pipeline, not Self‑RAG.
+misconceptions:
+  - Self‑RAG eliminates all retrieval latency – it merely shifts latency to internal index updates.
+  - Self‑RAG guarantees perfect factuality – it still depends on the quality of the retrieved documents.
+self_test_question: Which condition most strongly suggests using Self‑RAG instead of a standard external RAG pipeline?
+relations:
+  implements:
+    - iterative-retrieval
+  depends_on:
+    - adaptive-retrieval
+    - ground-before-generate
+  alternative_to:
+    - advanced-rag
+prerequisites:
+  - iterative-retrieval
+  - adaptive-retrieval
+  - ground-before-generate
+distinguished_from:
+  - entity: modular-rag
+    criterion: Modular RAG emphasizes separating retrieval and generation components; Self‑RAG tightly couples them into a self‑updating loop.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: RAG::Self-RAG'
+    - 'dropped unresolved references: alternative_to -> naïve-rag, conflicts_with -> external-retrieval-service, distinction naïve-rag'

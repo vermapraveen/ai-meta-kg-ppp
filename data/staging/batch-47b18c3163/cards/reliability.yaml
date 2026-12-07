@@ -1,0 +1,70 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: reliability
+type: QualityAttribute
+label: Reliability
+aliases:
+  - System reliability
+  - Operational reliability
+definition: The likelihood that a system continues to deliver its intended functions without failure throughout a defined time span.
+classification_rationale: Reliability is a non‑functional quality attribute that describes how consistently a system behaves as expected over time. It differs from performance (speed) and security (protection), though it can trade off with them. A borderline alternative is Robustness, which focuses on tolerance to adverse inputs, whereas Reliability emphasizes sustained correct operation.
+domains:
+  - quality
+  - performance
+  - observability
+  - testing
+  - governance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Reliability matters for any production AI‑engineered service that must stay available and correct for end users, such as retrieval‑augmented generation pipelines, autonomous agents, or long‑running query services.
+forces:
+  - High uptime requirement from business SLAs
+  - Limited resources for redundancy and monitoring
+when_not_to_use:
+  - Early‑stage prototypes where rapid iteration outweighs stability
+  - Exploratory research settings that tolerate frequent crashes
+failure_modes:
+  - Silent Failure where errors are not reported
+  - Graceful degradation missing, leading to abrupt crashes
+  - Cascading failures caused by unchecked error propagation
+worked_example: A RAG service replicates its vector index across three zones and routes queries through a load balancer that retries failed lookups. Combined with health checks (observability-by-default) and a fail‑closed circuit breaker, the system remains operational even if one zone experiences hardware failure.
+counter_example: A latency‑optimized chatbot disables health monitoring and removes retries to shave milliseconds off response time. When the primary model container crashes, the service returns no answer and the user experiences a silent failure.
+misconceptions:
+  - Reliability is the same as high performance; in fact, they often conflict.
+  - Adding more models always improves reliability; it can introduce new points of failure.
+  - Reliability can be ensured without observability; unseen failures cannot be mitigated.
+self_test_question: If a retrieval system returns correct results 99.9% of the time but silently drops 0.1% of queries, how would you classify its reliability and what mitigation would improve it?
+relations:
+  conflicts_with:
+    - latency
+  depends_on:
+    - observability-by-default
+    - fail-closed
+  requires:
+    - metamorphic-testing
+prerequisites:
+  - fail-closed
+  - metamorphic-testing
+distinguished_from:
+  - entity: robustness
+    criterion: Reliability gauges how often the system stays correct over time, while Robustness measures how well it withstands unexpected or malformed inputs.
+  - entity: latency
+    criterion: Reliability focuses on consistent correct operation; latency focuses on response speed, and improving one can sometimes degrade the other.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::reliability'
+    - 'pruned references: addresses -> robustness, measures -> p95-latency'
+    - dropped prerequisite observability-by-default (would create a cycle)

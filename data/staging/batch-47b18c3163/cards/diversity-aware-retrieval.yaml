@@ -1,0 +1,80 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: diversity-aware-retrieval
+type: Technique
+label: Diversity-aware retrieval
+aliases:
+  - Result set diversification
+  - Diverse retrieval
+definition: A retrieval technique that deliberately reshapes the ranking to increase coverage of distinct sub‑topics or aspects of a query, ensuring that the final result set presents a breadth of relevant information rather than a narrow cluster of similar documents.
+classification_rationale: It is an operational method applied during ranking, fitting the Technique meta‑class. A borderline alternative could be a policy (e.g., a fairness rule), but here the focus is on the algorithmic process that modifies scores.
+domains:
+  - retrieval
+  - search
+  - query-and-ranking
+  - semantic-technologies
+  - quality
+lifecycle:
+  - design
+  - implement
+  - validate
+  - optimize
+context: Used when a user's intent is broad or ambiguous and the system should surface multiple facets—e.g., a generative assistant that must provide an overview of a topic rather than a single most‑relevant article.
+forces:
+  - Need for broad coverage of user intent vs. desire for high precision in each returned document
+  - User satisfaction through varied perspective vs. system latency caused by extra diversification steps
+when_not_to_use:
+  - Strict latency budgets where extra re‑ranking would violate service‑level agreements
+  - CPU‑only inference environments that cannot afford complex diversification algorithms
+  - Queries that require a single authoritative answer, such as exact legal citations
+failure_modes:
+  - Over‑diversification yields results that are only loosely relevant, frustrating users
+  - Increased latency leads to time‑out failures in interactive settings
+  - Diverse results may expose sensitive or restricted content when sub‑topic filters are missing
+worked_example: A user asks for "machine learning frameworks". The system first retrieves the top lexical matches (TensorFlow docs, PyTorch tutorial, Scikit‑learn guide). Diversity-aware ranking then ensures each of those sub‑topics appears in the top‑5, so the user sees a balanced list covering deep learning, general‑purpose, and lightweight libraries.
+counter_example: A user asks for the exact wording of clause 5.2 in a corporate policy. Presenting multiple variants would be misleading; a simple precision‑oriented retrieval without diversification is appropriate.
+misconceptions:
+  - Diversity-aware retrieval always improves relevance scores
+  - It is the same as randomly shuffling results
+  - Diversification can replace a need for good query understanding
+self_test_question: When would you prefer a diversity‑aware retrieval strategy over a pure relevance‑focused ranking for a knowledge‑base query?
+relations:
+  applicable_when:
+    - rare-identifier-queries
+    - vocabulary-mismatch
+  contraindicated_when:
+    - strict-latency-budget
+    - cpu-only-inference
+  depends_on:
+    - dense-retrieval
+    - bm25
+  implements:
+    - reciprocal-rank-fusion
+  complements:
+    - learning-to-rank
+  conflicts_with:
+    - accuracy
+  compared_with:
+    - hybrid-search
+prerequisites:
+  - bm25
+  - dense-retrieval
+  - learning-to-rank
+  - cross-encoder-reranking
+distinguished_from:
+  - entity: reciprocal-rank-fusion
+    criterion: RRF merges multiple rankers but does not explicitly enforce sub‑topic coverage, whereas diversity‑aware retrieval optimizes for distinct aspect representation.
+  - entity: hybrid-search
+    criterion: Hybrid search combines lexical and vector signals for better recall, but it does not guarantee that the top results span different sub‑topics.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::diversity-aware'
+    - 'pruned references: addresses -> relevance'

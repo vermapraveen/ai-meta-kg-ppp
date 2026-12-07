@@ -1,0 +1,7 @@
+# CQ08: What must I understand before a given entity? (transitive prerequisites via property path)
+SELECT DISTINCT ?id
+WHERE {
+  ?pre mkg:prerequisiteOf+ {{target}} .
+  ?pre mkg:id ?id .
+}
+ORDER BY ?id

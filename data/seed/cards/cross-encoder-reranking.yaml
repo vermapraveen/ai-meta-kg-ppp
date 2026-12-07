@@ -1,0 +1,59 @@
+id: cross-encoder-reranking
+type: Technique
+label: Cross-encoder reranking
+aliases: [Neural reranking, BERT reranking, Second-stage reranking]
+definition: >
+  Reorder a small candidate set from a first-stage retriever by scoring each (query, document) pair jointly with a
+  transformer that attends across both texts, producing a relevance score per pair.
+classification_rationale: >
+  A concrete method applied within a multi-stage retrieval pattern; specific models (e.g. MiniLM cross-encoders)
+  implement it. Narrower than a pattern, not a precisely specified algorithm.
+domains: [query-and-ranking, retrieval]
+lifecycle: [implement, optimize]
+sources: [nogueira-cho-2019]
+prerequisites: [dense-retrieval, recall-at-k]
+context: Search and RAG where the first stage has adequate recall at depth N but poor ordering in the top K.
+forces:
+  - Joint attention over query and document is far more accurate than comparing independent vectors.
+  - Cost grows linearly with the number of candidates, and nothing can be precomputed per document.
+  - Reranking can only reorder; it cannot recover documents the first stage missed.
+when_not_to_use:
+  - First-stage recall at the rerank depth is already the bottleneck.
+  - Strict latency budgets on CPU with deep candidate pools.
+failure_modes:
+  - Rerank depth too small to contain the relevant documents.
+  - Truncation of long documents to the model's maximum length drops the relevant passage.
+worked_example: >
+  The slice experiment reranks the hybrid top-100 with ms-marco-MiniLM-L-6-v2 and measures how Recall@10 and p95 latency change.
+counter_example: >
+  Reranking the top-1000 for every query on CPU and then caching results to hide the latency.
+misconceptions:
+  - A reranker improves recall at the rerank depth.
+  - A cross-encoder is just a better embedding model.
+self_test_question: >
+  You rerank the top 100. Which of Recall@10 and Recall@100 can change, and why?
+distinguished_from:
+  - entity: dense-retrieval
+    criterion: A cross-encoder scores each query-document pair jointly and cannot precompute document representations; dense retrieval (bi-encoder) encodes each side independently so documents are embedded once offline.
+assertions:
+  - id: cross-encoder-reranking-improves-accuracy
+    predicate: mayImprove
+    object: accuracy
+    metric: recall-at-k
+    conditions: [rerank-depth-exceeds-k]
+    rationale: Better ordering within the candidate pool moves relevant documents into the top K.
+    evidence:
+      - {source: nogueira-cho-2019, locator: "to locate: MS MARCO reranking results", stance: supports}
+  - id: cross-encoder-reranking-degrades-latency
+    predicate: mayDegrade
+    object: latency
+    metric: p95-latency
+    conditions: [cpu-only-inference]
+    rationale: One transformer forward pass per candidate per query.
+    evidence:
+      - {source: nogueira-cho-2019, locator: "to locate: inference cost discussion", stance: supports}
+evidence_status: source-cited
+implementation_maturity: tested
+drafted_by: agent
+created: 2026-11-30
+review: {status: proposed}

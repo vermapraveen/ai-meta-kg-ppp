@@ -1,0 +1,67 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: provider-independence
+type: Principle
+label: Provider Independence
+aliases:
+  - Vendor Lock‑in Avoidance
+  - Cloud‑agnostic Design
+definition: Designing AI‑engineered systems so that they do not become dependent on a single cloud provider or proprietary service, enabling migration, diversification, and resilience.
+classification_rationale: Fits the Principle meta‑class because it prescribes a high‑level design goal rather than a concrete technique; a borderline alternative could be the "Interoperability" principle, which focuses on component interaction rather than vendor lock‑in.
+domains:
+  - governance
+  - integration
+  - performance
+lifecycle:
+  - design
+  - implement
+  - deploy
+  - operate
+context: Provider Independence is a foundational principle for building robust, future‑proof AI applications that may need to shift workloads across clouds, comply with data‑sovereignty rules, or avoid vendor‑specific cost spikes.
+forces:
+  - Vendor‑specific performance optimizations vs the need for flexibility across providers
+  - Short‑term cost savings from proprietary contracts vs long‑term risk of lock‑in and migration overhead
+when_not_to_use:
+  - When a single provider offers exclusive capabilities that cannot be replicated elsewhere and the project timeline cannot accommodate migration risk
+  - When regulatory compliance explicitly requires the use of a specific provider's certified environment
+failure_modes:
+  - Hidden reliance on proprietary APIs that break after a provider change
+  - Data egress fees or latency spikes when moving workloads across clouds
+  - Security gaps introduced by ad‑hoc adapters rather than standardized abstractions
+worked_example: A RAG pipeline stores embeddings in an open‑source vector store, accesses documents via a REST API, and abstracts model inference behind a Docker container. Switching from AWS to Azure requires only updating endpoint URLs and credentials; the core logic stays unchanged.
+counter_example: A chatbot embeds all knowledge into a proprietary AWS SageMaker model and queries S3 buckets directly. Migrating to GCP would require rebuilding the model and re‑engineering data pipelines, violating Provider Independence.
+misconceptions:
+  - Provider Independence means using the cheapest services at all times – it actually emphasizes architectural decoupling, not cost per se.
+  - If a system runs in a container, it is automatically provider‑independent – containers hide only the runtime, not provider‑specific SDKs or data stores.
+self_test_question: "Which of the following design choices most directly supports Provider Independence?\nA) Hard‑coding an AWS S3 bucket name in source code\nB) Defining a storage interface that can be implemented for S3, GCS, or Azure Blob\nC) Using a proprietary SDK that only works on one cloud\nD) Selecting the lowest‑latency region of a single provider"
+statement: Systems should be built to avoid lock‑in to any specific cloud or service provider.
+rationale: Avoiding lock‑in preserves strategic flexibility, reduces vendor bargaining power, and safeguards against unforeseen cost or compliance changes.
+tensions:
+  - Performance tuning for a specific provider vs maintaining a generic abstraction layer
+  - Operational simplicity of managed services vs the overhead of building portable wrappers
+relations:
+  motivates:
+    - interoperability
+  requires:
+    - security
+    - privacy
+  conflicts_with:
+    - agent-overengineering
+prerequisites:
+  - security
+  - privacy
+distinguished_from:
+  - entity: interoperability
+    criterion: While Interoperability focuses on making components work together regardless of format or protocol, Provider Independence emphasizes the ability to switch entire hosting environments without redesign.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::provider independence'
+    - dropped prerequisite interoperability (would create a cycle)

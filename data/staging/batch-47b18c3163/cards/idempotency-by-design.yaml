@@ -1,0 +1,67 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: idempotency-by-design
+type: Principle
+label: Idempotency by Design
+aliases:
+  - Design-time Idempotency
+  - Idempotent Operations Design
+definition: Designing operations so that invoking them multiple times yields the same observable result, regardless of prior executions or external state.
+classification_rationale: It is a guiding principle for system design rather than a concrete technique or metric; it prescribes how to structure behavior, fitting the Principle meta‑class.
+domains:
+  - observability
+  - testing
+  - governance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Applied when services expose mutable actions (writes, updates, deletions) that may be retried due to network glitches, user error, or automated orchestration.
+forces:
+  - Need for safe automatic retries in unreliable networks
+  - Desire for high throughput with minimal request‑level coordination
+when_not_to_use:
+  - When operations are pure queries with no side effects
+  - When strict latency budgets forbid extra idempotency checks or token generation
+failure_modes:
+  - Partial idempotency where only some fields are repeated, leading to divergent records
+  - Silent duplication because repeated calls are accepted but create hidden side effects
+  - Resource exhaustion when deduplication caches grow unchecked
+worked_example: A POST /orders endpoint generates a deterministic order‑id from a client‑supplied UUID; if the same request is received again, the service returns the existing order instead of creating a new one.
+counter_example: A payment service that creates a new transaction record on every POST, even when the same payload is resent, causing duplicate charges.
+misconceptions:
+  - Idempotency eliminates the need for any error handling
+  - All read‑only APIs are automatically idempotent
+  - Idempotency means the operation must be stateless
+self_test_question: 'Which of the following best illustrates idempotency by design: (A) A GET request that returns cached data, (B) A POST that creates a new record each time, (C) A PUT that overwrites the same resource using a client‑provided key?'
+statement: Operations should be idempotent by design.
+rationale: Designing idempotent actions ensures safe retries, simplifies orchestration, and reduces the risk of inconsistent state across distributed components.
+tensions:
+  - Throughput vs. safety of retries
+  - Implementation complexity vs. simplicity of the overall system
+relations:
+  motivates:
+    - determinism
+  depends_on:
+    - determinism
+    - reproducibility
+prerequisites:
+  - determinism
+  - reproducibility
+distinguished_from:
+  - entity: determinism
+    criterion: Idempotency by design guarantees the same external effect when an operation is invoked repeatedly, even if internal state changes; determinism only ensures identical outputs for identical inputs without considering repeated side‑effects.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::idempotency by design'
+    - 'pruned references: addresses -> infinite-loops'

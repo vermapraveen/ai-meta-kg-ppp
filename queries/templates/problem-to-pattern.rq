@@ -1,0 +1,10 @@
+# Which entities are designed to address a problem, and which claims say something may cause it?
+SELECT ?id ?relation ?status
+WHERE {
+  { ?x mkg:addresses {{problem}} . BIND("addresses (design intent)" AS ?relation) BIND("structural" AS ?status) }
+  UNION
+  { ?a a mkg:Assertion ; mkg:assertionPredicate mkg:mayCause ; mkg:assertionObject {{problem}} ;
+       mkg:assertionSubject ?x ; mkg:reviewStatus ?status . BIND("mayCause (claim)" AS ?relation) }
+  ?x mkg:id ?id .
+}
+ORDER BY ?relation ?id

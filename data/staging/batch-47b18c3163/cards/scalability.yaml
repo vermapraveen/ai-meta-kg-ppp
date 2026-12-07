@@ -1,0 +1,71 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: scalability
+type: QualityAttribute
+label: Scalability
+aliases:
+  - Scalability
+  - Scaleability
+definition: Scalability is the ability of a system to sustain acceptable performance as workload grows, typically by adding compute, storage, or by redesigning components to handle higher query rates or data volumes.
+classification_rationale: Scalability describes a non‑functional characteristic of a system, fitting the QualityAttribute meta‑class. It differs from pure Performance, which measures speed at a fixed load, and from Reliability, which focuses on fault tolerance rather than capacity growth.
+domains:
+  - foundations
+  - quality
+  - performance
+  - retrieval
+  - rag
+  - integration
+  - applications
+  - observability
+lifecycle:
+  - design
+  - implement
+  - deploy
+  - operate
+  - optimize
+context: In AI‑driven retrieval and generation pipelines, query volume and document collections can change dramatically. Scalability ensures the service continues to meet latency and throughput expectations without a complete redesign.
+forces:
+  - cost vs. capacity – adding resources improves load handling but raises operational expense
+  - latency vs. resource usage – distributing work reduces per‑node latency but can introduce coordination overhead
+when_not_to_use:
+  - tiny, static workloads where a single node already meets demand
+  - environments with a strict latency budget that cannot tolerate additional network hops
+  - highly resource‑constrained deployments (e.g., CPU‑only inference on edge devices)
+failure_modes:
+  - resource saturation leading to out‑of‑memory errors
+  - cost overruns caused by unchecked horizontal scaling
+  - hot‑spot formation where a subset of nodes receives disproportionate traffic
+  - network congestion that negates the benefit of added nodes
+worked_example: A vector search service initially runs on a single machine handling 500 QPS with 80 ms latency. When traffic rises to 2 000 QPS, the team adds two identical nodes and introduces a load balancer. The distributed setup maintains ~85 ms latency while supporting the higher query rate, demonstrating effective scalability.
+counter_example: An LLM inference server is replicated three times without a request router, causing each instance to compete for the same GPU queue. Instead of improving throughput, the added instances increase contention and latency, showing a failed scaling attempt.
+misconceptions:
+  - Scalability automatically means faster responses at any load.
+  - Scalability is the same as reliability; both are about system robustness.
+  - Horizontal scaling always yields linear performance gains.
+self_test_question: How does scalability differ from performance, and why might a system that is highly performant at low load still fail to scale when traffic doubles?
+relations:
+  conflicts_with:
+    - determinism
+  alternative_to:
+    - simplest-sufficient-solution
+prerequisites:
+  - observability-by-default
+  - measure-before-optimizing
+  - reliability
+distinguished_from:
+  - entity: reliability
+    criterion: Reliability focuses on the system's ability to continue operating despite failures, whereas Scalability concerns the ability to handle increased load by adding or optimizing resources.
+  - entity: latency
+    criterion: Latency measures the time a single request takes, while Scalability measures how that latency behaves as the number of concurrent requests grows.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::scalability'
+    - 'pruned references: addresses -> cost-efficiency, addresses -> latency'

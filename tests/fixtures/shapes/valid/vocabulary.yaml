@@ -1,0 +1,4 @@
+domains:
+  - {id: retrieval, label: Retrieval}
+lifecycle:
+  - {id: design, label: Design}

@@ -1,0 +1,72 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: fail-closed
+type: Principle
+label: Fail Closed
+aliases:
+  - Closed‑Fail
+  - Default‑Deny
+definition: A safety principle that requires a system to fall back to a secure, restricted, or no‑op state whenever a component fails, preventing unintended exposure or actions.
+classification_rationale: Fits the Principle meta‑class because it prescribes a high‑level design posture rather than a concrete technique; a borderline alternative could be a Policy Enforcement pattern, but fail closed is a normative guideline, not an implementation.
+domains:
+  - governance
+  - quality
+  - observability
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+context: Applicable to any AI‑engineering component where a failure could leak data, produce harmful output, or violate policy—e.g., retrieval filters, prompt guards, or tool routers.
+forces:
+  - Need for high availability and uninterrupted service
+  - Risk of unauthorized access or harmful output if fallback is permissive
+when_not_to_use:
+  - Low‑stakes user queries where denying service significantly harms user trust
+  - Real‑time safety‑critical control loops that cannot tolerate any shutdown
+failure_modes:
+  - Denial‑of‑service when every failure triggers a closed state
+  - Loss of in‑flight data because the system aborts instead of persisting state
+  - Cascading shutdowns if multiple components share the same fail‑closed guard
+worked_example: A retrieval system checks a document’s clearance level before returning it. If the clearance check service crashes, the system returns no documents rather than risking a policy breach.
+counter_example: A chatbot continues to generate answers even after the content‑moderation model crashes, potentially emitting disallowed content—a fail‑open behavior.
+misconceptions:
+  - Fail closed means the system never provides any output; it only blocks when a specific safety check fails.
+  - Fail closed is the same as graceful degradation; the former prioritizes safety over partial functionality.
+  - Implementing fail closed eliminates all reliability concerns.
+self_test_question: If a policy‑enforcement microservice becomes unavailable, should the surrounding AI pipeline keep responding with potentially unsafe results or stop responding entirely?
+statement: When a failure occurs, the system must default to a safe, restricted state.
+rationale: Defaulting to a closed state eliminates the chance that a faulty component bypasses security or safety checks, protecting data, users, and compliance obligations.
+tensions:
+  - Safety vs. Availability
+  - Security vs. User Experience
+  - Strictness vs. System Throughput
+relations:
+  motivates:
+    - security
+  alternative_to:
+    - graceful-degradation
+  conflicts_with:
+    - silent-failure
+  implements:
+    - least-privilege
+  depends_on:
+    - defense-in-depth
+prerequisites:
+  - defense-in-depth
+  - least-privilege
+distinguished_from:
+  - entity: graceful-degradation
+    criterion: Graceful degradation aims to keep partial functionality alive, whereas fail closed intentionally restricts all functionality to avoid unsafe behavior.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::fail closed'

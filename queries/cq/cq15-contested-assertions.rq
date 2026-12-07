@@ -1,0 +1,8 @@
+# CQ15: Which assertions have both supporting and contradicting evidence?
+SELECT ?id
+WHERE {
+  ?a a mkg:Assertion ; mkg:id ?id ;
+     mkg:hasEvidence/mkg:stance "supports" ;
+     mkg:hasEvidence/mkg:stance "contradicts" .
+}
+ORDER BY ?id

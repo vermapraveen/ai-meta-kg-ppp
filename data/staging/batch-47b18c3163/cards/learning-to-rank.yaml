@@ -1,0 +1,69 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: learning-to-rank
+type: Technique
+label: Learning‑to‑rank
+aliases:
+  - LTR
+  - rank learning
+definition: A supervised machine‑learning technique that learns a scoring function from labeled relevance judgments, then uses that function to order documents for a query.
+classification_rationale: Fits the Technique meta‑class because it is an algorithmic approach applied during the ranking stage; alternatives like BM25 are heuristics rather than learned models.
+domains:
+  - query-and-ranking
+  - retrieval
+  - search
+  - quality
+  - performance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - optimize
+context: Used when a system can collect relevance feedback (clicks, judgments) and needs to improve ranking quality beyond static lexical or dense similarity scores.
+forces:
+  - maximize relevance accuracy
+  - minimize inference latency
+when_not_to_use:
+  - strict latency budget that cannot accommodate additional scoring passes
+  - absence of in‑domain labeled relevance data
+  - scenario limited to CPU‑only inference with heavy model overhead
+failure_modes:
+  - overfitting to click bias in the training set
+  - amplifying popularity bias, causing low‑frequency items to disappear
+  - unstable scores when query intent shifts slightly
+worked_example: A news site collects user clicks on article headlines for a set of queries. It trains a gradient‑boosted tree to predict click probability from features like BM25 score, article freshness, and semantic similarity. At query time the model scores each candidate and returns the top‑10, improving click‑through rate compared with BM25 alone.
+counter_example: Applying LTR to a zero‑shot question‑answering chatbot that has no click logs; the model would be trained on mismatched data and likely degrade response relevance.
+misconceptions:
+  - LTR automatically fixes all relevance problems without quality data
+  - Higher model complexity always yields better rankings
+self_test_question: What condition must be met before choosing learning‑to‑rank over a static BM25 baseline?
+relations:
+  alternative_to:
+    - bm25
+  depends_on:
+    - relevance
+  requires:
+    - relevance
+  conflicts_with:
+    - blind-llm-trust
+prerequisites:
+  - bm25
+  - dense-retrieval
+  - query-disambiguation
+distinguished_from:
+  - entity: bm25
+    criterion: BM25 is a lexical, term‑frequency based scoring function that does not learn from relevance feedback, whereas learning‑to‑rank builds a data‑driven model to predict relevance.
+  - entity: dense-retrieval
+    criterion: Dense retrieval maps queries and documents into a shared vector space and ranks by similarity; learning‑to‑rank sits on top, re‑scoring those vectors using learned, often feature‑rich, models.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::learning to rank'
+    - 'pruned references: addresses -> relevance'

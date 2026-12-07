@@ -1,0 +1,77 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: observability-by-default
+type: Principle
+label: Observability by Default
+aliases:
+  - Built‑in Observability
+  - Zero‑Effort Telemetry
+definition: Designing a system so that metrics, logging, and distributed tracing are emitted automatically, giving operators full visibility without writing extra instrumentation code.
+classification_rationale: Fits the Principle meta‑class because it prescribes a high‑level design ethic rather than a concrete technique; an alternative could be a Pattern (e.g., OpenTelemetry Wrapper) but the intent is broader than a reusable solution.
+domains:
+  - observability
+  - performance
+  - governance
+  - testing
+  - quality
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Used when building retrieval‑oriented services, LLM pipelines, or any production AI component where rapid diagnosis and SLAs are critical.
+forces:
+  - Need for rapid root‑cause analysis vs. desire to keep runtime overhead minimal
+  - Requirement for compliance and auditability vs. constraints on data privacy
+when_not_to_use:
+  - Ultra‑low‑latency edge deployments where any telemetry overhead violates strict latency budgets
+  - Highly constrained micro‑controllers that cannot host a telemetry stack
+failure_modes:
+  - Excessive metric cardinality overwhelming storage and alerting pipelines
+  - Log flooding that drowns out useful signals
+  - Tracing spans that add noticeable latency to request processing
+  - Sensitive data inadvertently captured in logs or traces
+worked_example: A vector‑search service automatically registers Prometheus counters for request count, latency histogram, and cache hit ratio; it emits structured JSON logs with request IDs; and it propagates OpenTelemetry spans across the retrieval, reranking, and generation stages, all without any developer‑added instrumentation code.
+counter_example: A chatbot system only adds console prints after deployment, forgetting to expose latency metrics; when a slowdown occurs, engineers must add instrumentation post‑mortem, leading to delayed detection.
+misconceptions:
+  - Observability is just logging.
+  - Built‑in observability eliminates the need for tests or alerts.
+  - Telemetry is always cheap to collect.
+self_test_question: Which three telemetry artefacts must be emitted by default in a retrieval pipeline to satisfy Observability by Default?
+statement: Systems should expose sufficient telemetry out‑of‑the‑box to be monitored, diagnosed, and debugged without additional instrumentation.
+rationale: Proactive visibility reduces MTTR, supports SLA compliance, and enables data‑driven performance tuning, all of which are essential for reliable AI‑driven applications.
+tensions:
+  - Granularity of metrics vs. storage cost
+  - Depth of tracing vs. added request latency
+  - Transparency vs. user privacy and data protection
+relations:
+  motivates:
+    - reliability
+    - traceability
+  complements:
+    - measure-before-optimizing
+  conflicts_with:
+    - silent-failure
+  depends_on:
+    - traceability
+prerequisites:
+  - traceability
+  - reliability
+  - measure-before-optimizing
+distinguished_from:
+  - entity: fail-closed
+    criterion: Observability by Default focuses on exposing internal state proactively, while Fail‑Closed dictates system behavior during failure without necessarily providing visibility into the cause.
+  - entity: graceful-degradation
+    criterion: Graceful Degradation defines how functionality scales down under stress, whereas Observability by Default ensures that any degradation is visible through metrics and traces.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::observability by default'

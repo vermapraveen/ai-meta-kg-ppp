@@ -1,0 +1,3 @@
+sources:
+  - {id: src-verified, type: Book, title: Synthetic verified book, authors: [Fixture], year: 2001,
+     status: verified, locator: "isbn:fixture", verified_by: fixture-learner, verified_date: 2026-01-01}

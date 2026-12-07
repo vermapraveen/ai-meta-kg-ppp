@@ -1,0 +1,8 @@
+# CQ09: Which concepts is a given entity commonly confused with, and how are they told apart?
+SELECT ?id ?criterion
+WHERE {
+  ?d a mkg:Distinction ; mkg:between {{target}}, ?other ; mkg:criterion ?criterion .
+  FILTER (?other != {{target}})
+  ?other mkg:id ?id .
+}
+ORDER BY ?id

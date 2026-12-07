@@ -1,0 +1,80 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: multi-signal-contextual-ranking
+type: Technique
+label: Multi‑signal contextual ranking
+aliases:
+  - Multi-signal ranking
+  - Contextual multi-signal ranking
+definition: A ranking technique that aggregates multiple signals such as freshness, diversity, confidence, and contextual relevance into a single composite score to order retrieval results.
+classification_rationale: It specifies an algorithmic process for ordering items, which matches the Technique meta‑class. It is not a static metric or data artifact, though it may rely on underlying models.
+domains:
+  - search
+  - retrieval
+  - query-and-ranking
+  - quality
+  - performance
+  - context
+  - semantic-technologies
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Applied in search and retrieval pipelines where result ordering must reflect dynamic attributes like recency, topical variety, and model confidence.
+forces:
+  - drive for higher relevance
+  - need for freshness
+  - need for diversity
+  - latency constraints
+when_not_to_use:
+  - strict latency budgets where additional signal computation exceeds limits
+  - environments with only CPU‑only inference and limited compute
+  - domains where freshness or diversity are irrelevant, e.g., archival legal search
+failure_modes:
+  - over‑weighting a noisy signal causing ranking drift
+  - conflicting signals leading to unstable composite scores
+  - significant latency spikes when many signals are computed at query time
+worked_example: An e‑commerce search engine combines freshness (new arrivals), diversity (different product categories), confidence (model relevance score), and contextual relevance (user's recent browsing) into a weighted sum, promoting a newly released smartphone while still showing varied categories and high‑confidence matches.
+counter_example: A legal research system that ranks case law solely by textual relevance should not add freshness or diversity signals, because older precedents are often more authoritative and recency is irrelevant.
+misconceptions:
+  - Adding more signals always improves relevance
+  - All signals contribute independently without interaction effects
+  - The composite score is static once the model is trained
+self_test_question: Identify two conditions where using multi‑signal contextual ranking could hurt performance and explain why.
+relations:
+  alternative_to:
+    - bm25
+  applicable_when:
+    - frequently-changing-corpus
+    - out-of-domain-zero-shot
+  contraindicated_when:
+    - strict-latency-budget
+    - cpu-only-inference
+  depends_on:
+    - freshness
+    - diversity-aware-retrieval
+    - learning-to-rank
+  measures:
+    - relevance
+prerequisites:
+  - learning-to-rank
+  - freshness
+  - diversity-aware-retrieval
+distinguished_from:
+  - entity: bm25
+    criterion: BM25 ranks purely on term frequency and inverse document frequency, while multi‑signal contextual ranking combines freshness, diversity, confidence, and contextual relevance to adapt to dynamic corpora.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::signal/context/freshness/diversity/confidence ranking'
+    - 'pruned references: addresses -> relevance'

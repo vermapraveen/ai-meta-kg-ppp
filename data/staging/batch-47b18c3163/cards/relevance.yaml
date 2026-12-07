@@ -1,0 +1,70 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: relevance
+type: QualityAttribute
+label: Relevance
+aliases:
+  - Pertinence
+  - Result relevance
+definition: The extent to which the responses a system provides directly satisfy the user's stated query or underlying task intent, delivering information that is useful and on‑topic.
+classification_rationale: Relevance is a classic quality attribute because it describes a non‑functional property of the system’s output (its usefulness) rather than how the system is built. A borderline alternative could be "accuracy", which focuses on factual correctness, whereas relevance measures topical fit.
+domains:
+  - search
+  - retrieval
+  - query-and-ranking
+  - rag
+  - semantic-technologies
+  - llm
+  - agents
+  - applications
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: In retrieval‑augmented generation or any search‑driven AI service, relevance determines whether the retrieved chunks or generated answers actually answer the user’s question, making it a primary success metric for query‑and‑ranking pipelines.
+forces:
+  - Need for high relevance versus strict latency budgets
+  - User intent ambiguity versus system coverage of diverse topics
+when_not_to_use:
+  - When the application tolerates any answer quickly and relevance scoring would add unacceptable latency
+  - When the task is purely exploratory and users prefer breadth over precision
+failure_modes:
+  - Over‑narrow relevance filters discard useful but less obvious documents
+  - Vocabulary mismatch causes the system to deem correct answers irrelevant
+  - Out‑of‑domain queries receive low relevance scores despite containing useful information
+worked_example: A customer support bot receives the query "How do I reset the RFID badge?". The pipeline first runs intent classification, then expands the query with synonyms (e.g., "badge", "access card"). Dense retrieval finds a knowledge‑base article titled "Resetting employee RFID badges" and ranks it highest, delivering a directly applicable answer—demonstrating high relevance.
+counter_example: The same bot uses a heavyweight cross‑encoder reranker to maximize relevance, but the rerank step exceeds the strict 200 ms latency budget, resulting in timeouts and a poor user experience despite the relevance of the selected document.
+misconceptions:
+  - Relevance and accuracy are interchangeable; relevance concerns topical fit, not factual truth.
+  - Higher relevance always improves satisfaction; overly narrow relevance can miss useful peripheral information.
+self_test_question: What trade‑off typically exists between relevance and latency in a retrieval pipeline, and how can it be mitigated?
+relations:
+  requires:
+    - intent-classification-for-query-and-ranking
+    - query-disambiguation
+  conflicts_with:
+    - diversity-aware-retrieval
+  complements:
+    - completeness
+prerequisites:
+  - intent-classification-for-query-and-ranking
+  - query-disambiguation
+distinguished_from:
+  - entity: accuracy
+    criterion: Relevance measures how on‑topic the answer is, whereas accuracy measures factual correctness of the content.
+  - entity: completeness
+    criterion: Relevance concerns whether the answer addresses the user's immediate need; completeness concerns whether all possible sub‑answers are covered.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::relevance'

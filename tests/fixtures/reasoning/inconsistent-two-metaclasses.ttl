@@ -1,0 +1,4 @@
+@prefix mkg: <https://ai-mkg.example.org/ontology#> .
+@prefix ent: <https://ai-mkg.example.org/id/> .
+# Inconsistent: one individual typed with two disjoint meta-classes.
+ent:hallucination a mkg:Problem, mkg:Scenario .

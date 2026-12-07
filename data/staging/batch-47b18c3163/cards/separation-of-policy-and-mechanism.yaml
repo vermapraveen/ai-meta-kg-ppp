@@ -1,0 +1,64 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: separation-of-policy-and-mechanism
+type: Principle
+label: Separation of Policy and Mechanism
+aliases:
+  - policy/mechanism separation
+  - policy-mechanism split
+definition: A design principle that insists the *what* (policy) a system should do is expressed independently from the *how* (mechanism) that implements it, allowing policies to change without rewriting core logic.
+classification_rationale: The idea governs architectural organization rather than a concrete technique, fitting the meta‑class *Principle*. It borders on a *Best Practice* but lacks prescriptive steps, so Principle is the tighter fit.
+domains:
+  - governance
+  - observability
+  - testing
+  - integration
+  - performance
+lifecycle:
+  - design
+  - implement
+  - deploy
+  - operate
+  - optimize
+context: Applies to any AI‑augmented system where rules (e.g., access control, content moderation, retrieval constraints) must evolve faster than the underlying inference or retrieval engine.
+forces:
+  - Flexibility to adapt policies quickly vs. overhead of an extra indirection layer
+  - Regulatory compliance pressure vs. desire for rapid prototyping
+when_not_to_use:
+  - Tiny proof‑of‑concept projects where policy changes are unlikely
+  - Ultra‑low‑latency pipelines where any extra call adds unacceptable delay
+  - Single‑owner systems with no external governance requirements
+failure_modes:
+  - Policy drift when mechanisms outlive the policies they enforce
+  - Hard‑coded policy logic that breaks modularity and hampers testing
+  - Inconsistent policy application across replicated services
+worked_example: An LLM‑powered chatbot stores content‑moderation rules in a JSON policy file. The routing layer reads the file at startup and passes each user request to the same generation engine, which consults the policy via a lightweight interpreter. Updating the policy only requires editing the JSON, not redeploying the model.
+counter_example: A monolithic QA system embeds content‑filtering checks directly in the prompt template. Any change to the filter requires rebuilding the prompt, retraining the model, and redeploying the service.
+misconceptions:
+  - Separating policy adds no runtime cost – it introduces a decision point that must be executed for each request.
+  - Policy and mechanism must be totally isolated – a well‑defined interface is required for safe interaction.
+  - Only security policies need separation – any governance rule (e.g., data residency) benefits.
+self_test_question: Why does storing access‑control rules in a separate configuration file improve auditability and reduce deployment risk?
+statement: Policies should be defined independently of the mechanisms that enforce them.
+rationale: Independence lets policy experts modify rules without involving engineers, supports compliance audits, and enables reuse of the same mechanisms across multiple policy sets.
+tensions:
+  - Policy expressiveness vs. mechanism simplicity
+  - Centralized policy governance vs. decentralized execution performance
+relations:
+  motivates:
+    - defense-in-depth
+distinguished_from:
+  - entity: defense-in-depth
+    criterion: Defense‑in‑Depth focuses on layering multiple security controls, whereas Separation of Policy and Mechanism is a broader architectural rule about keeping *what* and *how* distinct across any governance domain.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::separation of policy and mechanism'
+    - dropped prerequisite security (would create a cycle)

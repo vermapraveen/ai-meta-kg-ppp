@@ -1,0 +1,69 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: traceability
+type: QualityAttribute
+label: Traceability
+aliases:
+  - Data lineage
+  - Decision provenance
+definition: The ability of a system to record, expose, and query the origin and transformation history of data and the decisions derived from it throughout the entire lifecycle.
+classification_rationale: Traceability describes a non‑functional quality attribute that concerns how well a system can expose its internal data flow and decision lineage; it is not a concrete technique but a property like reliability or security.
+domains:
+  - quality
+  - governance
+  - observability
+  - data-and-knowledge
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: In retrieval‑augmented generation and enterprise search, stakeholders often need to audit why a particular snippet was retrieved or why a generated answer referenced certain facts. Traceability provides that audit trail.
+forces:
+  - Auditability and regulatory compliance vs. runtime performance overhead
+  - Transparency for users vs. privacy constraints on logging sensitive data
+when_not_to_use:
+  - Environments with strict latency budgets where logging every data hop adds unacceptable delay
+  - Systems handling highly sensitive personal data where full lineage would violate privacy policies
+failure_modes:
+  - Silent loss of provenance information leading to unverifiable decisions
+  - Incorrect or incomplete lineage causing false confidence in system outputs
+  - Performance degradation due to excessive logging
+worked_example: "A question about a company's quarterly revenue triggers a multi‑hop retrieval. Each hop records the vector ID, the source document ID, and the timestamp. The final answer includes a clickable provenance panel that shows the chain: raw sales CSV → aggregated table → retrieved paragraph → generated sentence."
+counter_example: A chatbot that returns a summary without storing which documents contributed to the answer; the user cannot trace back the source, making the response unverifiable.
+misconceptions:
+  - Traceability is the same as explainability; it records raw data flow, whereas explainability interprets model reasoning.
+  - Logging everything automatically yields traceability; without a structured schema and query interface the logs are unusable.
+self_test_question: Which two forces typically conflict when designing traceability for a high‑throughput retrieval system?
+relations:
+  complements:
+    - observability-by-default
+    - context-provenance
+  conflicts_with:
+    - privacy
+  depends_on:
+    - context-provenance
+  requires:
+    - data-contract
+    - metadata-filtered-retrieval
+prerequisites:
+  - data-contract
+distinguished_from:
+  - entity: explainability
+    criterion: Traceability records the concrete data and processing steps, while explainability provides high‑level reasoning about model behavior without necessarily exposing the exact data lineage.
+  - entity: observability-by-default
+    criterion: Observability focuses on system health metrics and alerts, whereas traceability specifically captures the provenance of individual data items and decisions across components.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::traceability'
+    - 'pruned references: addresses -> reliability'
+    - dropped prerequisite observability-by-default (would create a cycle)

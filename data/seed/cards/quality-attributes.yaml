@@ -1,0 +1,154 @@
+# Phase 3 seed: quality attributes (agent drafts, review: proposed).
+cards:
+  - id: determinism
+    type: QualityAttribute
+    label: Determinism
+    aliases: [Output stability, Run-to-run reproducibility]
+    definition: >
+      The degree to which a system returns the same output for the same input and configuration across repeated runs.
+    classification_rationale: >
+      A property systems have to a greater or lesser degree (exact-match rate across repeats, variance); a quality attribute.
+    domains: [quality, llm, testing]
+    lifecycle: [design, validate, operate]
+    context: Systems whose outputs feed audits, financial reports, tests or downstream automation.
+    forces:
+      - Sampling diversity helps creative tasks but harms reproducibility.
+      - Even temperature-0 inference can vary with batching, hardware and provider-side model updates.
+      - Pinning versions and seeds trades freshness for stability.
+    when_not_to_use:
+      - Ideation or creative writing, where variation is the point.
+    failure_modes:
+      - Assuming temperature 0 guarantees identical outputs.
+      - Provider silently updates a model behind the same name.
+    worked_example: >
+      A revenue question asked 20 times returns the same figure every time because the number is computed by SQL and
+      the model only formats it.
+    counter_example: >
+      A test suite that asserts exact LLM output strings and flakes on every provider update.
+    misconceptions:
+      - Deterministic means correct.
+      - Temperature 0 means deterministic.
+    self_test_question: >
+      Name two sources of non-determinism in an LLM pipeline that remain after setting temperature to 0.
+    distinguished_from:
+      - entity: accuracy
+        criterion: Determinism is about the same input giving the same output; accuracy is about the output being right - a system can be consistently wrong.
+    evidence_status: unsupported
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: groundedness
+    type: QualityAttribute
+    label: Groundedness
+    aliases: [Faithfulness, Attribution, Attributability]
+    definition: >
+      The degree to which every claim in a generated output is supported by the evidence provided to the model,
+      independent of whether that evidence is itself true.
+    classification_rationale: >
+      A graded property of outputs, measured by faithfulness/attribution metrics; a quality attribute.
+    domains: [quality, rag]
+    lifecycle: [validate, operate]
+    sources: [rashkin-2021-attribution, es-2023-ragas]
+    context: RAG and other evidence-conditioned generation.
+    forces:
+      - Strict grounding makes answers shorter and more hedged.
+      - Measuring it needs claim-level checking (humans or calibrated models), which is costly.
+    when_not_to_use:
+      - Tasks with no evidence base, where groundedness is undefined.
+    failure_modes:
+      - Judging groundedness with an uncalibrated LLM judge that shares the generator's blind spots.
+      - Grounded answers built on stale or wrong evidence.
+    worked_example: >
+      Each sentence of an answer is checked for entailment by the cited passage; 9 of 10 sentences are supported, so groundedness is 0.9.
+    counter_example: >
+      Counting an answer as grounded because it contains a citation link.
+    misconceptions:
+      - Grounded means true.
+      - Groundedness and relevance are the same.
+    self_test_question: >
+      An answer is perfectly grounded and factually wrong. What does that tell you about where to look for the defect?
+    distinguished_from:
+      - entity: hallucination
+        criterion: Groundedness is the graded property of being supported by provided evidence; hallucination is the failure of producing unsupported or false content.
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: cost-efficiency
+    type: QualityAttribute
+    label: Cost efficiency
+    aliases: [Cost per query, Unit economics]
+    definition: >
+      The quality delivered per unit of spend (tokens, compute, infrastructure, human review) for a given workload.
+    classification_rationale: >
+      A graded property of systems that is traded against accuracy and latency; a quality attribute.
+    domains: [quality, performance]
+    lifecycle: [design, operate, optimize]
+    context: Any production AI workload billed by tokens, GPU time or calls.
+    forces:
+      - Larger models and more context usually improve quality at higher cost.
+      - Caching and compression lower cost but can degrade freshness and fidelity.
+      - Costs are often hidden in indexing, re-embedding and evaluation rather than in serving.
+    when_not_to_use:
+      - Early feasibility studies, where cost optimization is premature.
+    failure_modes:
+      - Optimizing token cost while human escalation cost grows.
+      - Ignoring one-off costs such as re-embedding a corpus after a model upgrade.
+    worked_example: >
+      Compressing retrieved context from 6k to 2k tokens cuts cost per answer by a measured share while groundedness stays within tolerance.
+    counter_example: >
+      Switching to a cheaper model and discovering later that support tickets doubled.
+    misconceptions:
+      - Cost efficiency means lowest cost.
+    self_test_question: >
+      List three costs of a RAG system that do not appear in the per-request token bill.
+    distinguished_from:
+      - entity: latency
+        criterion: Cost efficiency is about spend per unit of quality; latency is about time - parallelism can lower latency while raising cost.
+    evidence_status: unsupported
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: semantic-correctness
+    type: QualityAttribute
+    label: Semantic correctness
+    aliases: [Business correctness, Meaning-level correctness]
+    definition: >
+      The degree to which an output means what the domain requires - right entities, definitions, units and business
+      rules - beyond being syntactically valid or superficially plausible.
+    classification_rationale: >
+      A graded property of outputs (e.g. share of generated queries whose results match the governed metric definition);
+      a quality attribute distinct from syntactic validity.
+    domains: [quality, data-and-knowledge]
+    lifecycle: [design, validate]
+    context: Text-to-SQL, analytics assistants, structured extraction and any output interpreted against a domain model.
+    forces:
+      - Syntactic checks are cheap; meaning checks need a domain model or expert.
+      - Business definitions differ across teams and change over time.
+    when_not_to_use:
+      - Free-form text where no formal domain definition exists.
+    failure_modes:
+      - Valid SQL that sums gross instead of net revenue.
+      - Extracted dates in the wrong fiscal calendar.
+    worked_example: >
+      A generated query for "active customers" is checked against the semantic layer's governed definition (90-day activity) rather than only executed.
+    counter_example: >
+      Accepting a chart because the query ran without errors.
+    misconceptions:
+      - If it parses and runs, it is correct.
+    self_test_question: >
+      Give an example of an output that is accurate against a gold label set but semantically incorrect for the business.
+    distinguished_from:
+      - entity: accuracy
+        criterion: Accuracy compares an output with a reference answer; semantic correctness asks whether the output respects the domain's definitions and rules, which a reference set may not encode.
+    evidence_status: unsupported
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}

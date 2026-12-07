@@ -1,0 +1,71 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: single-source-of-truth-for-semantics
+type: Principle
+label: Single Source of Truth for Semantics
+aliases:
+  - SSoT for Semantics
+  - Central Semantic Registry
+definition: Maintain all semantic definitions—terms, ontologies, and mappings—in one authoritative repository so that every component of the system consults the same source, preventing divergent meanings and inconsistent behavior.
+classification_rationale: Classified as a Principle because it prescribes a design philosophy rather than a concrete technique; alternatives such as decentralized vocabularies are approaches, not guiding maxims.
+domains:
+  - foundations
+  - quality
+  - semantic-technologies
+  - governance
+  - data-and-knowledge
+  - integration
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Applies to any architecture that relies on shared terminology, such as retrieval pipelines, LLM prompt engineering, or agent communication, where consistent meaning is critical for correct operation.
+forces:
+  - Speed of development versus risk of semantic drift
+  - Team autonomy versus need for global consistency
+when_not_to_use:
+  - When the vocabulary changes multiple times per hour, making a central store a bottleneck
+  - When strict latency budgets cannot tolerate an extra lookup to the central repository
+failure_modes:
+  - Definitions become out‑of‑sync between the store and cached copies
+  - The central registry becomes unavailable, causing downstream services to fail silently
+  - Overly rigid definitions block legitimate evolution of terminology
+worked_example: A corporate search system stores all product taxonomy entries in a single ontology service. The retrieval engine, query‑rephraser, and LLM prompt builder query this service at startup and cache results. When a new product category is added, the ontology is updated once, and all components automatically use the new definition, eliminating mismatched results across the platform.
+counter_example: An e‑commerce platform lets each microservice maintain its own mapping of "discount" to discount rules. The recommendation engine treats "discount" as a percentage, while the billing service treats it as a fixed amount, resulting in contradictory offers shown to users.
+misconceptions:
+  - A single source eliminates the need for any communication about meanings
+  - It only matters for large systems, not for modest projects
+self_test_question: If two services use different definitions for the same term, what kinds of errors can arise in a retrieval‑augmented generation pipeline?
+statement: All semantic definitions should be stored in a single, authoritative location that every component reads from.
+rationale: A unified source eliminates contradictory interpretations, reduces duplication of effort, and enables systematic governance of terminology across the stack.
+tensions:
+  - Central governance vs. rapid local experimentation
+  - Cache freshness vs. lookup latency
+relations:
+  motivates:
+    - semantic-correctness
+    - consistency
+  requires:
+    - semantic-layer
+    - data-contract
+prerequisites:
+  - semantic-layer
+  - data-contract
+distinguished_from:
+  - entity: semantic-overengineering
+    criterion: While overengineering adds unnecessary layers of abstraction, the single source principle focuses on minimal, authoritative definitions without excessive complexity.
+  - entity: ambiguous-business-terminology
+    criterion: Ambiguous terminology describes the problem of unclear terms, whereas the principle prescribes the solution of centralizing clear definitions.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::single source of truth for semantics'

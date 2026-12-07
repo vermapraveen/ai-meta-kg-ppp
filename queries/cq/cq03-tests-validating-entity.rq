@@ -1,0 +1,9 @@
+# CQ03: Which test patterns validate a given entity, and what can they not detect?
+SELECT ?id (GROUP_CONCAT(DISTINCT COALESCE(?blind, ""); separator=" | ") AS ?cannotDetect)
+WHERE {
+  {{target}} mkg:validatedBy ?t .
+  ?t mkg:id ?id .
+  OPTIONAL { ?t mkg:cannotDetect ?blind }
+}
+GROUP BY ?id
+ORDER BY ?id

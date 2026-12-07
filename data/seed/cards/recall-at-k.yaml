@@ -1,0 +1,47 @@
+id: recall-at-k
+type: Metric
+label: Recall@K
+aliases: [Recall at K, R@K]
+definition: >
+  The fraction of a query's relevant documents that appear in the top K retrieved results, averaged over queries.
+classification_rationale: >
+  An operationalized measurement with a unit, direction and calculation; it measures retrieval-stage accuracy.
+domains: [testing, retrieval]
+lifecycle: [validate, optimize]
+sources: [manning-2008-iir]
+unit: ratio (0-1)
+direction: higher-is-better
+calculation: >
+  For each query q: |relevant(q) intersect top_K(q)| / |relevant(q)|; report the mean over queries that have at least one relevant document.
+pitfalls:
+  - Ignores ranking order within the top K (use nDCG or MRR when order matters).
+  - Unjudged documents are treated as non-relevant, penalizing systems that find relevant but unlabelled documents.
+  - Saturates when K is large relative to the number of relevant documents.
+context: Evaluating the candidate-generation stage of search and RAG, where missing a relevant document cannot be repaired downstream.
+forces:
+  - Large K flatters the retriever but costs downstream context tokens or reranking time.
+  - Requires relevance labels, which are expensive and incomplete.
+when_not_to_use:
+  - When users only see the first result - precision@1 or MRR is closer to their experience.
+failure_modes:
+  - Comparing Recall@10 across datasets with very different numbers of relevant documents per query.
+  - Choosing K after looking at the results.
+worked_example: >
+  A query has 2 relevant documents; one appears in the top 10. Recall@10 = 0.5 for that query.
+counter_example: >
+  Using Recall@1000 to argue a retriever is good enough for a RAG prompt that only holds 5 passages.
+misconceptions:
+  - Higher Recall@K means better answers - generation can still ignore or misuse the retrieved passages.
+  - Recall@K and precision@K move together.
+self_test_question: >
+  Why can a reranker improve Recall@10 but never Recall@100 when it only reorders the top 100 candidates?
+relations:
+  measures: [accuracy]
+distinguished_from:
+  - entity: accuracy
+    criterion: Recall@K measures coverage of relevant documents in a retrieval cutoff; accuracy is the broader quality attribute it operationalizes for one stage.
+evidence_status: proposed
+implementation_maturity: tested
+drafted_by: agent
+created: 2026-11-30
+review: {status: proposed}

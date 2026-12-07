@@ -1,0 +1,31 @@
+# Machine-readable test registry (spec Phase 7). `validates` links suites to graph entities; `domains` drives the
+# per-domain coverage check ("at least one runnable test for each major seed domain where feasible").
+suites:
+  - {id: regression-cq, type: regression, oracle: execution, domains: [semantic-technologies, data-and-knowledge],
+     validates: [knowledge-graph], needs_llm: false, description: "Seed competency questions return recorded answers"}
+  - {id: reasoner-entailment, type: regression, oracle: reasoner, domains: [semantic-technologies],
+     validates: [owl], needs_llm: false, description: "Known entailments, disjointness falsity, open-world unknowns"}
+  - {id: shacl-gate, type: contract, oracle: rule, domains: [semantic-technologies, governance],
+     validates: [shacl], needs_llm: false, description: "Seed graph conforms to the SHACL contract"}
+  - {id: contract-answers, type: contract, oracle: rule, domains: [rag, context, llm],
+     validates: [rag, context-provenance, structured-output], needs_llm: true, description: "Answer schema, citations resolve, abstain-or-cite"}
+  - {id: metamorphic-paraphrase, type: metamorphic, oracle: rule, domains: [testing, retrieval, query-and-ranking],
+     validates: [metamorphic-testing, query-rewriting], needs_llm: true, description: "Paraphrases rely on the same entities"}
+  - {id: metamorphic-irrelevant-entity, type: metamorphic, oracle: exact, domains: [testing, search],
+     validates: [metamorphic-testing], needs_llm: false, description: "Unrelated additions do not change answers"}
+  - {id: differential-modes, type: differential, oracle: differential, domains: [rag, search],
+     validates: [graphrag, rag], needs_llm: true, description: "SPARQL vs graph-RAG agreement"}
+  - {id: statistical-determinism, type: statistical, oracle: statistical, domains: [quality, llm],
+     validates: [determinism], needs_llm: true, description: "Repeat runs: consistency rate with CI"}
+  - {id: adversarial, type: adversarial, oracle: rule, domains: [governance, agents],
+     validates: [least-privilege, bounded-autonomy, hallucination], needs_llm: true, description: "Abstention, injection, prompt leakage"}
+  - {id: ablation-context, type: ablation, oracle: ablation, domains: [context, rag],
+     validates: [context-ablation-testing, context-stuffing], needs_llm: true, description: "Leave-one-out context dependence"}
+  - {id: performance, type: performance, oracle: statistical, domains: [performance, quality],
+     validates: [latency, p95-latency], needs_llm: true, description: "Latency per discovery mode"}
+  - {id: retrieval-recall, type: regression, oracle: exact, domains: [retrieval, search],
+     validates: [hybrid-search, bm25, dense-retrieval, recall-at-k], needs_llm: false, description: "Entity retrieval Recall@5"}
+  - {id: judge-calibration, type: statistical, oracle: human, domains: [testing],
+     validates: [], needs_llm: false, description: "LLM judge agreement with human labels"}
+  - {id: slice-smoke, type: performance, oracle: statistical, domains: [retrieval, performance],
+     validates: [bm25, hybrid-search, cross-encoder-reranking], needs_llm: false, description: "Slice experiment smoke run"}

@@ -1,0 +1,70 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: graceful-degradation
+type: Principle
+label: Graceful Degradation
+aliases:
+  - Degraded Mode
+  - Partial Failure Tolerance
+definition: Designing a system so that when one or more components fail or operate at reduced capacity, the system continues to deliver limited but still useful functionality instead of a total outage.
+classification_rationale: Graceful degradation describes a high‑level design principle that guides how systems should behave under failure. It is not a concrete technique (e.g., a specific fallback algorithm) nor a metric, so it belongs in the Principle meta‑class. The borderline alternative would be a reliability pattern, but the principle is broader than any single pattern.
+domains:
+  - quality
+  - performance
+  - observability
+  - testing
+lifecycle:
+  - design
+  - implement
+  - deploy
+  - operate
+  - optimize
+context: Applicable to any AI‑enabled service—retrieval pipelines, RAG chatbots, or LLM inference servers—where uptime and user experience matter even when models, indexes, or hardware degrade.
+forces:
+  - Need to keep latency low vs. need to allocate extra resources for redundant components
+  - Desire for maximal feature set vs. risk of cascading failures when a subsystem crashes
+when_not_to_use:
+  - When the system can be safely shut down without user impact (e.g., batch‑only analytics)
+  - When strict regulatory compliance requires immediate termination on any anomaly
+failure_modes:
+  - Total service blackout because no fallback is defined
+  - Inconsistent responses caused by partially applied degradation logic
+  - Silent failure where the system appears healthy but returns empty results
+worked_example: A hybrid search service first runs a dense retrieval model. If the model container crashes or exceeds its CPU quota, the service automatically falls back to a BM25 lexical index and returns results with a warning label, preserving the user experience while avoiding a hard error.
+counter_example: An LLM endpoint that aborts the request as soon as the GPU driver reports an error, returning a 500 error to the client and dropping the conversation entirely.
+misconceptions:
+  - Graceful degradation means the system will always perform as well as its full‑capacity mode.
+  - Implementing graceful degradation eliminates the need for proper monitoring or testing.
+self_test_question: If a vector‑store becomes unavailable during a RAG query, which principle ensures the chatbot can still answer using a fallback method?
+statement: Graceful degradation improves system reliability by providing reduced functionality when components fail.
+rationale: By defining fallback paths and limiting the impact of a single point of failure, users still receive a response, which keeps the service perceived as reliable even under adverse conditions.
+tensions:
+  - Availability vs. consistency of responses
+  - Complexity of fallback logic vs. simplicity of the primary pipeline
+relations:
+  motivates:
+    - fail-closed
+  conflicts_with:
+    - agent-overengineering
+  depends_on:
+    - observability-by-default
+  requires:
+    - robustness
+prerequisites:
+  - robustness
+  - observability-by-default
+distinguished_from:
+  - entity: silent-failure
+    criterion: Silent‑failure refers to errors that go unnoticed; graceful degradation explicitly acknowledges degraded operation and often surfaces a warning, making the failure visible.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::graceful degradation'
+    - 'pruned references: addresses -> silent-failure'

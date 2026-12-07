@@ -1,0 +1,88 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: llm-everywhere
+type: AntiPattern
+label: LLM Everywhere
+aliases:
+  - LLM Everywhere
+  - LLM for everything
+definition: An anti‑pattern where a large language model is selected as the default component for any task, without evaluating whether a simpler, cheaper, or more reliable technique would suffice.
+classification_rationale: The pattern is classified as an AntiPattern because it systematically ignores trade‑offs such as latency, cost, and data privacy, leading to over‑engineered solutions. A borderline case is the "Simplest Sufficient Solution" meta‑class, which emphasizes minimalism rather than defaulting to LLMs.
+domains:
+  - llm
+  - applications
+  - integration
+  - performance
+  - governance
+  - quality
+lifecycle:
+  - design
+  - implement
+  - deploy
+  - operate
+context: A product team adds a generative LLM to a search feature to answer user questions, even though the queries are simple keyword lookups that can be satisfied with BM25 and a few business rules.
+forces:
+  - Pressure to ship flashy AI features quickly
+  - Desire to leverage existing LLM investments
+when_not_to_use:
+  - When strict latency budgets exist
+  - When the data is protected or access‑controlled
+  - When reproducible, auditable answers are required
+failure_modes:
+  - Unpredictable hallucinations in mission‑critical responses
+  - Excessive cloud cost due to always‑on LLM inference
+  - Violation of privacy policies by generating content from restricted data
+worked_example: A help‑desk chatbot uses GPT‑4 to answer all support tickets, even those that are just “reset my password”. The model generates varied phrasing, consumes high CPU, and sometimes suggests non‑existent steps, causing user frustration and higher operational cost.
+counter_example: A legal‑review tool uses a fine‑tuned LLM only for drafting contract clauses after a deterministic clause library has been retrieved and validated, combining grounding with LLM generation where appropriate.
+misconceptions:
+  - LLMs are always more accurate than rule‑based systems
+  - The presence of an LLM guarantees better user experience
+self_test_question: Would the same user query be answered correctly, faster, and cheaper with a lexical search plus a few business rules instead of invoking an LLM?
+apparent_benefit: Perceived novelty and the promise of handling any query without explicit engineering.
+consequences:
+  - Higher operational expenditure
+  - Increased risk of hallucinated or non‑compliant outputs
+  - Erosion of user trust due to inconsistent answers
+symptoms:
+  - Spike in inference cost without matching gain in relevance
+  - Frequent complaints about irrelevant or fabricated answers
+  - Monitoring alerts showing latency breaches on simple queries
+refactored_solution: 'Apply the "Simplest Sufficient Solution" principle: start with deterministic retrieval (e.g., BM25 or hybrid search) and business‑rule boosting; only add an LLM for cases that truly need generative reasoning, and guard it with grounding and provenance checks.'
+relations:
+  conflicts_with:
+    - blind-llm-trust
+    - simplest-sufficient-solution
+  alternative_to:
+    - ground-before-generate
+  applicable_when:
+    - out-of-domain-zero-shot
+    - global-sensemaking-questions
+  contraindicated_when:
+    - strict-latency-budget
+    - access-controlled-content
+    - citations-required
+  requires:
+    - cost-efficiency
+    - privacy
+    - latency
+prerequisites:
+  - ground-before-generate
+  - accuracy
+  - robustness
+  - cost-efficiency
+distinguished_from:
+  - entity: simplest-sufficient-solution
+    criterion: LLM Everywhere pushes a heavyweight generative model onto every problem, whereas Simplest Sufficient Solution selects the minimal viable technique that meets the functional requirements.
+  - entity: blind-llm-trust
+    criterion: Both patterns over‑rely on LLMs, but Blind LLM Trust ignores evidence of failure, while LLM Everywhere does so by defaulting to LLMs even when cheaper alternatives exist.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Anti-patterns::LLM everywhere'

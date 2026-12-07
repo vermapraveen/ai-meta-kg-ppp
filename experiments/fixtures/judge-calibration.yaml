@@ -1,0 +1,5 @@
+# Human labels for calibrating the auxiliary LLM judge (learner-owned).
+# For each item: an answer + its cited context, your verdict (human: true = supported), and later the judge's verdict
+# (record it with aimkg.lab.oracles.llm_judge, or by hand).
+# The judge is only used for pass/fail when agreement >= 0.8 on >= 10 labelled items.
+items: []

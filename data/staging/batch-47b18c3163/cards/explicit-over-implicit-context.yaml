@@ -1,0 +1,72 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: explicit-over-implicit-context
+type: Principle
+label: Explicit over Implicit Context
+aliases:
+  - Explicit context
+  - Prefer explicit context
+definition: When designing retrieval or generation pipelines, surface any information the model needs to reason about as clear, concrete text rather than assuming the model can infer or recall hidden details.
+classification_rationale: The guidance is a normative rule about how systems should be built, fitting the Principle meta‑class. A borderline alternative could be a Design Pattern, but it lacks concrete implementation steps.
+domains:
+  - context
+  - retrieval
+  - rag
+  - llm
+  - semantic-technologies
+  - quality
+  - observability
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+context: Applies to any component that consumes external knowledge—vector stores, prompts, tool outputs, or API responses—where the downstream model must understand the surrounding situation.
+forces:
+  - Comprehensibility vs. latency (more explicit text increases token length)
+  - User trust vs. information overload (too much detail can overwhelm users)
+  - Security vs. transparency (exposing context may reveal sensitive data)
+when_not_to_use:
+  - Extreme bandwidth or strict token‑budget constraints
+  - Situations requiring real‑time sub‑100 ms latency where added context would cause timeouts
+  - When the context is classified or privacy‑restricted and cannot be exposed
+failure_modes:
+  - Omitted details cause model hallucination or factual error
+  - Over‑explicit context inflates prompt size, hitting model limits and degrading relevance
+  - Excessive detail distracts the model, leading to lower recall
+worked_example: 'A customer asks: “What are the refund rules for premium subscriptions?” The system retrieves the exact policy paragraph and injects it verbatim into the prompt: “Refund policy: Premium subscriptions are eligible for a full refund within 30 days if not used.” The model then answers correctly without guessing.'
+counter_example: The same query is answered without attaching the policy text, assuming the model knows the rule. The model replies “Refunds are not allowed,” which is factually wrong because the policy permits a 30‑day window.
+misconceptions:
+  - Explicit context always improves performance regardless of size.
+  - Implicit context is unsafe, so it should never be used.
+self_test_question: If a query depends on a time‑sensitive regulation, should the system embed the regulation text in the prompt or rely on the model’s pre‑training knowledge? Explain why.
+statement: Always provide needed context explicitly rather than relying on hidden or assumed information.
+rationale: Explicit context reduces ambiguity, improves reproducibility, and makes failures easier to diagnose, especially in retrieval‑augmented generation where the model’s knowledge cutoff may be outdated.
+tensions:
+  - Transparency vs. privacy
+  - Performance overhead vs. completeness
+  - User effort (curating context) vs. system autonomy
+relations:
+  addresses:
+    - stale-context
+  conflicts_with:
+    - least-context
+  motivates:
+    - context-provenance
+prerequisites:
+  - clarification
+  - context-provenance
+distinguished_from:
+  - entity: least-context
+    criterion: Explicit over Implicit Context insists on surfacing all necessary background, whereas Least Context tries to minimize any added information, potentially omitting crucial details.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::explicit over implicit context'

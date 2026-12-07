@@ -1,0 +1,119 @@
+@prefix mkg:     <https://ai-mkg.example.org/ontology#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+
+# AI-MKG relations. Direction, domain/range, inverse and symmetry are declared only where justified.
+# Remember: under OWL semantics rdfs:domain/rdfs:range are *inference* axioms, not constraints.
+# A wrongly-typed object is not rejected; it is inferred to have the range type, which may then
+# clash with a disjointness axiom. Structural constraints live in shapes/ (SHACL).
+# No relation here is transitive. Transitive questions (learning paths) use SPARQL property paths.
+
+<https://ai-mkg.example.org/ontology/relations>
+    a owl:Ontology ;
+    owl:imports <https://ai-mkg.example.org/ontology> ;
+    rdfs:label "AI-MKG relations"@en .
+
+# ---------------------------------------------------------------------------
+# Structural relations between knowledge entities (authored directly on cards)
+# ---------------------------------------------------------------------------
+
+mkg:motivates a owl:ObjectProperty ;
+    rdfs:domain mkg:Principle ; rdfs:range mkg:KnowledgeEntity ;
+    owl:inverseOf mkg:realizedBy ;
+    rdfs:comment "Principle -> pattern/practice it motivates. The main carrier of 'why'."@en .
+mkg:realizedBy a owl:ObjectProperty .
+
+mkg:measures a owl:ObjectProperty ;
+    rdfs:domain mkg:Metric ; rdfs:range mkg:QualityAttribute ;
+    owl:inverseOf mkg:measuredBy .
+mkg:measuredBy a owl:ObjectProperty .
+
+mkg:prerequisiteOf a owl:ObjectProperty ;
+    rdfs:domain mkg:KnowledgeEntity ; rdfs:range mkg:KnowledgeEntity ;
+    owl:inverseOf mkg:hasPrerequisite ;
+    rdfs:comment "X prerequisiteOf Y: understand X before Y. Must be acyclic (checked by SHACL)."@en .
+mkg:hasPrerequisite a owl:ObjectProperty .
+
+mkg:specializes a owl:ObjectProperty ;
+    rdfs:subPropertyOf skos:broader ;
+    rdfs:domain mkg:KnowledgeEntity ; rdfs:range mkg:KnowledgeEntity ;
+    rdfs:comment "X specializes Y: X is a narrower kind of Y (hybrid search specializes search). Not transitive."@en .
+
+mkg:variantOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf skos:broader ;
+    rdfs:domain mkg:KnowledgeEntity ; rdfs:range mkg:KnowledgeEntity ;
+    rdfs:comment "X variantOf Y: X keeps Y's core idea but changes a defining component (GraphRAG variantOf RAG)."@en .
+
+mkg:implements a owl:ObjectProperty ;
+    rdfs:domain mkg:KnowledgeEntity ; rdfs:range mkg:KnowledgeEntity ;
+    rdfs:comment "X implements Y: X is a concrete realization of technique/pattern Y (BM25 implements lexical search)."@en .
+
+mkg:conformsTo a owl:ObjectProperty ; rdfs:range mkg:Standard .
+mkg:addresses a owl:ObjectProperty ;
+    rdfs:comment "Design intent: X is meant to address problem Y. Whether it actually helps is an empirical Assertion."@en .
+mkg:requires a owl:ObjectProperty ; rdfs:comment "X cannot function without Y."@en .
+mkg:dependsOn a owl:ObjectProperty ; rdfs:comment "X's quality depends on Y, but X can run without it."@en .
+mkg:validatedBy a owl:ObjectProperty ; rdfs:comment "X can be validated by test pattern/case Y."@en .
+
+mkg:complements a owl:ObjectProperty, owl:SymmetricProperty .
+mkg:conflictsWith a owl:ObjectProperty, owl:SymmetricProperty .
+mkg:alternativeTo a owl:ObjectProperty, owl:SymmetricProperty .
+mkg:comparedWith a owl:ObjectProperty, owl:SymmetricProperty .
+mkg:distinguishedFrom a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:comment "Derived from mkg:Distinction resources; the criterion lives on the Distinction."@en .
+
+mkg:belongsToDomain a owl:ObjectProperty ; rdfs:range mkg:EngineeringDomain .
+mkg:lifecycleStage a owl:ObjectProperty ; rdfs:range mkg:LifecycleStage .
+mkg:applicableWhen a owl:ObjectProperty ; rdfs:range mkg:ApplicabilityCondition .
+mkg:contraindicatedWhen a owl:ObjectProperty ; rdfs:range mkg:ApplicabilityCondition .
+mkg:hasImplementation a owl:ObjectProperty ; rdfs:range mkg:Implementation .
+
+# ---------------------------------------------------------------------------
+# Empirical relations. Used ONLY as the mkg:assertionPredicate of an mkg:Assertion,
+# never as direct triples, because they are condition-dependent and evidence-bearing.
+# ---------------------------------------------------------------------------
+
+mkg:EmpiricalRelation a owl:Class ; rdfs:label "Empirical relation"@en ;
+    rdfs:comment "Properties that may only appear as assertion predicates."@en .
+mkg:mayImprove a owl:ObjectProperty, mkg:EmpiricalRelation .
+mkg:mayDegrade a owl:ObjectProperty, mkg:EmpiricalRelation .
+mkg:mayCause a owl:ObjectProperty, mkg:EmpiricalRelation .
+
+# ---------------------------------------------------------------------------
+# Assertion, evidence and distinction structure
+# ---------------------------------------------------------------------------
+
+mkg:assertionSubject a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain mkg:Assertion .
+mkg:assertionPredicate a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain mkg:Assertion .
+mkg:assertionObject a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain mkg:Assertion .
+mkg:measuredWith a owl:ObjectProperty ; rdfs:domain mkg:Assertion ; rdfs:range mkg:Metric .
+mkg:condition a owl:ObjectProperty ; rdfs:domain mkg:Assertion ; rdfs:range mkg:ApplicabilityCondition .
+mkg:hasEvidence a owl:ObjectProperty ; rdfs:domain mkg:Assertion ; rdfs:range mkg:Evidence .
+mkg:supportedBy a owl:ObjectProperty ; rdfs:subPropertyOf mkg:hasEvidence ;
+    rdfs:comment "Reserved: evidence with stance 'supports' (derivable)."@en .
+mkg:contradictedBy a owl:ObjectProperty ; rdfs:subPropertyOf mkg:hasEvidence ;
+    rdfs:comment "Reserved: evidence with stance 'contradicts' (derivable)."@en .
+mkg:evidenceSource a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain mkg:Evidence ; rdfs:range mkg:Source .
+mkg:between a owl:ObjectProperty ; rdfs:domain mkg:Distinction ; rdfs:range mkg:KnowledgeEntity .
+mkg:declaredBy a owl:ObjectProperty ; rdfs:domain mkg:Distinction ; rdfs:range mkg:KnowledgeEntity .
+
+# ---------------------------------------------------------------------------
+# Inference bookkeeping (Phase 5). Produced only in the inferred named graphs.
+# ---------------------------------------------------------------------------
+
+mkg:potentiallyContradicts a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:domain mkg:Assertion ; rdfs:range mkg:Assertion ;
+    rdfs:comment "Derived: opposite-effect assertions on the same subject/object under identical conditions."@en .
+mkg:evidenceState a owl:DatatypeProperty ; rdfs:comment "Derived evidence state, e.g. 'contested'."@en .
+mkg:InferenceRun a owl:Class ; rdfs:subClassOf mkg:SupportingResource, prov:Activity ; rdfs:label "Inference run"@en .
+mkg:Derivation a owl:Class ; rdfs:subClassOf mkg:SupportingResource ; rdfs:label "Derivation"@en ;
+    rdfs:comment "Justification of one inferred triple: the rule and premises that produced it."@en .
+mkg:rule a owl:DatatypeProperty .
+mkg:profile a owl:DatatypeProperty .
+mkg:reasoner a owl:DatatypeProperty .
+mkg:inputHash a owl:DatatypeProperty .
+mkg:tripleCount a owl:DatatypeProperty .
+mkg:layer a owl:DatatypeProperty .

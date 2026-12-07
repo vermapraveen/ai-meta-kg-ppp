@@ -1,0 +1,3 @@
+# Rule: an assertion with both supporting and contradicting evidence is contested.
+CONSTRUCT { ?a mkg:evidenceState "contested" . }
+WHERE { ?a a mkg:Assertion ; mkg:hasEvidence/mkg:stance "supports" ; mkg:hasEvidence/mkg:stance "contradicts" . }

@@ -1,0 +1,374 @@
+# Phase 3 seed: search, retrieval and context entries (agent drafts, review: proposed).
+cards:
+  - id: semantic-search
+    type: Technique
+    label: Semantic search
+    aliases: [Meaning-based search, Neural search]
+    definition: >
+      Search that ranks documents by similarity of meaning to the query rather than by shared surface terms, using
+      learned representations (dense embeddings, learned sparse representations or cross-encoders).
+    classification_rationale: >
+      A technique defined by its goal (match meaning); dense retrieval specializes it. Drafted as Technique rather than
+      synonym of dense retrieval - see ADR 0004 borderline table.
+    domains: [search, retrieval]
+    lifecycle: [design]
+    sources: [reimers-gurevych-2019-sbert]
+    prerequisites: [lexical-search]
+    context: Search over natural-language content where users paraphrase.
+    forces:
+      - Meaning-level matching recovers paraphrases but blurs exact identifiers.
+      - Learned models must be trained, versioned and evaluated per domain.
+    when_not_to_use:
+      - Exact-lookup workloads (codes, IDs, legal citations) without a lexical companion.
+    failure_modes:
+      - Topically similar but non-answering documents rank highly.
+    worked_example: >
+      "laptop gets hot and slow" retrieves an article on thermal throttling that shares none of the query's words.
+    counter_example: >
+      Searching a parts catalogue by exact SKU with an embedding model alone.
+    misconceptions:
+      - Semantic search requires a vector database.
+      - Semantic search and dense retrieval are synonyms.
+    self_test_question: >
+      Name a semantic search method that is not dense retrieval.
+    distinguished_from:
+      - entity: dense-retrieval
+        criterion: Semantic search is the goal of matching meaning; dense retrieval is one way to do it (single-vector bi-encoders). Learned sparse models and cross-encoders are semantic without being dense retrieval.
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: query-rewriting
+    type: Technique
+    label: Query rewriting
+    aliases: [Query reformulation, Query expansion (LLM-based), HyDE-style rewriting]
+    definition: >
+      Transforming the user's query before retrieval - expanding, clarifying, decomposing or paraphrasing it, often
+      with an LLM - so that it better matches how relevant documents are written.
+    classification_rationale: >
+      A concrete method applied inside a retrieval pipeline; HyDE and LLM rewriters are specific implementations.
+    domains: [query-and-ranking, retrieval]
+    lifecycle: [implement, optimize]
+    sources: [ma-2023-query-rewriting, gao-2022-hyde]
+    prerequisites: [lexical-search, dense-retrieval]
+    context: Conversational or underspecified queries; vocabulary mismatch between users and documents.
+    forces:
+      - Rewrites can add the missing vocabulary but can also drift from the user's intent.
+      - Every rewrite is an extra model call on the critical path.
+    when_not_to_use:
+      - Exact-identifier queries, which rewriting can corrupt.
+      - Tight latency budgets without caching of rewrites.
+    failure_modes:
+      - The rewriter "answers" the question and injects its own (possibly wrong) facts into the query.
+      - Follow-up questions rewritten without conversation context.
+    worked_example: >
+      "what about for contractors?" is rewritten to "parental leave policy for contractors" using the previous turn.
+    counter_example: >
+      Rewriting "E1234" into "error code meaning troubleshooting", losing the identifier.
+    misconceptions:
+      - Rewriting always helps recall.
+    self_test_question: >
+      How would you detect that a query rewriter has drifted from user intent, without human labels?
+    relations:
+      complements: [semantic-search]
+    assertions:
+      - id: query-rewriting-improves-accuracy
+        predicate: mayImprove
+        object: accuracy
+        metric: recall-at-k
+        conditions: [vocabulary-mismatch]
+        rationale: Rewrites supply vocabulary that relevant documents use.
+        evidence:
+          - {source: ma-2023-query-rewriting, locator: "to locate: main results", stance: supports}
+          - {source: gao-2022-hyde, locator: "to locate: zero-shot results", stance: supports}
+      - id: query-rewriting-degrades-latency
+        predicate: mayDegrade
+        object: latency
+        metric: p95-latency
+        rationale: Adds an LLM call before retrieval.
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: permission-aware-retrieval
+    type: DesignPattern
+    label: Permission-aware retrieval
+    aliases: [ACL-filtered retrieval, Security trimming, Document-level access control in RAG]
+    definition: >
+      Enforce the requesting user's access rights inside retrieval, so that only documents the user may read can enter
+      the model's context.
+    classification_rationale: >
+      A named, reusable solution to a recurring problem (assistants leaking content across permission boundaries) with
+      forces and variants (pre-filter, post-filter, per-tenant index). No canonical source identified yet.
+    domains: [retrieval, governance, context]
+    lifecycle: [design, implement, operate]
+    prerequisites: [lexical-search, dense-retrieval]
+    problem: A shared index over access-controlled content lets any user's question surface any document.
+    solution: >
+      Store ACL metadata with every chunk, resolve the user's identity and groups at query time, and apply the filter
+      inside the search (pre-filtering) rather than on the final answer.
+    resulting_context: >
+      Retrieval results differ per user; caches and evaluation sets must be permission-scoped; ACL sync becomes a critical pipeline.
+    consequences:
+      - Every index and cache becomes identity-dependent.
+      - Evaluation must be repeated per permission profile.
+    tradeoffs:
+      - Security versus latency (filter evaluation) and recall (aggressive pre-filters can starve ANN search).
+      - Freshness of permissions versus cost of re-syncing ACLs.
+    context: Enterprise RAG over SharePoint, wikis, tickets or mailboxes with heterogeneous permissions.
+    forces:
+      - Users expect complete answers; permissions are fine-grained and change.
+      - ANN indexes perform worse with highly selective filters.
+      - Source systems express permissions differently.
+    when_not_to_use:
+      - Fully public corpora.
+    failure_modes:
+      - Permissions synced daily while revocations must apply immediately.
+      - Post-filtering top-K leaves zero results for restricted users.
+      - Semantic cache shared across users returns another user's answer.
+    worked_example: >
+      A query carries the user's group claims; the vector search applies "acl_groups IN (...)" as a filter before
+      similarity ranking.
+    counter_example: >
+      Retrieving with a service account and asking the model "not to reveal confidential information".
+    misconceptions:
+      - Instructing the model not to reveal content is an access control.
+    self_test_question: >
+      Why does post-filtering the top 10 results fail users with narrow permissions, and what fixes it?
+    relations:
+      complements: [hybrid-search, rag, context-provenance]
+      applicable_when: [access-controlled-content]
+    assertions:
+      - id: permission-aware-retrieval-degrades-latency
+        predicate: mayDegrade
+        object: latency
+        metric: p95-latency
+        conditions: [access-controlled-content]
+        rationale: Identity resolution and filter evaluation add work per query; selective filters can slow ANN search.
+    evidence_status: unsupported
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: semantic-caching
+    type: DesignPattern
+    label: Semantic caching
+    aliases: [Semantic cache, Embedding-keyed cache]
+    definition: >
+      Reuse a stored response when a new request is semantically similar (by embedding similarity above a threshold)
+      to a previously answered one, instead of recomputing it.
+    classification_rationale: >
+      A reusable solution to a recurring problem (repeated, paraphrased requests are expensive) with clear forces
+      (hit rate vs false hits vs staleness); a design pattern rather than a product.
+    domains: [performance, llm]
+    lifecycle: [implement, optimize, operate]
+    sources: [bang-2023-gptcache]
+    prerequisites: [dense-retrieval]
+    problem: Many requests are paraphrases of earlier ones, yet each pays full retrieval and generation cost and latency.
+    solution: >
+      Embed each request, look up the nearest cached request; if similarity exceeds a threshold (and scope keys such as
+      user permissions and data version match), return the cached response; otherwise compute and store.
+    resulting_context: >
+      Lower cost and latency on hits; a similarity threshold to tune; invalidation and scoping rules to maintain.
+    consequences:
+      - False hits return an answer to a different question.
+      - Cached answers go stale when sources change.
+    tradeoffs:
+      - Hit rate versus false-hit rate (threshold).
+      - Cost and latency versus freshness.
+    context: High-volume assistants with repetitive questions (FAQ-like traffic).
+    forces:
+      - Similar wording does not guarantee the same intent ("cancel my order" vs "can I cancel orders").
+      - Answers may depend on user, time and permissions.
+    when_not_to_use:
+      - Personalized or permission-dependent answers without per-scope cache keys.
+      - Rapidly changing source data.
+    failure_modes:
+      - A cache shared across tenants leaks answers.
+      - Threshold tuned on a demo set produces false hits in production.
+    worked_example: >
+      "How do I reset my password?" and "password reset steps" hit the same cached answer, keyed by help-center version.
+    counter_example: >
+      Caching "what is my balance?" across users.
+    misconceptions:
+      - A semantic cache is just an exact-match cache with embeddings - false hits are a new failure mode.
+    self_test_question: >
+      Which two keys besides the query embedding must a semantic cache include for an access-controlled assistant?
+    relations:
+      contraindicated_when: [frequently-changing-corpus]
+      applicable_when: [repeated-similar-queries]
+    assertions:
+      - id: semantic-caching-improves-latency
+        predicate: mayImprove
+        object: latency
+        metric: p95-latency
+        conditions: [repeated-similar-queries]
+        rationale: Hits skip retrieval and generation.
+        evidence:
+          - {source: bang-2023-gptcache, locator: "to locate: evaluation section", stance: supports}
+      - id: semantic-caching-improves-cost-efficiency
+        predicate: mayImprove
+        object: cost-efficiency
+        conditions: [repeated-similar-queries]
+        rationale: Hits avoid model calls.
+      - id: semantic-caching-may-cause-stale-context
+        predicate: mayCause
+        object: stale-context
+        conditions: [frequently-changing-corpus]
+        rationale: Cached answers outlive the source data they were generated from unless invalidated on change.
+      - id: semantic-caching-degrades-accuracy
+        predicate: mayDegrade
+        object: accuracy
+        rationale: False hits return answers to semantically similar but different questions.
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: context-compression
+    type: Technique
+    label: Context compression
+    aliases: [Prompt compression, Context distillation (inference-time)]
+    definition: >
+      Reducing the token count of retrieved or accumulated context before generation - by extractive selection,
+      abstractive summarization or token pruning - while trying to preserve the information the task needs.
+    classification_rationale: >
+      A concrete method applied inside context assembly; LLMLingua and RECOMP are implementations.
+    domains: [context, llm, performance]
+    lifecycle: [implement, optimize]
+    sources: [jiang-2023-llmlingua, xu-2023-recomp]
+    prerequisites: [rag]
+    context: RAG and agents whose context budget, cost or latency is dominated by retrieved text.
+    forces:
+      - Fewer tokens lower cost and latency.
+      - Every compression step can drop the one fact the answer needed.
+      - Compression itself costs a model call unless extractive.
+    when_not_to_use:
+      - Legal or compliance answers that must quote verbatim.
+      - When retrieved context is already small.
+    failure_modes:
+      - Abstractive compression introduces content not present in the source.
+      - Provenance lost - compressed text cannot be traced back to source passages.
+    worked_example: >
+      Keep only the sentences of each retrieved chunk that a small model scores as relevant, cutting context by half, and verify groundedness did not drop.
+    counter_example: >
+      Summarizing a contract clause and then answering "what exactly does clause 7 say?".
+    misconceptions:
+      - Compression is free quality-wise if the summary reads well.
+    self_test_question: >
+      Why is extractive compression easier to keep grounded and attributable than abstractive compression?
+    relations:
+      alternative_to: [context-stuffing]
+    assertions:
+      - id: context-compression-improves-cost-efficiency
+        predicate: mayImprove
+        object: cost-efficiency
+        rationale: Fewer input tokens per request.
+        evidence:
+          - {source: jiang-2023-llmlingua, locator: "to locate: compression ratio vs performance results", stance: supports}
+      - id: context-compression-degrades-accuracy
+        predicate: mayDegrade
+        object: accuracy
+        rationale: Aggressive compression can remove information needed for the answer.
+        evidence:
+          - {source: xu-2023-recomp, locator: "to locate: results at high compression", stance: supports}
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: context-provenance
+    type: DesignPattern
+    label: Context provenance
+    aliases: [Source attribution metadata, Context lineage]
+    definition: >
+      Carry, with every item placed in a model's context, machine-readable metadata about where it came from - source,
+      version, timestamp, access scope and retrieval path - and propagate it to the answer and logs.
+    classification_rationale: >
+      A system-design solution (not a team activity), so DesignPattern rather than Practice; see ADR 0004.
+    domains: [context, governance, observability]
+    lifecycle: [design, implement, operate]
+    sources: [w3c-prov-o-2013]
+    problem: Answers cannot be cited, audited, debugged or checked for freshness because context items are anonymous text.
+    solution: >
+      Wrap each context item in a record {source id, version, timestamp, ACL scope, retriever, score}; require answers to
+      reference item ids; log the records with the answer.
+    resulting_context: >
+      Answers become traceable; stale or unauthorized items become detectable; prompts are slightly larger.
+    consequences:
+      - Enables citations, audits and context ablation.
+      - Requires every ingestion path to preserve metadata.
+    tradeoffs:
+      - Traceability versus token overhead and pipeline complexity.
+    context: Assistants subject to audit, citation or freshness requirements.
+    forces:
+      - Metadata costs tokens and engineering effort.
+      - Without it, debugging a wrong answer means guessing which chunk caused it.
+    when_not_to_use:
+      - Throwaway prototypes with a single static document.
+    failure_modes:
+      - Metadata dropped by a chunking or compression step.
+      - Citations point at the document, not the passage, so support cannot be verified.
+    worked_example: >
+      Each chunk enters the prompt as "[doc:policy-17 v3 2026-10-01] ..."; the answer cites [doc:policy-17 v3] and the log stores the full record.
+    counter_example: >
+      Concatenating retrieved text with no identifiers and asking the model to "cite sources".
+    misconceptions:
+      - Provenance is only for compliance; it is equally a debugging tool.
+    self_test_question: >
+      Which provenance field lets you detect stale context, and which lets you detect an access-control leak?
+    relations:
+      addresses: [stale-context, hallucination]
+      applicable_when: [citations-required]
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: structured-output
+    type: Technique
+    label: Structured output
+    aliases: [JSON mode, Schema-guided generation]
+    definition: >
+      Constraining a model's output to a machine-checkable structure (JSON Schema, grammar, enum), either by
+      constrained decoding or by validation and retry, so downstream code can consume it reliably.
+    classification_rationale: >
+      A concrete method applied within LLM pipelines; guided-generation libraries and provider JSON modes implement it.
+    domains: [llm, integration]
+    lifecycle: [implement]
+    sources: [willard-louf-2023]
+    context: Extraction, tool calling, routing and any LLM output consumed by code.
+    forces:
+      - Strict schemas make parsing reliable but can push the model into filling fields it has no evidence for.
+      - Constrained decoding needs access to the decoder; validate-and-retry adds latency.
+    when_not_to_use:
+      - Free-form prose for humans.
+    failure_modes:
+      - Schema-valid but semantically wrong values (valid date, wrong date).
+      - Required fields force fabrication instead of "unknown".
+    worked_example: >
+      An extraction step must return {"invoice_id": string, "amount": number, "currency": enum, "confidence": low|medium|high}; nulls are allowed when absent.
+    counter_example: >
+      Parsing free text with regular expressions and retrying until something matches.
+    misconceptions:
+      - Valid JSON means a correct answer.
+    self_test_question: >
+      How should a schema represent "the document does not say", and why does that matter for hallucination?
+    distinguished_from:
+      - entity: semantic-correctness
+        criterion: Structured output guarantees syntactic shape; semantic correctness asks whether the values mean the right thing.
+    relations:
+      complements: [tool-routing, plan-and-execute]
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}

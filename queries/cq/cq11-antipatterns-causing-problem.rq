@@ -1,0 +1,8 @@
+# CQ11: Which anti-patterns may cause a given problem, and what is the refactored solution?
+SELECT ?id ?refactoredSolution
+WHERE {
+  ?a a mkg:Assertion ; mkg:assertionPredicate mkg:mayCause ; mkg:assertionObject {{problem}} ; mkg:assertionSubject ?x .
+  ?x a mkg:AntiPattern ; mkg:id ?id .
+  OPTIONAL { ?x mkg:refactoredSolution ?refactoredSolution }
+}
+ORDER BY ?id

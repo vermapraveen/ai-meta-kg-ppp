@@ -1,0 +1,195 @@
+# Phase 3 seed: problems and anti-patterns (agent drafts, review: proposed).
+cards:
+  - id: hallucination
+    type: Problem
+    label: Hallucination
+    aliases: [Confabulation, Fabrication, Unfaithful generation]
+    definition: >
+      A model output that presents content as fact although it is unsupported by the provided evidence and/or false
+      with respect to the world.
+    classification_rationale: >
+      An observable undesirable condition that recurs across systems; a specific incident would be a Scenario (ADR 0004).
+    domains: [llm, rag, quality]
+    lifecycle: [validate, operate]
+    sources: [ji-2023-hallucination-survey]
+    symptoms:
+      - Citations to sources or passages that do not exist or do not say what is claimed.
+      - Confident specific numbers, names or dates absent from the context.
+    causes:
+      - Missing or irrelevant evidence in context.
+      - Decoding favours fluent continuations over abstention.
+      - Training data errors or knowledge cut-off.
+    context: Any generative system whose outputs are read as factual.
+    forces:
+      - Users reward complete, confident answers over abstentions.
+      - Detecting unsupported claims requires claim-level verification.
+    when_not_to_use:
+      - "As a label for every wrong answer: wrong-but-grounded answers point to retrieval or data defects instead."
+    failure_modes:
+      - Treating hallucination rate as a single model property, independent of task and context.
+    worked_example: >
+      A support bot invents a refund policy clause; the retrieved passages contain no such clause.
+    counter_example: >
+      The bot quotes last year's policy accurately from an outdated document - that is stale context, not hallucination.
+    misconceptions:
+      - RAG eliminates hallucination.
+      - Hallucination only means inventing facts (it also includes unfaithful summaries of given text).
+    self_test_question: >
+      How would you tell apart, from logs alone, a hallucination from an answer grounded in stale context?
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: ambiguous-business-terminology
+    type: Problem
+    label: Ambiguous business terminology
+    aliases: [Term ambiguity, Semantic ambiguity in business language]
+    definition: >
+      The same business term carries different meanings across teams or systems (or different terms mean the same
+      thing), so a question or metric cannot be interpreted unambiguously without explicit definitions.
+    classification_rationale: >
+      An observable condition in organizations and their data that causes wrong answers; a Problem, addressed by
+      semantic layers and ubiquitous language.
+    domains: [data-and-knowledge]
+    lifecycle: [discover, design]
+    sources: [evans-2003-ddd]
+    symptoms:
+      - Two dashboards show different values for "revenue" or "active customer".
+      - Assistants answer confidently with whichever definition the retrieved document happened to use.
+    causes:
+      - No shared, governed vocabulary.
+      - Bounded contexts merged without explicit translation.
+    context: Analytics assistants, text-to-SQL and enterprise search across departments.
+    forces:
+      - Each team's definition is locally correct.
+      - Central governance is slow and contested.
+    when_not_to_use:
+      - "Single-team domains with one authoritative glossary (the problem is absent)."
+    failure_modes:
+      - Resolving ambiguity silently instead of asking a clarifying question or stating the definition used.
+    worked_example: >
+      "Bookings" means signed contracts in Sales and recognized revenue in Finance; the assistant must ask or state which.
+    counter_example: >
+      A glossary page exists but no system references it, so every pipeline re-implements its own definition.
+    misconceptions:
+      - Better models resolve terminology ambiguity on their own.
+    self_test_question: >
+      Why can a perfectly accurate text-to-SQL model still give the wrong revenue number?
+    distinguished_from:
+      - entity: semantic-correctness
+        criterion: Ambiguous terminology is a property of the organization's language (the cause); semantic correctness is a property of an output (the effect being judged).
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: stale-context
+    type: Problem
+    label: Stale context
+    aliases: [Outdated context, Context staleness]
+    definition: >
+      Information placed in a model's context is outdated relative to the current state of the source of truth, so
+      outputs that faithfully use it are wrong.
+    classification_rationale: >
+      Drafted as a Problem (an observable condition) rather than an AntiPattern: the chosen solution that produces it
+      (serving cached or long-lived context without freshness checks) is the anti-pattern. See ADR 0004 borderline table.
+    domains: [context, rag, data-and-knowledge]
+    lifecycle: [operate]
+    symptoms:
+      - Answers cite superseded document versions or old prices.
+      - Correct answers after an index rebuild, wrong ones before.
+    causes:
+      - Incremental indexing lag or failed sync jobs.
+      - Caches without invalidation on source change.
+      - Long-running agent memory not refreshed.
+    context: RAG, semantic caches and agent memory over sources that change.
+    forces:
+      - Fresh data requires frequent re-indexing and cache invalidation, which costs money.
+      - Caching improves latency and cost.
+    when_not_to_use:
+      - Archival corpora that never change.
+    failure_modes:
+      - Freshness is not observable because context items carry no timestamps or versions.
+    worked_example: >
+      A pricing assistant quotes last month's price because the semantic cache kept the earlier answer.
+    counter_example: >
+      The model invents a price absent from any source - that is hallucination.
+    misconceptions:
+      - Grounded answers are up to date.
+    self_test_question: >
+      Which metadata would you attach to every context item so stale context is detectable at answer time?
+    distinguished_from:
+      - entity: hallucination
+        criterion: Stale context produces wrong answers that are faithful to the provided evidence; hallucination produces content not supported by the evidence.
+    evidence_status: unsupported
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: context-stuffing
+    type: AntiPattern
+    label: Context stuffing
+    aliases: [Prompt stuffing, Dump everything into the prompt]
+    definition: >
+      Placing as much potentially relevant material as fits into the model's context window instead of selecting,
+      ranking and compressing the evidence the task actually needs.
+    classification_rationale: >
+      A chosen solution with an apparent benefit (no retrieval tuning, "the model will find it") and net negative
+      consequences; it has a refactored solution, so it is an AntiPattern rather than a Problem.
+    domains: [context, llm]
+    lifecycle: [design, implement]
+    sources: [liu-2023-lost-in-the-middle]
+    apparent_benefit: No ranking or selection logic to build; maximal recall of anything possibly relevant.
+    consequences:
+      - Higher token cost and latency per request.
+      - Relevant evidence diluted among distractors; positions in the middle of long contexts may be used less.
+      - Harder to attribute answers and to enforce access control per item.
+    symptoms:
+      - Prompts routinely near the context limit.
+      - Quality does not improve (or drops) when more documents are added.
+    refactored_solution: >
+      Select and rank evidence (hybrid search, reranking), compress it, budget tokens per source, and attach provenance to each item.
+    context: RAG and agents with long-context models.
+    forces:
+      - Long context windows make stuffing technically possible.
+      - Retrieval tuning is effortful and its benefits are not obvious without measurement.
+    when_not_to_use:
+      - "N/A as a solution; acceptable only for one-off exploration of a small, fully relevant document."
+    failure_modes:
+      - Ablation is never run, so nobody knows which context items help.
+    worked_example: >
+      Replacing "top-50 chunks, 30k tokens" with "top-8 reranked chunks, 4k tokens" and measuring groundedness and cost before and after.
+    counter_example: >
+      Summarizing a single 10-page contract that fits comfortably in context - the whole document is the evidence.
+    misconceptions:
+      - Bigger context windows make retrieval unnecessary.
+    self_test_question: >
+      Design an ablation that would show whether the last 20 chunks in a stuffed prompt help or hurt.
+    assertions:
+      - id: context-stuffing-degrades-accuracy-long-context
+        predicate: mayDegrade
+        object: accuracy
+        conditions: [long-context-window]
+        rationale: Models may use information in the middle of long contexts less reliably than at the edges.
+        evidence:
+          - {source: liu-2023-lost-in-the-middle, locator: "to locate: position-of-relevant-document results", stance: supports}
+      - id: context-stuffing-may-cause-hallucination
+        predicate: mayCause
+        object: hallucination
+        conditions: [long-context-window]
+        rationale: >
+          Hypothesis - when relevant evidence is buried among distractors, the model may fall back on parametric knowledge.
+          No supporting source yet; candidate for a context-ablation experiment.
+      - id: context-stuffing-degrades-cost-efficiency
+        predicate: mayDegrade
+        object: cost-efficiency
+        rationale: Token cost grows roughly linearly with context length.
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}

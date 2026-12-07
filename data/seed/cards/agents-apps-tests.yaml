@@ -1,0 +1,257 @@
+# Phase 3 seed: agents, applications and test patterns (agent drafts, review: proposed).
+cards:
+  - id: plan-and-execute
+    type: DesignPattern
+    label: Plan and execute
+    aliases: [Planner-executor, Plan-then-act]
+    definition: >
+      An agent pattern that first produces an explicit multi-step plan for a task and then executes the steps (often
+      with a separate executor), re-planning only when a step fails or new information invalidates the plan.
+    classification_rationale: >
+      A reusable solution to a recurring problem in agent design with forces and variants; DesignPattern.
+    domains: [agents]
+    lifecycle: [design, implement]
+    sources: [wang-2023-plan-and-solve, yao-2022-react]
+    prerequisites: [tool-routing]
+    problem: Step-by-step reactive agents lose track of the overall goal, repeat steps and are hard to inspect or bound.
+    solution: >
+      Generate a plan (list of steps with expected tools and outputs), validate it against budgets and permissions,
+      execute steps, and re-plan on failure.
+    resulting_context: >
+      Plans are inspectable and approvable before execution; total cost is bounded by plan length.
+    consequences:
+      - Human or policy approval can be applied to the plan.
+      - Rigid plans fail when early steps reveal surprises.
+    tradeoffs:
+      - Predictability and control versus adaptivity.
+      - An extra planning call versus fewer wasted tool calls.
+    context: Multi-step tasks with several tools (research, data analysis, workflow automation).
+    forces:
+      - Explicit plans aid control; reactive loops adapt better to surprises.
+      - Planning quality depends on the model knowing what tools can do.
+    when_not_to_use:
+      - Single-tool or single-step tasks.
+      - Highly exploratory tasks where each observation changes the next step.
+    failure_modes:
+      - The executor deviates from the plan without re-planning.
+      - Re-planning loops without a budget.
+    worked_example: >
+      "Compare Q3 churn across regions": plan = [query semantic layer for churn by region, compute deltas, chart, summarize]; the plan is checked against a 6-step budget before execution.
+    counter_example: >
+      Producing a 15-step plan to answer "what time is it in Tokyo?".
+    misconceptions:
+      - Planning removes the need for runtime limits.
+    self_test_question: >
+      When does plan-and-execute cost more tool calls than a reactive (ReAct-style) loop?
+    relations:
+      complements: [structured-output]
+      applicable_when: [autonomous-multi-step-tasks]
+    assertions:
+      - id: plan-and-execute-improves-accuracy
+        predicate: mayImprove
+        object: accuracy
+        conditions: [autonomous-multi-step-tasks]
+        rationale: >
+          Explicit planning reduces missing-step errors. Note the cited paper studies a prompting strategy, not an agent
+          runtime - check whether it actually supports this agent-level claim.
+        evidence:
+          - {source: wang-2023-plan-and-solve, locator: "to locate: error analysis (missing-step errors)", stance: supports}
+      - id: plan-and-execute-degrades-latency
+        predicate: mayDegrade
+        object: latency
+        rationale: Adds a planning call before the first action.
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: tool-routing
+    type: DesignPattern
+    label: Tool routing
+    aliases: [Tool selection, Function routing]
+    definition: >
+      Selecting which tool (function, API, retriever, sub-agent) should handle a request or step, using rules,
+      classifiers or the model itself constrained to a declared tool catalogue with schemas and permissions.
+    classification_rationale: >
+      A reusable solution to a recurring agent/integration problem with forces (coverage, accuracy, permissions); DesignPattern.
+    domains: [agents, integration]
+    lifecycle: [design, implement, operate]
+    sources: [schick-2023-toolformer, patil-2023-gorilla]
+    problem: With many tools, models pick the wrong tool, hallucinate tools or arguments, or call tools the user may not use.
+    solution: >
+      Maintain a catalogue of tools with descriptions, schemas and permission scopes; filter it per user and context;
+      route with deterministic rules where possible and model choice where needed; validate arguments before calling.
+    resulting_context: >
+      Tool choice becomes observable and testable (tool-selection tests); catalogue curation becomes ongoing work.
+    consequences:
+      - Fewer wrong or unauthorized calls.
+      - Routing errors become a measurable failure class.
+    tradeoffs:
+      - Flexibility (model-chosen tools) versus predictability (rule-based routing).
+      - Catalogue size versus selection accuracy.
+    context: Agents and assistants with more than a handful of tools.
+    forces:
+      - Large catalogues confuse selection; small ones limit capability.
+      - Tool descriptions are prompts and drift as tools change.
+    when_not_to_use:
+      - One or two tools with an obvious deterministic choice.
+    failure_modes:
+      - Ambiguous tool descriptions cause systematic mis-routing.
+      - Routing ignores permissions, exposing admin tools to all users.
+    worked_example: >
+      Revenue questions route deterministically to the semantic-layer tool; open questions go to RAG; only HR users see the HR tool.
+    counter_example: >
+      Exposing 80 tools to the model with one-line descriptions and hoping it chooses well.
+    misconceptions:
+      - Function calling solves tool selection.
+    self_test_question: >
+      How would you build a tool-selection test set, and what is its oracle?
+    relations:
+      complements: [plan-and-execute]
+    assertions:
+      - id: tool-routing-improves-accuracy
+        predicate: mayImprove
+        object: accuracy
+        rationale: Constraining selection to a curated, permission-filtered catalogue with argument validation reduces wrong calls.
+        evidence:
+          - {source: patil-2023-gorilla, locator: "to locate: API call accuracy / hallucination results", stance: supports}
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: rag-chatbot
+    type: ApplicationType
+    label: RAG chatbot
+    aliases: [Knowledge-base chatbot, Document Q&A assistant]
+    definition: >
+      A conversational application that answers user questions by retrieving from a document corpus and generating
+      grounded, ideally cited, responses across multiple turns.
+    classification_rationale: >
+      A category of end-user system built on the RAG architecture; ApplicationType.
+    domains: [applications, rag]
+    lifecycle: [design, deploy, operate]
+    prerequisites: [rag]
+    typical_components:
+      - Conversation state and follow-up resolution
+      - Query rewriting
+      - Hybrid retriever with permission filtering
+      - Reranker and context assembly with provenance
+      - Generator with citation and abstention behaviour
+      - Feedback capture and evaluation harness
+    context: Internal help desks, policy assistants, product documentation support.
+    forces:
+      - Users ask follow-ups that depend on earlier turns.
+      - Users expect an answer even when the corpus lacks one.
+    when_not_to_use:
+      - Questions answered by a structured system (orders, balances) - route to that system instead.
+    failure_modes:
+      - Follow-up "what about contractors?" retrieved without conversation context.
+      - Never abstains, so missing knowledge becomes hallucination.
+    worked_example: >
+      An HR chatbot answers leave-policy questions with citations, rewrites follow-ups, and says "I can't find that" when retrieval confidence is low.
+    counter_example: >
+      A chatbot used to compute payroll figures from PDFs.
+    misconceptions:
+      - A RAG chatbot is "an LLM plus a vector database".
+    self_test_question: >
+      List three behaviours a RAG chatbot needs beyond single-turn RAG.
+    relations:
+      requires: [rag]
+      validated_by: [context-ablation-testing]
+    evidence_status: unsupported
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: metamorphic-testing
+    type: TestPattern
+    label: Metamorphic testing
+    aliases: [Metamorphic relations testing]
+    definition: >
+      Testing without a full oracle by checking metamorphic relations - expected relationships between the outputs of
+      related inputs (e.g. a paraphrased question should yield an equivalent answer).
+    classification_rationale: >
+      A reusable strategy for testing a class of behaviour where exact expected outputs are unknown; TestPattern.
+    domains: [testing]
+    lifecycle: [validate]
+    sources: [chen-1998-metamorphic, segura-2016-metamorphic-survey]
+    fixture: A set of source inputs plus transformations (paraphrase, reorder context, add irrelevant document) with declared relations.
+    oracle: The metamorphic relation itself (equivalence, monotonicity, invariance) checked by exact, semantic or rule-based comparison.
+    checks:
+      - Paraphrase invariance of answers.
+      - Invariance to adding irrelevant documents to the corpus.
+      - Monotonicity (adding a relevant document should not lower recall).
+    cannot_detect:
+      - Errors that are consistent across all related inputs (consistently wrong answers).
+      - Defects outside the chosen relations.
+    context: LLM and retrieval systems where gold answers are expensive or ambiguous.
+    forces:
+      - Relations are cheap to generate at scale but only test consistency, not correctness.
+      - Semantic equivalence of two answers needs its own (possibly fallible) judge.
+    when_not_to_use:
+      - When an exact oracle (gold labels) is cheap and available.
+    failure_modes:
+      - Transformations that change meaning ("not" dropped in a paraphrase) produce false failures.
+    worked_example: >
+      Ask "total revenue Q3 2025?" and three paraphrases; assert identical figures (exact oracle on the number).
+    counter_example: >
+      Asserting identical wording of four generated paragraphs.
+    misconceptions:
+      - Passing metamorphic tests means the system is correct.
+    self_test_question: >
+      Write one metamorphic relation for a retriever and one for a generator, and say what each cannot catch.
+    distinguished_from:
+      - entity: context-ablation-testing
+        criterion: Metamorphic testing varies the input and checks relations between outputs; context ablation removes parts of the context to measure their causal contribution.
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: context-ablation-testing
+    type: TestPattern
+    label: Context ablation testing
+    aliases: [Context ablation, Leave-one-out context testing]
+    definition: >
+      Measuring the contribution of each part of a model's context (documents, instructions, memory, tool outputs) by
+      removing or replacing it and observing the change in output quality.
+    classification_rationale: >
+      A reusable testing strategy that attributes quality to context components; TestPattern. No canonical source identified yet.
+    domains: [testing, context, rag]
+    lifecycle: [validate, optimize]
+    prerequisites: [rag]
+    fixture: A fixed question set with full context snapshots, plus ablated variants (remove item i, shuffle order, replace with distractor).
+    oracle: Quality metric deltas (groundedness, accuracy, Recall@K of cited items) relative to the full-context run, with repetitions for variance.
+    checks:
+      - Which context items the answer actually depends on.
+      - Whether irrelevant items degrade quality (interference).
+      - Whether position in context matters.
+    cannot_detect:
+      - Interactions between items when only single items are ablated.
+      - Missing context that was never retrieved.
+    context: RAG and agents with assembled context; diagnosing context stuffing and attribution.
+    forces:
+      - Exhaustive ablation is combinatorial; sampling or leave-one-out is an approximation.
+      - LLM non-determinism requires repetitions to separate effect from noise.
+    when_not_to_use:
+      - Single-item contexts.
+    failure_modes:
+      - Ablating without repetitions and mistaking noise for effect.
+    worked_example: >
+      Remove each of 8 retrieved chunks in turn; the answer only changes when chunk 3 is removed, so chunks 6-8 are candidates for pruning.
+    counter_example: >
+      Concluding "context doesn't matter" from one run with one ablation.
+    misconceptions:
+      - Ablation measures relevance; it measures dependence of this output on that item.
+    self_test_question: >
+      Why does leave-one-out ablation miss redundant evidence, and how would you detect redundancy?
+    evidence_status: unsupported
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}

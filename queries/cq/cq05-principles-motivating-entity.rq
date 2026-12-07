@@ -1,0 +1,7 @@
+# CQ05: Which principles motivate a given pattern or practice, and why?
+SELECT ?id ?statement
+WHERE {
+  ?p a mkg:Principle ; mkg:motivates {{target}} ; mkg:id ?id .
+  OPTIONAL { ?p mkg:statement ?statement }
+}
+ORDER BY ?id

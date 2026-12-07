@@ -1,0 +1,67 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: human-accountability-for-consequential-decisions
+type: Principle
+label: Human Accountability for Consequential Decisions
+aliases:
+  - Human Accountability
+  - Accountability for High‑Impact Decisions
+definition: A governance principle that requires a human to remain ultimately responsible for any system decision that can cause significant real‑world impact, ensuring oversight, traceability, and the ability to intervene or be answerable for outcomes.
+classification_rationale: The concept describes a high‑level normative rule guiding system design and operation, which matches the "Principle" meta‑class. It is not a concrete technique (policy) nor a specific artifact (artifact), though it can be expressed as policy; the primary purpose is to state a guiding value rather than prescribe implementation details.
+domains:
+  - governance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Used whenever AI‑driven agents or retrieval‑augmented pipelines produce outputs that affect users, organizations, or society in a material way (e.g., medical advice, financial recommendations, safety‑critical control).
+forces:
+  - Pressure for rapid, fully autonomous decision making to meet performance goals
+  - Pressure to maintain legal, ethical, and reputational safeguards through human oversight
+when_not_to_use:
+  - strict-latency-budget
+  - autonomous-multi-step-tasks
+failure_modes:
+  - Human in‑the‑loop step is skipped, leaving the model to act unchecked
+  - Responsibility is diffused across many parties, making attribution impossible
+  - Human reviewers are overloaded and provide superficial approvals, eroding accountability
+worked_example: A clinical decision‑support system suggests a treatment plan; a physician reviews the suggestion, confirms or modifies it, and signs off, making the physician legally accountable for the final prescription.
+counter_example: An auto‑trading bot executes trades based solely on model predictions without any supervisory checkpoint, leaving no person answerable for losses caused by model errors.
+misconceptions:
+  - Human accountability means a human must manually perform every step – actually it can be a high‑level sign‑off with the ability to intervene when needed.
+  - Assigning accountability removes the need for model transparency – traceability and explainability remain essential to support responsible oversight.
+self_test_question: In a system that generates legal contract drafts, how does the principle of Human Accountability for Consequential Decisions affect the role of the attorney reviewing the draft?
+statement: Humans must retain ultimate responsibility for any AI‑generated decision that can cause significant impact.
+rationale: Retaining human accountability preserves legal liability, ethical oversight, and public trust, while providing a clear point of recourse when AI systems fail or behave unexpectedly.
+tensions:
+  - Speed vs. oversight
+  - Automation benefits vs. liability exposure
+  - Scalability of human review vs. consistency of decisions
+relations:
+  motivates:
+    - traceability
+  addresses:
+    - hallucination
+  conflicts_with:
+    - blind-llm-trust
+prerequisites:
+  - privacy
+  - data-contract
+distinguished_from:
+  - entity: blind-llm-trust
+    criterion: Blind LLM trust delegates decision authority entirely to the model, while human accountability requires a person to retain final authority and be answerable for outcomes.
+  - entity: determinism
+    criterion: Determinism focuses on predictable model behavior, whereas human accountability concerns who is answerable for the consequences of any behavior, even if deterministic.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::human accountability for consequential decisions'

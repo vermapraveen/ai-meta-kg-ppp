@@ -1,0 +1,87 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: advanced-rag
+type: Technique
+label: Advanced RAG
+aliases:
+  - Advanced Retrieval‑Augmented Generation
+  - Sophisticated RAG
+definition: A Retrieval‑Augmented Generation pipeline that chains multi‑hop retrieval, cross‑encoder re‑ranking, grounding verification, and targeted prompt engineering to produce higher‑fidelity, citation‑rich answers.
+classification_rationale: The entity describes a repeatable method for constructing a system, fitting the Technique meta‑class. A bordering alternative would be an Architecture, but Advanced RAG focuses on procedural steps rather than structural components.
+domains:
+  - rag
+  - retrieval
+  - search
+  - query-and-ranking
+  - semantic-technologies
+  - llm
+  - integration
+  - performance
+  - quality
+  - governance
+lifecycle:
+  - discover
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: When a basic RAG setup yields incomplete citations, hallucinations, or low relevance for complex, multi‑step questions, practitioners adopt Advanced RAG to add depth and safeguards while still leveraging LLM generation.
+forces:
+  - Need for higher answer accuracy and citation coverage vs. strict latency budget
+  - Desire for rich grounding and relevance vs. cost of additional retrieval and re‑ranking steps
+when_not_to_use:
+  - Scenarios with strict latency or CPU‑only inference constraints
+  - Simple factoid queries where a single retrieval suffices
+  - Rare‑identifier queries where multi‑hop retrieval adds noise
+failure_modes:
+  - Latency spikes when rerank depth exceeds K
+  - Grounding checks miss false positives, leading to hallucinated citations
+  - Infinite retrieval loops caused by poorly bounded iterative steps
+worked_example: A user asks, “Explain how GDPR affects cross‑border data transfers.” Advanced RAG first retrieves the GDPR text, then performs a second hop to fetch European Commission guidance, re‑ranks the combined set with a cross‑encoder, verifies that each retrieved passage directly addresses data‑transfer obligations, and finally prompts the LLM with a structured template that forces citation insertion. The result is a concise answer with verified excerpts from both primary and secondary sources.
+counter_example: When the question is “What is the capital of France?”, a naïve RAG that retrieves a single Wikipedia snippet and generates the answer is sufficient; the extra hops, re‑ranking, and grounding checks of Advanced RAG provide no benefit and only increase latency and cost.
+misconceptions:
+  - Advanced RAG automatically eliminates all hallucinations
+  - More retrieval hops always improve relevance
+  - Grounding verification guarantees factual correctness without human review
+self_test_question: Which components of Advanced RAG specifically address the risk of hallucination, and how do they differ from those in a naïve RAG pipeline?
+relations:
+  addresses:
+    - hallucination
+  complements:
+    - multi-hop-retrieval
+    - cross-encoder-reranking
+    - query-rewriting
+    - modular-rag
+  conflicts_with:
+    - simplest-sufficient-solution
+    - agent-overengineering
+  depends_on:
+    - dense-retrieval
+    - hybrid-search
+  requires:
+    - metadata-filtered-retrieval
+    - semantic-search
+prerequisites:
+  - rag
+  - multi-hop-retrieval
+  - cross-encoder-reranking
+  - ground-before-generate
+  - query-rewriting
+distinguished_from:
+  - entity: modular-rag
+    criterion: Modular RAG emphasizes interchangeable components, while Advanced RAG tightly integrates retrieval, re‑ranking, and prompting to maximise end‑to‑end answer fidelity.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: RAG::advanced'
+    - 'dropped unresolved references: alternative_to -> naïve-rag, distinction naïve-rag'
+    - 'pruned references: addresses -> ground-before-generate, addresses -> groundedness'

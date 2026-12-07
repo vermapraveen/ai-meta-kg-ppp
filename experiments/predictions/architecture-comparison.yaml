@@ -1,0 +1,12 @@
+# YOUR pre-registered predictions for experiments/configs/architecture-comparison.yaml (learner-owned).
+# direction ">" / "<" / "=", and a [min, max] range for the difference (or ratio). Commit before running.
+experiment: architecture-comparison
+predicted_by: null
+predicted_on: null
+predictions:
+  A1: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  A2: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  A3: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  A4: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  A5: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  A6: {direction: null, min: null, max: null, confidence: null, reasoning: null}

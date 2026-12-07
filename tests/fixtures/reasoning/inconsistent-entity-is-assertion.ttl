@@ -1,0 +1,4 @@
+@prefix mkg: <https://ai-mkg.example.org/ontology#> .
+@prefix ent: <https://ai-mkg.example.org/id/> .
+# Inconsistent: an entity cannot also be a supporting resource.
+ent:rag a mkg:Architecture, mkg:Assertion .

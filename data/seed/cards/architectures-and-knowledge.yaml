@@ -1,0 +1,352 @@
+# Phase 3 seed: architectures, knowledge and semantic technologies (agent drafts, review: proposed).
+cards:
+  - id: rag
+    type: Architecture
+    label: RAG
+    aliases: [Retrieval-augmented generation]
+    definition: >
+      An architecture in which a retriever selects passages from an external corpus for each request, a context
+      assembler places them in the prompt, and a generator produces an answer conditioned on them.
+    classification_rationale: >
+      Defined by a composition of components (retriever, context assembly, generator); the underlying idea is the
+      principle ground-before-generate. Borderline with DesignPattern - see ADR 0004.
+    domains: [rag, llm]
+    lifecycle: [design, implement]
+    sources: [lewis-2020-rag]
+    prerequisites: [lexical-search, dense-retrieval]
+    problem: Model knowledge is static, unattributable and not access-controlled.
+    solution: Retrieve relevant passages per request, assemble them into context with provenance, and generate from them.
+    resulting_context: >
+      Answer quality now depends on retrieval quality, chunking, ranking and context assembly, each of which must be evaluated separately.
+    consequences:
+      - Knowledge can be updated by re-indexing instead of retraining.
+      - New failure modes - retrieval misses, context interference, stale indexes.
+    tradeoffs:
+      - Groundedness and freshness versus latency and pipeline complexity.
+    context: Question answering over private, changing or citable corpora.
+    forces:
+      - Retrieval recall limits what the generator can know.
+      - More context helps recall but costs tokens and can distract the model.
+    when_not_to_use:
+      - Tasks needing skills or style rather than facts (fine-tuning or prompting may fit better).
+      - Global sense-making questions over a whole corpus, where top-K passages cannot represent the answer.
+    failure_modes:
+      - Retrieval succeeds but generation ignores or misreads the evidence.
+      - Chunking splits the answer across chunks that are not retrieved together.
+    worked_example: >
+      A policy assistant retrieves the three most relevant policy paragraphs with hybrid search and answers with citations.
+    counter_example: >
+      "Summarize the main themes across 10,000 customer tickets" answered from the top-5 retrieved tickets.
+    misconceptions:
+      - RAG is a single technique; it is a family of architectures with many design choices.
+      - RAG prevents hallucination.
+    self_test_question: >
+      Describe a test that distinguishes a retrieval failure from a generation failure in a RAG answer.
+    relations:
+      addresses: [hallucination, stale-context]
+      depends_on: [lexical-search, semantic-search]
+      validated_by: [context-ablation-testing, metamorphic-testing]
+      contraindicated_when: [global-sensemaking-questions]
+    assertions:
+      - id: rag-improves-groundedness
+        predicate: mayImprove
+        object: groundedness
+        conditions: [citations-required]
+        rationale: Answers can be conditioned on and attributed to retrieved passages.
+        evidence:
+          - {source: lewis-2020-rag, locator: "to locate: knowledge-intensive task results and provenance discussion", stance: supports}
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: graphrag
+    type: Architecture
+    label: GraphRAG
+    aliases: [Graph RAG, Graph-based retrieval-augmented generation]
+    definition: >
+      A RAG variant that builds a graph of entities and relations (and often community summaries) from the corpus at
+      indexing time and retrieves over that graph, enabling answers that aggregate information across many documents.
+    classification_rationale: >
+      An architecture (indexing pipeline + graph store + graph-aware retrieval + generator) that keeps RAG's core
+      idea but changes the retrieval unit; variantOf rag.
+    domains: [rag, data-and-knowledge]
+    lifecycle: [design, implement]
+    sources: [edge-2024-graphrag]
+    prerequisites: [rag, knowledge-graph]
+    problem: Passage-level RAG cannot answer global questions whose answer is spread across the whole corpus.
+    solution: >
+      Use an LLM to extract entities and relations into a graph, cluster it into communities, summarize communities,
+      and answer by retrieving and combining relevant community summaries or graph neighbourhoods.
+    resulting_context: >
+      An expensive, LLM-generated index that must be rebuilt or incrementally updated as the corpus changes.
+    consequences:
+      - Global and multi-hop questions become answerable.
+      - Indexing cost and extraction errors move upstream into the graph.
+    tradeoffs:
+      - Comprehensiveness on global questions versus indexing cost, latency and freshness.
+    context: Sense-making over large, relatively stable corpora (reports, research, investigations).
+    forces:
+      - Graph extraction by LLMs is costly and imperfect.
+      - Users ask both local factual and global thematic questions.
+    when_not_to_use:
+      - Frequently changing corpora.
+      - Simple local fact lookup where plain RAG already works.
+    failure_modes:
+      - Extraction errors (merged or split entities) propagate into every answer.
+      - The graph is treated as ground truth although it is LLM-generated.
+    worked_example: >
+      "What are the recurring themes in this year's incident reports?" is answered from community summaries rather than five retrieved reports.
+    counter_example: >
+      Building a GraphRAG index to answer "what is the VPN hostname?".
+    misconceptions:
+      - GraphRAG requires a formal ontology.
+      - GraphRAG always beats RAG.
+    self_test_question: >
+      Which question types should favour GraphRAG over RAG, and what does the extra indexing cost buy?
+    distinguished_from:
+      - entity: rag
+        criterion: RAG retrieves passages for each query; GraphRAG retrieves over an LLM-built entity graph and community summaries prepared at indexing time, trading indexing cost for corpus-wide answers.
+    relations:
+      variant_of: [rag]
+      applicable_when: [global-sensemaking-questions]
+      contraindicated_when: [frequently-changing-corpus, strict-latency-budget]
+    assertions:
+      - id: graphrag-improves-accuracy-global-questions
+        predicate: mayImprove
+        object: accuracy
+        conditions: [global-sensemaking-questions]
+        rationale: Community summaries cover corpus-wide themes that top-K passages miss (reported as comprehensiveness and diversity).
+        evidence:
+          - {source: edge-2024-graphrag, locator: "to locate: comprehensiveness/diversity win rates vs naive RAG", stance: supports}
+      - id: graphrag-degrades-cost-efficiency
+        predicate: mayDegrade
+        object: cost-efficiency
+        rationale: Indexing requires LLM calls over the entire corpus.
+        evidence:
+          - {source: edge-2024-graphrag, locator: "to locate: indexing cost discussion", stance: supports}
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: semantic-layer
+    type: Architecture
+    label: Semantic layer
+    aliases: [Metrics layer, Headless BI semantic model]
+    definition: >
+      A governed layer between data stores and consumers that defines business entities, dimensions and metrics once
+      and compiles requests against those definitions into queries.
+    classification_rationale: >
+      A component layer in a data architecture realized by products (dbt Semantic Layer, Cube); Architecture rather
+      than Technology. See ADR 0004.
+    domains: [data-and-knowledge]
+    lifecycle: [design, implement, operate]
+    sources: [dbt-semantic-layer-docs]
+    problem: Every dashboard, notebook and assistant re-implements metric logic, producing conflicting numbers.
+    solution: >
+      Declare metrics, dimensions and joins centrally (as code, versioned, reviewed); route BI tools and AI assistants
+      through an API that generates the SQL.
+    resulting_context: >
+      Assistants ask for metrics by name instead of writing raw SQL; definitional changes are made once.
+    consequences:
+      - Consistent numbers across consumers.
+      - The semantic model becomes a critical, governed artifact with its own release process.
+    tradeoffs:
+      - Consistency and governance versus flexibility for ad-hoc analysis.
+    context: Analytics assistants and conversational BI over a warehouse.
+    forces:
+      - Analysts want freedom to define ad-hoc metrics.
+      - Leadership wants one number for "revenue".
+    when_not_to_use:
+      - Small teams with one warehouse table and one consumer.
+    failure_modes:
+      - The layer covers 20% of questions, and the assistant silently falls back to raw SQL for the rest.
+    worked_example: >
+      An assistant answers "net revenue by region last quarter" by calling the semantic-layer API with metric=net_revenue, dimension=region.
+    counter_example: >
+      An LLM writes free SQL against 400 raw tables and guesses which "amount" column is revenue.
+    misconceptions:
+      - A semantic layer is the same as a knowledge graph.
+    self_test_question: >
+      Which competency question would a knowledge graph answer that a semantic layer is not designed for?
+    distinguished_from:
+      - entity: knowledge-graph
+        criterion: A semantic layer governs metric and dimension definitions for querying tabular data; a knowledge graph models entities and typed relationships, often across many domains, and can support inference.
+    relations:
+      addresses: [ambiguous-business-terminology]
+      complements: [knowledge-graph, data-contract]
+      applicable_when: [shared-business-vocabulary-absent]
+    assertions:
+      - id: semantic-layer-improves-semantic-correctness
+        predicate: mayImprove
+        object: semantic-correctness
+        conditions: [shared-business-vocabulary-absent]
+        rationale: Consumers use governed metric definitions instead of re-deriving them.
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: knowledge-graph
+    type: Concept
+    label: Knowledge graph
+    aliases: [KG, Enterprise knowledge graph]
+    definition: >
+      A graph-structured representation of knowledge in which nodes denote entities or concepts and typed edges denote
+      relationships, optionally with a schema or ontology that gives the types and relations formal meaning.
+    classification_rationale: >
+      A data-modeling idea realized by many technologies (RDF stores, property graphs) and used in many architectures;
+      Concept rather than Architecture or Technology. See ADR 0004.
+    domains: [data-and-knowledge, semantic-technologies]
+    lifecycle: [design, implement]
+    sources: [hogan-2021-knowledge-graphs]
+    context: Integrating heterogeneous data, explicit semantics for search and reasoning, and grounding for LLMs.
+    forces:
+      - Explicit structure enables precise queries and inference but must be curated.
+      - Schema flexibility versus validation strictness.
+    when_not_to_use:
+      - When a few well-understood relational tables already answer every question.
+    failure_modes:
+      - Graphs built without competency questions become unqueried node dumps.
+      - LLM-extracted graphs treated as curated truth.
+    worked_example: >
+      This repository: entities, typed relations and qualified assertions answering competency questions with SPARQL.
+    counter_example: >
+      Importing every table into a graph database "to be AI-ready" without defined questions.
+    misconceptions:
+      - A knowledge graph requires OWL.
+      - Graph database and knowledge graph are synonyms.
+    self_test_question: >
+      What makes a graph a knowledge graph rather than just graph-shaped data?
+    relations:
+      complements: [rag]
+    evidence_status: source-cited
+    implementation_maturity: implemented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: owl
+    type: Standard
+    label: OWL
+    aliases: [OWL 2, Web Ontology Language]
+    definition: >
+      A W3C language for ontologies with formal, description-logic-based semantics that lets reasoners derive implicit
+      facts (classification, inverse relations) and detect inconsistencies under the open-world assumption.
+    classification_rationale: >
+      A published specification (W3C Recommendation); Standard.
+    domains: [semantic-technologies]
+    lifecycle: [design, implement]
+    sources: [w3c-owl2-overview-2012, w3c-owl2-profiles-2012]
+    prerequisites: [knowledge-graph]
+    publisher: W3C
+    spec_version: OWL 2 (Second Edition, 2012)
+    context: Ontologies where inference and consistency checking add value; this repository's meta-ontology (OWL 2 RL).
+    forces:
+      - Expressivity enables richer inference but raises reasoning cost (profiles EL, QL, RL trade expressivity for tractability).
+      - Open-world semantics suit incomplete knowledge but surprise people expecting validation.
+    when_not_to_use:
+      - Pure data validation - use SHACL.
+      - When no competency question needs inference.
+    failure_modes:
+      - Using rdfs:domain/range as constraints and being surprised by inferred types.
+      - Choosing a reasoner that does not support the ontology's profile.
+    worked_example: >
+      tests/fixtures/reasoning/inconsistent-domain-inference.ttl - a Metric that "motivates" something is inferred to be a Principle and clashes with disjointness.
+    counter_example: >
+      Expecting an OWL reasoner to report that a required property is missing.
+    misconceptions:
+      - OWL validates data.
+      - Absence of a fact means it is false.
+    self_test_question: >
+      Why does an OWL reasoner not complain when an entity lacks a definition, while SHACL does?
+    distinguished_from:
+      - entity: shacl
+        criterion: OWL infers new facts under open-world semantics and flags logical contradictions; SHACL validates a data graph against closed-world structural constraints and infers nothing.
+    relations:
+      complements: [shacl]
+    evidence_status: source-cited
+    implementation_maturity: implemented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: shacl
+    type: Standard
+    label: SHACL
+    aliases: [Shapes Constraint Language]
+    definition: >
+      A W3C language for describing constraints (shapes) that RDF data must satisfy and for validating data graphs
+      against them, producing a machine-readable validation report.
+    classification_rationale: >
+      A published specification (W3C Recommendation); Standard.
+    domains: [semantic-technologies, testing]
+    lifecycle: [implement, validate]
+    sources: [w3c-shacl-2017]
+    prerequisites: [knowledge-graph]
+    publisher: W3C
+    spec_version: SHACL (W3C Recommendation, 2017)
+    context: Data-quality gates for knowledge graphs; this repository's shapes/ directory.
+    forces:
+      - Strict shapes catch errors early but block incomplete-but-useful data.
+      - SPARQL-based constraints are powerful but harder to read and slower.
+    when_not_to_use:
+      - Deriving new facts - use OWL or rules.
+    failure_modes:
+      - Validating with inference on, so typos are "explained" instead of reported.
+      - Treating a conforming graph as factually correct.
+    worked_example: >
+      shapes/learning.ttl requires at least two forces per entity; tests/fixtures/shapes/negative/n11-single-force.ru proves it fails.
+    counter_example: >
+      Writing a SHACL rule to "check" that hybrid search improves recall.
+    misconceptions:
+      - SHACL and OWL are interchangeable.
+      - A valid graph is a true graph.
+    self_test_question: >
+      Give one constraint you can express in SHACL but not in OWL, and explain why.
+    evidence_status: source-cited
+    implementation_maturity: implemented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: data-contract
+    type: Practice
+    label: Data contract
+    aliases: [Data product contract, Producer-consumer data agreement]
+    definition: >
+      An explicit, versioned agreement between a data producer and its consumers about schema, semantics, quality
+      guarantees, freshness and ownership, enforced by automated checks in the producer's pipeline.
+    classification_rationale: >
+      Primarily an agreement-and-enforcement activity between teams, hence Practice; ODCS is a Standard for writing contracts. See ADR 0004.
+    domains: [data-and-knowledge, governance]
+    lifecycle: [design, operate]
+    sources: [bitol-odcs]
+    context: Data feeding analytics, semantic layers, RAG indexes and ML features across team boundaries.
+    forces:
+      - Producers want freedom to change schemas; consumers need stability.
+      - Contracts add process overhead.
+    when_not_to_use:
+      - Single-team pipelines where producer and consumer are the same people.
+    failure_modes:
+      - Contract documents exist but are not enforced in CI.
+      - Semantic changes (meaning of a field) pass schema-only checks.
+    worked_example: >
+      A breaking rename of "amount" to "gross_amount" fails the producer's CI because the contract lists "amount" as required.
+    counter_example: >
+      A wiki page describing a table that drifted a year ago.
+    misconceptions:
+      - A data contract is just a schema.
+    self_test_question: >
+      Which contract clause would have prevented a RAG index from silently serving stale documents?
+    relations:
+      complements: [semantic-layer]
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}

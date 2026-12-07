@@ -1,0 +1,3221 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX ent: <https://ai-mkg.example.org/id/>
+PREFIX mkg: <https://ai-mkg.example.org/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+<https://ai-mkg.example.org/id/assertion/context-compression-degrades-accuracy>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:context-compression ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/context-compression-degrades-accuracy-1> ;
+    mkg:id "context-compression-degrades-accuracy" ;
+    mkg:rationale "Aggressive compression can remove information needed for the answer." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/context-compression-improves-cost-efficiency>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:cost-efficiency ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:context-compression ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/context-compression-improves-cost-efficiency-1> ;
+    mkg:id "context-compression-improves-cost-efficiency" ;
+    mkg:rationale "Fewer input tokens per request." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/context-stuffing-degrades-accuracy-long-context>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:context-stuffing ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/long-context-window> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/context-stuffing-degrades-accuracy-long-context-1> ;
+    mkg:id "context-stuffing-degrades-accuracy-long-context" ;
+    mkg:rationale "Models may use information in the middle of long contexts less reliably than at the edges." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/context-stuffing-degrades-cost-efficiency>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:cost-efficiency ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:context-stuffing ;
+    mkg:draftedBy "agent" ;
+    mkg:id "context-stuffing-degrades-cost-efficiency" ;
+    mkg:rationale "Token cost grows roughly linearly with context length." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/context-stuffing-may-cause-hallucination>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:hallucination ;
+    mkg:assertionPredicate mkg:mayCause ;
+    mkg:assertionSubject ent:context-stuffing ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/long-context-window> ;
+    mkg:draftedBy "agent" ;
+    mkg:id "context-stuffing-may-cause-hallucination" ;
+    mkg:rationale "Hypothesis - when relevant evidence is buried among distractors, the model may fall back on parametric knowledge. No supporting source yet; candidate for a context-ablation experiment." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/cross-encoder-reranking-degrades-latency>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:latency ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:cross-encoder-reranking ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/cpu-only-inference> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/cross-encoder-reranking-degrades-latency-1> ;
+    mkg:id "cross-encoder-reranking-degrades-latency" ;
+    mkg:measuredWith ent:p95-latency ;
+    mkg:rationale "One transformer forward pass per candidate per query." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/cross-encoder-reranking-improves-accuracy>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:cross-encoder-reranking ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/rerank-depth-exceeds-k> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/cross-encoder-reranking-improves-accuracy-1> ;
+    mkg:id "cross-encoder-reranking-improves-accuracy" ;
+    mkg:measuredWith ent:recall-at-k ;
+    mkg:rationale "Better ordering within the candidate pool moves relevant documents into the top K." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/dense-retrieval-degrades-accuracy-out-of-domain>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:dense-retrieval ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/out-of-domain-zero-shot> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/dense-retrieval-degrades-accuracy-out-of-domain-1> ;
+    mkg:id "dense-retrieval-degrades-accuracy-out-of-domain" ;
+    mkg:measuredWith ent:recall-at-k ;
+    mkg:rationale "Zero-shot dense models can underperform BM25 on domains unlike their training data." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/dense-retrieval-improves-accuracy-in-domain>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:dense-retrieval ;
+    mkg:condition
+        <https://ai-mkg.example.org/id/condition/in-domain-training-data> ,
+        <https://ai-mkg.example.org/id/condition/vocabulary-mismatch> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/dense-retrieval-improves-accuracy-in-domain-1> ;
+    mkg:id "dense-retrieval-improves-accuracy-in-domain" ;
+    mkg:measuredWith ent:recall-at-k ;
+    mkg:rationale "Trained encoders match paraphrases that share no terms with the query." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/graphrag-degrades-cost-efficiency>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:cost-efficiency ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:graphrag ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/graphrag-degrades-cost-efficiency-1> ;
+    mkg:id "graphrag-degrades-cost-efficiency" ;
+    mkg:rationale "Indexing requires LLM calls over the entire corpus." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/graphrag-improves-accuracy-global-questions>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:graphrag ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/global-sensemaking-questions> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/graphrag-improves-accuracy-global-questions-1> ;
+    mkg:id "graphrag-improves-accuracy-global-questions" ;
+    mkg:rationale "Community summaries cover corpus-wide themes that top-K passages miss (reported as comprehensiveness and diversity)." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/hybrid-search-degrades-latency>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:latency ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:hybrid-search ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/cpu-only-inference> ;
+    mkg:draftedBy "agent" ;
+    mkg:id "hybrid-search-degrades-latency" ;
+    mkg:measuredWith ent:p95-latency ;
+    mkg:rationale "The query path includes both retrievers plus fusion; the dense encoder dominates on CPU unless run in parallel." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/hybrid-search-improves-accuracy>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:hybrid-search ;
+    mkg:condition
+        <https://ai-mkg.example.org/id/condition/rare-identifier-queries> ,
+        <https://ai-mkg.example.org/id/condition/vocabulary-mismatch> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/hybrid-search-improves-accuracy-1> ;
+    mkg:id "hybrid-search-improves-accuracy" ;
+    mkg:measuredWith ent:recall-at-k ;
+    mkg:rationale "Each retriever recovers documents the other misses on mixed query sets." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/lexical-search-degrades-accuracy-under-vocabulary-mismatch>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:lexical-search ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/vocabulary-mismatch> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/lexical-search-degrades-accuracy-under-vocabulary-mismatch-1> ;
+    mkg:id "lexical-search-degrades-accuracy-under-vocabulary-mismatch" ;
+    mkg:measuredWith ent:recall-at-k ;
+    mkg:rationale "Relevant documents that share no terms with the query receive a zero score." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/permission-aware-retrieval-degrades-latency>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:latency ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:permission-aware-retrieval ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/access-controlled-content> ;
+    mkg:draftedBy "agent" ;
+    mkg:id "permission-aware-retrieval-degrades-latency" ;
+    mkg:measuredWith ent:p95-latency ;
+    mkg:rationale "Identity resolution and filter evaluation add work per query; selective filters can slow ANN search." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/plan-and-execute-degrades-latency>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:latency ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:plan-and-execute ;
+    mkg:draftedBy "agent" ;
+    mkg:id "plan-and-execute-degrades-latency" ;
+    mkg:rationale "Adds a planning call before the first action." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/plan-and-execute-improves-accuracy>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:plan-and-execute ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/autonomous-multi-step-tasks> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/plan-and-execute-improves-accuracy-1> ;
+    mkg:id "plan-and-execute-improves-accuracy" ;
+    mkg:rationale "Explicit planning reduces missing-step errors. Note the cited paper studies a prompting strategy, not an agent runtime - check whether it actually supports this agent-level claim." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/query-rewriting-degrades-latency>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:latency ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:query-rewriting ;
+    mkg:draftedBy "agent" ;
+    mkg:id "query-rewriting-degrades-latency" ;
+    mkg:measuredWith ent:p95-latency ;
+    mkg:rationale "Adds an LLM call before retrieval." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/query-rewriting-improves-accuracy>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:query-rewriting ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/vocabulary-mismatch> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence
+        <https://ai-mkg.example.org/id/evidence/query-rewriting-improves-accuracy-1> ,
+        <https://ai-mkg.example.org/id/evidence/query-rewriting-improves-accuracy-2> ;
+    mkg:id "query-rewriting-improves-accuracy" ;
+    mkg:measuredWith ent:recall-at-k ;
+    mkg:rationale "Rewrites supply vocabulary that relevant documents use." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/rag-improves-groundedness>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:groundedness ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:rag ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/citations-required> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/rag-improves-groundedness-1> ;
+    mkg:id "rag-improves-groundedness" ;
+    mkg:rationale "Answers can be conditioned on and attributed to retrieved passages." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/semantic-caching-degrades-accuracy>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayDegrade ;
+    mkg:assertionSubject ent:semantic-caching ;
+    mkg:draftedBy "agent" ;
+    mkg:id "semantic-caching-degrades-accuracy" ;
+    mkg:rationale "False hits return answers to semantically similar but different questions." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/semantic-caching-improves-cost-efficiency>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:cost-efficiency ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:semantic-caching ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/repeated-similar-queries> ;
+    mkg:draftedBy "agent" ;
+    mkg:id "semantic-caching-improves-cost-efficiency" ;
+    mkg:rationale "Hits avoid model calls." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/semantic-caching-improves-latency>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:latency ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:semantic-caching ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/repeated-similar-queries> ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/semantic-caching-improves-latency-1> ;
+    mkg:id "semantic-caching-improves-latency" ;
+    mkg:measuredWith ent:p95-latency ;
+    mkg:rationale "Hits skip retrieval and generation." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/semantic-caching-may-cause-stale-context>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:stale-context ;
+    mkg:assertionPredicate mkg:mayCause ;
+    mkg:assertionSubject ent:semantic-caching ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/frequently-changing-corpus> ;
+    mkg:draftedBy "agent" ;
+    mkg:id "semantic-caching-may-cause-stale-context" ;
+    mkg:rationale "Cached answers outlive the source data they were generated from unless invalidated on change." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/semantic-layer-improves-semantic-correctness>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:semantic-correctness ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:semantic-layer ;
+    mkg:condition <https://ai-mkg.example.org/id/condition/shared-business-vocabulary-absent> ;
+    mkg:draftedBy "agent" ;
+    mkg:id "semantic-layer-improves-semantic-correctness" ;
+    mkg:rationale "Consumers use governed metric definitions instead of re-deriving them." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+<https://ai-mkg.example.org/id/assertion/tool-routing-improves-accuracy>
+    a mkg:Assertion ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:assertionObject ent:accuracy ;
+    mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionSubject ent:tool-routing ;
+    mkg:draftedBy "agent" ;
+    mkg:hasEvidence <https://ai-mkg.example.org/id/evidence/tool-routing-improves-accuracy-1> ;
+    mkg:id "tool-routing-improves-accuracy" ;
+    mkg:rationale "Constraining selection to a curated, permission-filtered catalogue with argument validation reduces wrong calls." ;
+    mkg:reviewStatus "proposed" ;
+.
+
+ent:bounded-autonomy
+    a mkg:Principle ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    skos:altLabel
+        "Autonomy with guardrails"@en ,
+        "Bounded agency"@en ;
+    skos:definition "An automated agent may act without human approval only within explicit, enforced limits on steps, time, cost, scope of actions and reversibility, and must stop or escalate when a limit is reached."@en ;
+    skos:prefLabel "Bounded autonomy"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/agents> ,
+        <https://ai-mkg.example.org/id/domain/governance> ;
+    mkg:classificationRationale "Normative guidance for agent design; motivates patterns such as plan-and-execute and tool routing with budgets. No canonical source identified yet (marked source needed in spec §5)." ;
+    mkg:context "LLM agents that plan and execute multi-step tasks with tools." ;
+    mkg:counterExample "An agent retries a failing API in a loop until the monthly budget is spent." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "unsupported" ;
+    mkg:failureModes
+        "Budget exhaustion is reported as success with partial results." ,
+        "Limits exist in the prompt but are not enforced by the runtime." ;
+    mkg:forces
+        "Every additional step adds error probability and cost." ,
+        "More autonomy reduces human effort and latency." ,
+        "Some actions are irreversible (payments, deletions, emails)." ;
+    mkg:id "bounded-autonomy" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ;
+    mkg:misconceptions "Telling the model to be careful in the system prompt is a bound." ;
+    mkg:motivates
+        ent:plan-and-execute ,
+        ent:tool-routing ;
+    mkg:rationale "Agents compound errors across steps; explicit limits turn unbounded failures (loops, runaway cost, irreversible actions) into bounded, observable ones." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Which three limits would you enforce in code (not in the prompt) for an agent that can send emails?" ;
+    mkg:statement "Give agents explicit, enforced budgets and action scopes, and escalate rather than exceed them." ;
+    mkg:tensions
+        "Least privilege - both restrict agents but along different axes (what they may touch vs how far they may go)." ,
+        "Task completion - tight budgets abort tasks that would have succeeded." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Single-step, read-only assistants where the bound is trivially one call." ;
+    mkg:workedExample "A research agent has max 8 tool calls, a 60-second timeout and read-only tools; on hitting a limit it returns partial findings flagged as incomplete." ;
+.
+
+<https://ai-mkg.example.org/id/distinction/accuracy--determinism>
+    a mkg:Distinction ;
+    mkg:between
+        ent:accuracy ,
+        ent:determinism ;
+    mkg:criterion "Determinism is about the same input giving the same output; accuracy is about the output being right - a system can be consistently wrong." ;
+    mkg:declaredBy ent:determinism ;
+.
+
+<https://ai-mkg.example.org/id/distinction/accuracy--latency>
+    a mkg:Distinction ;
+    mkg:between
+        ent:accuracy ,
+        ent:latency ;
+    mkg:criterion "Latency is how long an answer takes; accuracy is whether it is right - they are frequently traded against each other." ;
+    mkg:declaredBy ent:latency ;
+.
+
+<https://ai-mkg.example.org/id/distinction/accuracy--recall-at-k>
+    a mkg:Distinction ;
+    mkg:between
+        ent:accuracy ,
+        ent:recall-at-k ;
+    mkg:criterion "Recall@K measures coverage of relevant documents in a retrieval cutoff; accuracy is the broader quality attribute it operationalizes for one stage." ;
+    mkg:declaredBy ent:recall-at-k ;
+.
+
+<https://ai-mkg.example.org/id/distinction/accuracy--semantic-correctness>
+    a mkg:Distinction ;
+    mkg:between
+        ent:accuracy ,
+        ent:semantic-correctness ;
+    mkg:criterion "Accuracy compares an output with a reference answer; semantic correctness asks whether the output respects the domain's definitions and rules, which a reference set may not encode." ;
+    mkg:declaredBy ent:semantic-correctness ;
+.
+
+<https://ai-mkg.example.org/id/distinction/ambiguous-business-terminology--semantic-correctness>
+    a mkg:Distinction ;
+    mkg:between
+        ent:ambiguous-business-terminology ,
+        ent:semantic-correctness ;
+    mkg:criterion "Ambiguous terminology is a property of the organization's language (the cause); semantic correctness is a property of an output (the effect being judged)." ;
+    mkg:declaredBy ent:ambiguous-business-terminology ;
+.
+
+<https://ai-mkg.example.org/id/distinction/bm25--lexical-search>
+    a mkg:Distinction ;
+    mkg:between
+        ent:bm25 ,
+        ent:lexical-search ;
+    mkg:criterion "BM25 is one specific scoring algorithm; lexical search is the broader technique of term-based retrieval that BM25, TF-IDF and boolean retrieval all implement." ;
+    mkg:declaredBy ent:bm25 ;
+.
+
+<https://ai-mkg.example.org/id/distinction/context-ablation-testing--metamorphic-testing>
+    a mkg:Distinction ;
+    mkg:between
+        ent:context-ablation-testing ,
+        ent:metamorphic-testing ;
+    mkg:criterion "Metamorphic testing varies the input and checks relations between outputs; context ablation removes parts of the context to measure their causal contribution." ;
+    mkg:declaredBy ent:metamorphic-testing ;
+.
+
+<https://ai-mkg.example.org/id/distinction/cost-efficiency--latency>
+    a mkg:Distinction ;
+    mkg:between
+        ent:cost-efficiency ,
+        ent:latency ;
+    mkg:criterion "Cost efficiency is about spend per unit of quality; latency is about time - parallelism can lower latency while raising cost." ;
+    mkg:declaredBy ent:cost-efficiency ;
+.
+
+<https://ai-mkg.example.org/id/distinction/cross-encoder-reranking--dense-retrieval>
+    a mkg:Distinction ;
+    mkg:between
+        ent:cross-encoder-reranking ,
+        ent:dense-retrieval ;
+    mkg:criterion "A cross-encoder scores each query-document pair jointly and cannot precompute document representations; dense retrieval (bi-encoder) encodes each side independently so documents are embedded once offline." ;
+    mkg:declaredBy ent:cross-encoder-reranking ;
+.
+
+<https://ai-mkg.example.org/id/distinction/dense-retrieval--lexical-search>
+    a mkg:Distinction ;
+    mkg:between
+        ent:dense-retrieval ,
+        ent:lexical-search ;
+    mkg:criterion "Lexical search matches surface terms through an inverted index; dense retrieval compares learned vector embeddings, so it can match meaning without shared words." ;
+    mkg:declaredBy ent:lexical-search ;
+.
+
+<https://ai-mkg.example.org/id/distinction/dense-retrieval--semantic-search>
+    a mkg:Distinction ;
+    mkg:between
+        ent:dense-retrieval ,
+        ent:semantic-search ;
+    mkg:criterion "Semantic search is the goal of matching meaning; dense retrieval is one way to do it (single-vector bi-encoders). Learned sparse models and cross-encoders are semantic without being dense retrieval." ;
+    mkg:declaredBy ent:semantic-search ;
+.
+
+<https://ai-mkg.example.org/id/distinction/graphrag--rag>
+    a mkg:Distinction ;
+    mkg:between
+        ent:graphrag ,
+        ent:rag ;
+    mkg:criterion "RAG retrieves passages for each query; GraphRAG retrieves over an LLM-built entity graph and community summaries prepared at indexing time, trading indexing cost for corpus-wide answers." ;
+    mkg:declaredBy ent:graphrag ;
+.
+
+<https://ai-mkg.example.org/id/distinction/ground-before-generate--rag>
+    a mkg:Distinction ;
+    mkg:between
+        ent:ground-before-generate ,
+        ent:rag ;
+    mkg:criterion "Ground before generate is the principle; RAG is one architecture that realizes it (GraphRAG and tool-based lookup are others)." ;
+    mkg:declaredBy ent:ground-before-generate ;
+.
+
+<https://ai-mkg.example.org/id/distinction/groundedness--hallucination>
+    a mkg:Distinction ;
+    mkg:between
+        ent:groundedness ,
+        ent:hallucination ;
+    mkg:criterion "Groundedness is the graded property of being supported by provided evidence; hallucination is the failure of producing unsupported or false content." ;
+    mkg:declaredBy ent:groundedness ;
+.
+
+<https://ai-mkg.example.org/id/distinction/hallucination--stale-context>
+    a mkg:Distinction ;
+    mkg:between
+        ent:hallucination ,
+        ent:stale-context ;
+    mkg:criterion "Stale context produces wrong answers that are faithful to the provided evidence; hallucination produces content not supported by the evidence." ;
+    mkg:declaredBy ent:stale-context ;
+.
+
+<https://ai-mkg.example.org/id/distinction/knowledge-graph--semantic-layer>
+    a mkg:Distinction ;
+    mkg:between
+        ent:knowledge-graph ,
+        ent:semantic-layer ;
+    mkg:criterion "A semantic layer governs metric and dimension definitions for querying tabular data; a knowledge graph models entities and typed relationships, often across many domains, and can support inference." ;
+    mkg:declaredBy ent:semantic-layer ;
+.
+
+<https://ai-mkg.example.org/id/distinction/latency--p95-latency>
+    a mkg:Distinction ;
+    mkg:between
+        ent:latency ,
+        ent:p95-latency ;
+    mkg:criterion "P95 latency is one specific percentile statistic of the latency distribution; latency is the quality attribute itself." ;
+    mkg:declaredBy ent:p95-latency ;
+.
+
+<https://ai-mkg.example.org/id/distinction/least-privilege--permission-aware-retrieval>
+    a mkg:Distinction ;
+    mkg:between
+        ent:least-privilege ,
+        ent:permission-aware-retrieval ;
+    mkg:criterion "Least privilege is the general security principle; permission-aware retrieval applies it to what enters a model's context." ;
+    mkg:declaredBy ent:least-privilege ;
+.
+
+<https://ai-mkg.example.org/id/distinction/owl--shacl>
+    a mkg:Distinction ;
+    mkg:between
+        ent:owl ,
+        ent:shacl ;
+    mkg:criterion "OWL infers new facts under open-world semantics and flags logical contradictions; SHACL validates a data graph against closed-world structural constraints and infers nothing." ;
+    mkg:declaredBy ent:owl ;
+.
+
+<https://ai-mkg.example.org/id/distinction/semantic-correctness--structured-output>
+    a mkg:Distinction ;
+    mkg:between
+        ent:semantic-correctness ,
+        ent:structured-output ;
+    mkg:criterion "Structured output guarantees syntactic shape; semantic correctness asks whether the values mean the right thing." ;
+    mkg:declaredBy ent:structured-output ;
+.
+
+<https://ai-mkg.example.org/id/domain/foundations>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Scientific foundations" ;
+    mkg:id "foundations" ;
+.
+
+ent:measure-before-optimizing
+    a mkg:Principle ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/knuth-1974> ;
+    skos:altLabel
+        "Measure first"@en ,
+        "No optimization without measurement"@en ;
+    skos:definition "Establish a baseline measurement of the quality attribute you want to change, with a metric and a dataset you trust, before changing the system to improve it."@en ;
+    skos:prefLabel "Measure before optimizing"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/research> ,
+        <https://ai-mkg.example.org/id/domain/testing> ;
+    mkg:classificationRationale "Normative and technology-agnostic (\"do not optimize what you have not measured\"); it cannot be implemented directly but motivates metrics, baselines and evaluation practices." ;
+    mkg:context "Any change intended to improve retrieval quality, latency, cost or groundedness of an AI system." ;
+    mkg:counterExample "Adding semantic caching \"because it will make the bot faster\" without knowing what share of requests repeat or where the latency actually goes (retrieval, generation, network)." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "proposed" ;
+    mkg:failureModes
+        "A single run treated as a measurement; variance never estimated." ,
+        "Baseline measured on a different dataset or hardware than the candidate, making the comparison invalid." ,
+        "Measuring what is easy (mean latency) instead of what matters (tail latency, task success)." ;
+    mkg:forces
+        "Building a trustworthy evaluation set takes time and domain expertise." ,
+        "Measurement itself costs compute and money (e.g. repeated latency runs, LLM-judge calls)." ,
+        "Metrics are proxies; optimizing a proxy can diverge from user value." ,
+        "Stakeholders want visible improvements quickly." ;
+    mkg:id "measure-before-optimizing" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ,
+        <https://ai-mkg.example.org/id/lifecycle/research> ,
+        <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:misconceptions
+        "A metric improvement proves a user-facing improvement." ,
+        "Measuring means building a large benchmark - a small, fixed, versioned set beats none." ;
+    mkg:motivates
+        ent:context-ablation-testing ,
+        ent:p95-latency ,
+        ent:recall-at-k ;
+    mkg:rationale "Intuition about where quality or latency is lost is frequently wrong; without a baseline you cannot tell whether a change helped, hurt, or merely moved the problem, and you cannot detect regressions later." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "You must cut chatbot latency. Name the two measurements you need before touching the code, and why the mean is not one of them." ;
+    mkg:statement "Do not change a system to improve a quality attribute until you can measure that attribute on a baseline." ;
+    mkg:tensions
+        "Bias for action - measurement infrastructure delays the first improvement." ,
+        "Simplest sufficient solution - a heavy benchmark can be more complex than the change it evaluates." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "Fixes for unambiguous defects (a crash, a security hole) where any change is better than none." ,
+        "Throwaway prototypes whose only purpose is to discover whether an idea is feasible at all." ;
+    mkg:workedExample "Before adding a cross-encoder reranker, record Recall@10 and p95 latency for the current hybrid retriever on a fixed query set; after adding it, rerun the same harness and report both deltas with their run-to-run variance." ;
+.
+
+<https://ai-mkg.example.org/id/source/wadden-2020-scifact>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "David Wadden" ,
+        "et al." ;
+    dcterms:date "2020"^^xsd:gYear ;
+    dcterms:title "Fact or Fiction: Verifying Scientific Claims" ;
+    rdfs:comment "Source of the SciFact dataset used in the slice experiment (via BEIR)." ;
+    mkg:id "wadden-2020-scifact" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/condition/in-domain-training-data>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "The dense encoder was trained or fine-tuned on queries and documents from the target domain." ;
+    skos:prefLabel "Retriever trained on in-domain data" ;
+    mkg:id "in-domain-training-data" ;
+.
+
+<https://ai-mkg.example.org/id/condition/out-of-domain-zero-shot>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "The encoder is applied to a domain it was not trained on, without fine-tuning." ;
+    skos:prefLabel "Retriever used zero-shot out of domain" ;
+    mkg:id "out-of-domain-zero-shot" ;
+.
+
+<https://ai-mkg.example.org/id/condition/rare-identifier-queries>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Queries include product codes, error codes, names or other rare tokens that embeddings represent poorly." ;
+    skos:prefLabel "Queries contain rare identifiers" ;
+    mkg:id "rare-identifier-queries" ;
+.
+
+<https://ai-mkg.example.org/id/condition/rerank-depth-exceeds-k>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "The reranker reorders a candidate pool larger than K (e.g. top-100 reranked, Recall@10 measured)." ;
+    skos:prefLabel "Rerank depth exceeds the evaluation cutoff" ;
+    mkg:id "rerank-depth-exceeds-k" ;
+.
+
+<https://ai-mkg.example.org/id/condition/strict-latency-budget>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "An end-to-end latency ceiling (e.g. p95 under one second) is a hard requirement." ;
+    skos:prefLabel "Strict latency budget" ;
+    mkg:id "strict-latency-budget" ;
+.
+
+ent:data-contract
+    a mkg:Practice ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/bitol-odcs> ;
+    skos:altLabel
+        "Data product contract"@en ,
+        "Producer-consumer data agreement"@en ;
+    skos:definition "An explicit, versioned agreement between a data producer and its consumers about schema, semantics, quality guarantees, freshness and ownership, enforced by automated checks in the producer's pipeline."@en ;
+    skos:prefLabel "Data contract"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/data-and-knowledge> ,
+        <https://ai-mkg.example.org/id/domain/governance> ;
+    mkg:classificationRationale "Primarily an agreement-and-enforcement activity between teams, hence Practice; ODCS is a Standard for writing contracts. See ADR 0004." ;
+    mkg:complements ent:semantic-layer ;
+    mkg:context "Data feeding analytics, semantic layers, RAG indexes and ML features across team boundaries." ;
+    mkg:counterExample "A wiki page describing a table that drifted a year ago." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Contract documents exist but are not enforced in CI." ,
+        "Semantic changes (meaning of a field) pass schema-only checks." ;
+    mkg:forces
+        "Contracts add process overhead." ,
+        "Producers want freedom to change schemas; consumers need stability." ;
+    mkg:id "data-contract" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ;
+    mkg:misconceptions "A data contract is just a schema." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Which contract clause would have prevented a RAG index from silently serving stale documents?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Single-team pipelines where producer and consumer are the same people." ;
+    mkg:workedExample "A breaking rename of \"amount\" to \"gross_amount\" fails the producer's CI because the contract lists \"amount\" as required." ;
+.
+
+<https://ai-mkg.example.org/id/domain/applications>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Applications" ;
+    mkg:id "applications" ;
+.
+
+<https://ai-mkg.example.org/id/domain/research>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Research method" ;
+    mkg:id "research" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/context-compression-degrades-accuracy-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/xu-2023-recomp> ;
+    mkg:sourceLocator "to locate: results at high compression" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/context-compression-improves-cost-efficiency-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/jiang-2023-llmlingua> ;
+    mkg:sourceLocator "to locate: compression ratio vs performance results" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/context-stuffing-degrades-accuracy-long-context-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/liu-2023-lost-in-the-middle> ;
+    mkg:sourceLocator "to locate: position-of-relevant-document results" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/cross-encoder-reranking-degrades-latency-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/nogueira-cho-2019> ;
+    mkg:sourceLocator "to locate: inference cost discussion" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/cross-encoder-reranking-improves-accuracy-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/nogueira-cho-2019> ;
+    mkg:sourceLocator "to locate: MS MARCO reranking results" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/dense-retrieval-degrades-accuracy-out-of-domain-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/thakur-2021-beir> ;
+    mkg:sourceLocator "to locate: zero-shot results table vs BM25" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/dense-retrieval-improves-accuracy-in-domain-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/karpukhin-2020-dpr> ;
+    mkg:sourceLocator "to locate: retrieval accuracy comparison with BM25" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/graphrag-degrades-cost-efficiency-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/edge-2024-graphrag> ;
+    mkg:sourceLocator "to locate: indexing cost discussion" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/graphrag-improves-accuracy-global-questions-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/edge-2024-graphrag> ;
+    mkg:sourceLocator "to locate: comprehensiveness/diversity win rates vs naive RAG" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/hybrid-search-improves-accuracy-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/cormack-2009-rrf> ;
+    mkg:sourceLocator "to locate: fusion vs best single run results" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/lexical-search-degrades-accuracy-under-vocabulary-mismatch-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/manning-2008-iir> ;
+    mkg:sourceLocator "to locate: chapter on relevance feedback and query expansion" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/plan-and-execute-improves-accuracy-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/wang-2023-plan-and-solve> ;
+    mkg:sourceLocator "to locate: error analysis (missing-step errors)" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/query-rewriting-improves-accuracy-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/ma-2023-query-rewriting> ;
+    mkg:sourceLocator "to locate: main results" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/query-rewriting-improves-accuracy-2>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/gao-2022-hyde> ;
+    mkg:sourceLocator "to locate: zero-shot results" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/rag-improves-groundedness-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/lewis-2020-rag> ;
+    mkg:sourceLocator "to locate: knowledge-intensive task results and provenance discussion" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/semantic-caching-improves-latency-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/bang-2023-gptcache> ;
+    mkg:sourceLocator "to locate: evaluation section" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/evidence/tool-routing-improves-accuracy-1>
+    a mkg:Evidence ;
+    mkg:evidenceSource <https://ai-mkg.example.org/id/source/patil-2023-gorilla> ;
+    mkg:sourceLocator "to locate: API call accuracy / hallucination results" ;
+    mkg:stance "supports" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/deploy>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Deploy" ;
+    mkg:id "deploy" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/discover>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Discover" ;
+    mkg:id "discover" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/research>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Research" ;
+    mkg:id "research" ;
+.
+
+ent:rag-chatbot
+    a mkg:ApplicationType ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    skos:altLabel
+        "Document Q&A assistant"@en ,
+        "Knowledge-base chatbot"@en ;
+    skos:definition "A conversational application that answers user questions by retrieving from a document corpus and generating grounded, ideally cited, responses across multiple turns."@en ;
+    skos:prefLabel "RAG chatbot"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/applications> ,
+        <https://ai-mkg.example.org/id/domain/rag> ;
+    mkg:classificationRationale "A category of end-user system built on the RAG architecture; ApplicationType." ;
+    mkg:context "Internal help desks, policy assistants, product documentation support." ;
+    mkg:counterExample "A chatbot used to compute payroll figures from PDFs." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "unsupported" ;
+    mkg:failureModes
+        "Follow-up \"what about contractors?\" retrieved without conversation context." ,
+        "Never abstains, so missing knowledge becomes hallucination." ;
+    mkg:forces
+        "Users ask follow-ups that depend on earlier turns." ,
+        "Users expect an answer even when the corpus lacks one." ;
+    mkg:id "rag-chatbot" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/deploy> ,
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ;
+    mkg:misconceptions "A RAG chatbot is \"an LLM plus a vector database\"." ;
+    mkg:requires ent:rag ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "List three behaviours a RAG chatbot needs beyond single-turn RAG." ;
+    mkg:typicalComponents
+        "Conversation state and follow-up resolution" ,
+        "Feedback capture and evaluation harness" ,
+        "Generator with citation and abstention behaviour" ,
+        "Hybrid retriever with permission filtering" ,
+        "Query rewriting" ,
+        "Reranker and context assembly with provenance" ;
+    mkg:validatedBy ent:context-ablation-testing ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Questions answered by a structured system (orders, balances) - route to that system instead." ;
+    mkg:workedExample "An HR chatbot answers leave-policy questions with citations, rewrites follow-ups, and says \"I can't find that\" when retrieval confidence is low." ;
+.
+
+<https://ai-mkg.example.org/id/source/bitol-odcs>
+    a mkg:SpecificationDocument ;
+    dcterms:creator "Bitol project" ;
+    dcterms:title "Open Data Contract Standard (ODCS)" ;
+    mkg:id "bitol-odcs" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/chen-1998-metamorphic>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "S. C. Cheung" ,
+        "S. M. Yiu" ,
+        "T. Y. Chen" ;
+    dcterms:date "1998"^^xsd:gYear ;
+    dcterms:title "Metamorphic Testing: A New Approach for Generating Next Test Cases" ;
+    rdfs:comment "Technical report; confirm institution and report number." ;
+    mkg:id "chen-1998-metamorphic" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/dbt-semantic-layer-docs>
+    a mkg:Documentation ;
+    dcterms:creator "dbt Labs" ;
+    dcterms:title "dbt Semantic Layer documentation" ;
+    mkg:id "dbt-semantic-layer-docs" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/dean-barroso-2013>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Jeffrey Dean" ,
+        "Luiz André Barroso" ;
+    dcterms:date "2013"^^xsd:gYear ;
+    dcterms:title "The Tail at Scale" ;
+    mkg:id "dean-barroso-2013" ;
+    mkg:sourceStatus "lead" ;
+    mkg:venue "Communications of the ACM" ;
+.
+
+<https://ai-mkg.example.org/id/source/es-2023-ragas>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Shahul Es" ,
+        "et al." ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "RAGAS: Automated Evaluation of Retrieval Augmented Generation" ;
+    mkg:id "es-2023-ragas" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/evans-2003-ddd>
+    a mkg:Book ;
+    dcterms:creator "Eric Evans" ;
+    dcterms:date "2003"^^xsd:gYear ;
+    dcterms:title "Domain-Driven Design: Tackling Complexity in the Heart of Software" ;
+    mkg:id "evans-2003-ddd" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/hogan-2021-knowledge-graphs>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Aidan Hogan" ,
+        "et al." ;
+    dcterms:date "2021"^^xsd:gYear ;
+    dcterms:title "Knowledge Graphs" ;
+    mkg:id "hogan-2021-knowledge-graphs" ;
+    mkg:sourceStatus "lead" ;
+    mkg:venue "ACM Computing Surveys" ;
+.
+
+<https://ai-mkg.example.org/id/source/iso-iec-25010>
+    a mkg:SpecificationDocument ;
+    dcterms:creator "ISO/IEC" ;
+    dcterms:title "ISO/IEC 25010 Systems and software Quality Requirements and Evaluation (SQuaRE) - Product quality model" ;
+    rdfs:comment "Check which edition (2011 or 2023) you cite." ;
+    mkg:id "iso-iec-25010" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/ji-2023-hallucination-survey>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Ziwei Ji" ,
+        "et al." ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "Survey of Hallucination in Natural Language Generation" ;
+    mkg:id "ji-2023-hallucination-survey" ;
+    mkg:sourceStatus "lead" ;
+    mkg:venue "ACM Computing Surveys" ;
+.
+
+<https://ai-mkg.example.org/id/source/knuth-1974>
+    a mkg:ResearchPaper ;
+    dcterms:creator "Donald E. Knuth" ;
+    dcterms:date "1974"^^xsd:gYear ;
+    dcterms:title "Structured Programming with go to Statements" ;
+    rdfs:comment "Commonly cited origin of \"premature optimization is the root of all evil\"; check the exact wording and context." ;
+    mkg:id "knuth-1974" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/robertson-zaragoza-2009>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Hugo Zaragoza" ,
+        "Stephen Robertson" ;
+    dcterms:date "2009"^^xsd:gYear ;
+    dcterms:title "The Probabilistic Relevance Framework: BM25 and Beyond" ;
+    mkg:id "robertson-zaragoza-2009" ;
+    mkg:sourceStatus "lead" ;
+    mkg:venue "Foundations and Trends in Information Retrieval" ;
+.
+
+<https://ai-mkg.example.org/id/source/saltzer-schroeder-1975>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Jerome H. Saltzer" ,
+        "Michael D. Schroeder" ;
+    dcterms:date "1975"^^xsd:gYear ;
+    dcterms:title "The Protection of Information in Computer Systems" ;
+    mkg:id "saltzer-schroeder-1975" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/schick-2023-toolformer>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Timo Schick" ,
+        "et al." ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "Toolformer: Language Models Can Teach Themselves to Use Tools" ;
+    mkg:id "schick-2023-toolformer" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/segura-2016-metamorphic-survey>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Sergio Segura" ,
+        "et al." ;
+    dcterms:date "2016"^^xsd:gYear ;
+    dcterms:title "A Survey on Metamorphic Testing" ;
+    mkg:id "segura-2016-metamorphic-survey" ;
+    mkg:sourceStatus "lead" ;
+    mkg:venue "IEEE Transactions on Software Engineering" ;
+.
+
+<https://ai-mkg.example.org/id/source/w3c-owl2-overview-2012>
+    a mkg:SpecificationDocument ;
+    dcterms:creator "W3C OWL Working Group" ;
+    dcterms:date "2012"^^xsd:gYear ;
+    dcterms:title "OWL 2 Web Ontology Language Document Overview (Second Edition)" ;
+    mkg:id "w3c-owl2-overview-2012" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/w3c-owl2-profiles-2012>
+    a mkg:SpecificationDocument ;
+    dcterms:creator "W3C OWL Working Group" ;
+    dcterms:date "2012"^^xsd:gYear ;
+    dcterms:title "OWL 2 Web Ontology Language Profiles (Second Edition)" ;
+    mkg:id "w3c-owl2-profiles-2012" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/w3c-prov-o-2013>
+    a mkg:SpecificationDocument ;
+    dcterms:creator "W3C" ;
+    dcterms:date "2013"^^xsd:gYear ;
+    dcterms:title "PROV-O: The PROV Ontology" ;
+    mkg:id "w3c-prov-o-2013" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/w3c-shacl-2017>
+    a mkg:SpecificationDocument ;
+    dcterms:creator "W3C RDF Data Shapes Working Group" ;
+    dcterms:date "2017"^^xsd:gYear ;
+    dcterms:title "Shapes Constraint Language (SHACL)" ;
+    mkg:id "w3c-shacl-2017" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/willard-louf-2023>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Brandon T. Willard" ,
+        "Rémi Louf" ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "Efficient Guided Generation for Large Language Models" ;
+    mkg:id "willard-louf-2023" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/yao-2022-react>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Shunyu Yao" ,
+        "et al." ;
+    dcterms:date "2022"^^xsd:gYear ;
+    dcterms:title "ReAct: Synergizing Reasoning and Acting in Language Models" ;
+    mkg:id "yao-2022-react" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/condition/access-controlled-content>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Different users may see different subsets of the corpus (ACLs, tenants, classifications)." ;
+    skos:prefLabel "Access-controlled content" ;
+    mkg:id "access-controlled-content" ;
+.
+
+<https://ai-mkg.example.org/id/condition/autonomous-multi-step-tasks>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "The system decides and executes several dependent steps without a human approving each one." ;
+    skos:prefLabel "Autonomous multi-step tasks" ;
+    mkg:id "autonomous-multi-step-tasks" ;
+.
+
+<https://ai-mkg.example.org/id/condition/citations-required>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Users or regulators require each answer to point at the source passages that support it." ;
+    skos:prefLabel "Answers must cite sources" ;
+    mkg:id "citations-required" ;
+.
+
+<https://ai-mkg.example.org/id/condition/cpu-only-inference>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Neural encoders and rerankers run without GPU acceleration." ;
+    skos:prefLabel "CPU-only inference" ;
+    mkg:id "cpu-only-inference" ;
+.
+
+<https://ai-mkg.example.org/id/condition/long-context-window>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "The model accepts far more tokens than the relevant evidence requires." ;
+    skos:prefLabel "Long context window available" ;
+    mkg:id "long-context-window" ;
+.
+
+<https://ai-mkg.example.org/id/condition/shared-business-vocabulary-absent>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Teams use the same terms with different meanings, or different terms for the same metric." ;
+    skos:prefLabel "No shared business vocabulary" ;
+    mkg:id "shared-business-vocabulary-absent" ;
+.
+
+ent:context-provenance
+    a mkg:DesignPattern ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/w3c-prov-o-2013> ;
+    skos:altLabel
+        "Context lineage"@en ,
+        "Source attribution metadata"@en ;
+    skos:definition "Carry, with every item placed in a model's context, machine-readable metadata about where it came from - source, version, timestamp, access scope and retrieval path - and propagate it to the answer and logs."@en ;
+    skos:prefLabel "Context provenance"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:addresses
+        ent:hallucination ,
+        ent:stale-context ;
+    mkg:applicableWhen <https://ai-mkg.example.org/id/condition/citations-required> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/context> ,
+        <https://ai-mkg.example.org/id/domain/governance> ,
+        <https://ai-mkg.example.org/id/domain/observability> ;
+    mkg:classificationRationale "A system-design solution (not a team activity), so DesignPattern rather than Practice; see ADR 0004." ;
+    mkg:consequences
+        "Enables citations, audits and context ablation." ,
+        "Requires every ingestion path to preserve metadata." ;
+    mkg:context "Assistants subject to audit, citation or freshness requirements." ;
+    mkg:counterExample "Concatenating retrieved text with no identifiers and asking the model to \"cite sources\"." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Citations point at the document, not the passage, so support cannot be verified." ,
+        "Metadata dropped by a chunking or compression step." ;
+    mkg:forces
+        "Metadata costs tokens and engineering effort." ,
+        "Without it, debugging a wrong answer means guessing which chunk caused it." ;
+    mkg:id "context-provenance" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ;
+    mkg:misconceptions "Provenance is only for compliance; it is equally a debugging tool." ;
+    mkg:problem "Answers cannot be cited, audited, debugged or checked for freshness because context items are anonymous text." ;
+    mkg:resultingContext "Answers become traceable; stale or unauthorized items become detectable; prompts are slightly larger." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Which provenance field lets you detect stale context, and which lets you detect an access-control leak?" ;
+    mkg:solution "Wrap each context item in a record {source id, version, timestamp, ACL scope, retriever, score}; require answers to reference item ids; log the records with the answer." ;
+    mkg:tradeoffs "Traceability versus token overhead and pipeline complexity." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Throwaway prototypes with a single static document." ;
+    mkg:workedExample "Each chunk enters the prompt as \"[doc:policy-17 v3 2026-10-01] ...\"; the answer cites [doc:policy-17 v3] and the log stores the full record." ;
+.
+
+ent:determinism
+    a mkg:QualityAttribute ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    skos:altLabel
+        "Output stability"@en ,
+        "Run-to-run reproducibility"@en ;
+    skos:definition "The degree to which a system returns the same output for the same input and configuration across repeated runs."@en ;
+    skos:prefLabel "Determinism"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/llm> ,
+        <https://ai-mkg.example.org/id/domain/quality> ,
+        <https://ai-mkg.example.org/id/domain/testing> ;
+    mkg:classificationRationale "A property systems have to a greater or lesser degree (exact-match rate across repeats, variance); a quality attribute." ;
+    mkg:context "Systems whose outputs feed audits, financial reports, tests or downstream automation." ;
+    mkg:counterExample "A test suite that asserts exact LLM output strings and flakes on every provider update." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "unsupported" ;
+    mkg:failureModes
+        "Assuming temperature 0 guarantees identical outputs." ,
+        "Provider silently updates a model behind the same name." ;
+    mkg:forces
+        "Even temperature-0 inference can vary with batching, hardware and provider-side model updates." ,
+        "Pinning versions and seeds trades freshness for stability." ,
+        "Sampling diversity helps creative tasks but harms reproducibility." ;
+    mkg:id "determinism" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ,
+        <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:misconceptions
+        "Deterministic means correct." ,
+        "Temperature 0 means deterministic." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Name two sources of non-determinism in an LLM pipeline that remain after setting temperature to 0." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Ideation or creative writing, where variation is the point." ;
+    mkg:workedExample "A revenue question asked 20 times returns the same figure every time because the number is computed by SQL and the model only formats it." ;
+.
+
+<https://ai-mkg.example.org/id/domain/integration>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Integration and tools" ;
+    mkg:id "integration" ;
+.
+
+<https://ai-mkg.example.org/id/domain/observability>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Observability and lifecycle" ;
+    mkg:id "observability" ;
+.
+
+<https://ai-mkg.example.org/id/domain/query-and-ranking>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Query understanding and ranking" ;
+    mkg:id "query-and-ranking" ;
+.
+
+ent:ground-before-generate
+    a mkg:Principle ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source
+        <https://ai-mkg.example.org/id/source/lewis-2020-rag> ,
+        <https://ai-mkg.example.org/id/source/rashkin-2021-attribution> ;
+    skos:altLabel
+        "Evidence first"@en ,
+        "Retrieve then generate"@en ;
+    skos:definition "Before a model produces a factual answer, supply it with the specific, attributable evidence the answer must rest on, and make the answer traceable to that evidence."@en ;
+    skos:prefLabel "Ground before generate"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/context> ,
+        <https://ai-mkg.example.org/id/domain/llm> ,
+        <https://ai-mkg.example.org/id/domain/rag> ;
+    mkg:classificationRationale "Normative guidance (\"prefer evidence-conditioned generation over parametric recall\") that motivates architectures (RAG, GraphRAG) and patterns (context provenance) without prescribing one." ;
+    mkg:context "Question answering, assistants and agents whose outputs are taken as statements of fact." ;
+    mkg:counterExample "Asking a model about last quarter's revenue with no data in context and trusting the confident number it produces." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Retrieved evidence is irrelevant or stale, and the model grounds faithfully on the wrong thing." ,
+        "The answer cites a passage that does not support it (citation without attribution)." ;
+    mkg:forces
+        "Grounding only helps if the model actually uses the evidence it is given." ,
+        "Retrieval adds latency and failure modes of its own." ,
+        "Users want fluent, complete answers; evidence is partial and fragmented." ;
+    mkg:id "ground-before-generate" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage <https://ai-mkg.example.org/id/lifecycle/design> ;
+    mkg:misconceptions
+        "Adding citations is the same as being grounded." ,
+        "Grounding eliminates hallucination." ;
+    mkg:motivates
+        ent:context-provenance ,
+        ent:graphrag ,
+        ent:rag ;
+    mkg:rationale "Parametric knowledge is stale, unattributable and cannot be access-controlled; supplied evidence can be updated, cited, audited and filtered per user." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Name two ways an answer can be fully grounded in its context and still be wrong." ;
+    mkg:statement "Generate factual claims only from evidence placed in context, and keep each claim traceable to it." ;
+    mkg:tensions
+        "Creative or exploratory tasks where no evidence base exists." ,
+        "Measure before optimizing - grounding adds retrieval cost that must be justified by measured groundedness gains." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Purely generative tasks (brainstorming, style transfer) where factual attribution is not expected." ;
+    mkg:workedExample "A policy assistant answers \"how many leave days carry over?\" by quoting the current HR policy paragraph and linking to it, instead of relying on what the model learned during pre-training." ;
+.
+
+ent:knowledge-graph
+    a mkg:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/hogan-2021-knowledge-graphs> ;
+    skos:altLabel
+        "Enterprise knowledge graph"@en ,
+        "KG"@en ;
+    skos:definition "A graph-structured representation of knowledge in which nodes denote entities or concepts and typed edges denote relationships, optionally with a schema or ontology that gives the types and relations formal meaning."@en ;
+    skos:prefLabel "Knowledge graph"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/data-and-knowledge> ,
+        <https://ai-mkg.example.org/id/domain/semantic-technologies> ;
+    mkg:classificationRationale "A data-modeling idea realized by many technologies (RDF stores, property graphs) and used in many architectures; Concept rather than Architecture or Technology. See ADR 0004." ;
+    mkg:complements ent:rag ;
+    mkg:context "Integrating heterogeneous data, explicit semantics for search and reasoning, and grounding for LLMs." ;
+    mkg:counterExample "Importing every table into a graph database \"to be AI-ready\" without defined questions." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Graphs built without competency questions become unqueried node dumps." ,
+        "LLM-extracted graphs treated as curated truth." ;
+    mkg:forces
+        "Explicit structure enables precise queries and inference but must be curated." ,
+        "Schema flexibility versus validation strictness." ;
+    mkg:id "knowledge-graph" ;
+    mkg:implementationMaturity "implemented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ;
+    mkg:misconceptions
+        "A knowledge graph requires OWL." ,
+        "Graph database and knowledge graph are synonyms." ;
+    mkg:prerequisiteOf
+        ent:graphrag ,
+        ent:owl ,
+        ent:shacl ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "What makes a graph a knowledge graph rather than just graph-shaped data?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "When a few well-understood relational tables already answer every question." ;
+    mkg:workedExample "This repository: entities, typed relations and qualified assertions answering competency questions with SPARQL." ;
+.
+
+ent:least-privilege
+    a mkg:Principle ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/saltzer-schroeder-1975> ;
+    skos:altLabel
+        "Least authority"@en ,
+        "Need to know"@en ,
+        "Principle of least privilege"@en ;
+    skos:definition "Every component, user and agent should operate with the minimum access rights and data needed to perform its task, for no longer than needed."@en ;
+    skos:prefLabel "Least privilege"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain <https://ai-mkg.example.org/id/domain/governance> ;
+    mkg:classificationRationale "Classic security design principle; technology-agnostic and normative. It motivates permission-aware retrieval and scoped tool access but is not itself implementable." ;
+    mkg:context "Retrieval over access-controlled content and agents that call tools with side effects." ;
+    mkg:counterExample "An agent is given an admin API key \"to avoid permission errors\" during a demo, and the key stays in production." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Permissions are checked at index time and never refreshed." ,
+        "The retrieval service uses one privileged identity for all users." ;
+    mkg:forces
+        "Broad service accounts are simpler to build and debug." ,
+        "Permissions change over time and must be re-evaluated, not cached forever." ,
+        "Users expect the assistant to know everything they know." ;
+    mkg:id "least-privilege" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ;
+    mkg:misconceptions "Filtering the model's answer is equivalent to restricting what it can read." ;
+    mkg:motivates
+        ent:permission-aware-retrieval ,
+        ent:tool-routing ;
+    mkg:rationale "Limits the blast radius of mistakes, prompt injection and compromised components; an assistant cannot leak what it was never allowed to read." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Why is post-generation filtering of an answer a weaker control than filtering retrieval results?" ;
+    mkg:statement "Grant each actor only the access its current task requires." ;
+    mkg:tensions
+        "Bounded autonomy - fine-grained grants add friction to multi-step agent tasks." ,
+        "Usability and answer completeness - narrower access means more \"I can't see that\" answers." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Public, non-sensitive corpora where every user may see everything (the principle holds trivially)." ;
+    mkg:workedExample "An HR assistant queries the index with the requesting employee's group claims so salary documents never enter the context for unauthorized users." ;
+.
+
+<https://ai-mkg.example.org/id/source/bang-2023-gptcache>
+    a mkg:ResearchPaper ;
+    dcterms:creator "Fu Bang" ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "GPTCache: An Open-Source Semantic Cache for LLM Applications" ;
+    mkg:id "bang-2023-gptcache" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/cormack-2009-rrf>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Charles L. A. Clarke" ,
+        "Gordon V. Cormack" ,
+        "Stefan Büttcher" ;
+    dcterms:date "2009"^^xsd:gYear ;
+    dcterms:title "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods" ;
+    mkg:id "cormack-2009-rrf" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/gao-2022-hyde>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Luyu Gao" ,
+        "et al." ;
+    dcterms:date "2022"^^xsd:gYear ;
+    dcterms:title "Precise Zero-Shot Dense Retrieval without Relevance Labels" ;
+    mkg:id "gao-2022-hyde" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/jiang-2023-llmlingua>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Huiqiang Jiang" ,
+        "et al." ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models" ;
+    mkg:id "jiang-2023-llmlingua" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/karpukhin-2020-dpr>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Vladimir Karpukhin" ,
+        "et al." ;
+    dcterms:date "2020"^^xsd:gYear ;
+    dcterms:title "Dense Passage Retrieval for Open-Domain Question Answering" ;
+    mkg:id "karpukhin-2020-dpr" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/liu-2023-lost-in-the-middle>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Nelson F. Liu" ,
+        "et al." ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "Lost in the Middle: How Language Models Use Long Contexts" ;
+    mkg:id "liu-2023-lost-in-the-middle" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/ma-2023-query-rewriting>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Xinbei Ma" ,
+        "et al." ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "Query Rewriting for Retrieval-Augmented Large Language Models" ;
+    mkg:id "ma-2023-query-rewriting" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/patil-2023-gorilla>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Shishir G. Patil" ,
+        "et al." ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "Gorilla: Large Language Model Connected with Massive APIs" ;
+    mkg:id "patil-2023-gorilla" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/rashkin-2021-attribution>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Hannah Rashkin" ,
+        "et al." ;
+    dcterms:date "2021"^^xsd:gYear ;
+    dcterms:title "Measuring Attribution in Natural Language Generation Models" ;
+    mkg:id "rashkin-2021-attribution" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/reimers-gurevych-2019-sbert>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Iryna Gurevych" ,
+        "Nils Reimers" ;
+    dcterms:date "2019"^^xsd:gYear ;
+    dcterms:title "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks" ;
+    mkg:id "reimers-gurevych-2019-sbert" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/thakur-2021-beir>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Nandan Thakur" ,
+        "et al." ;
+    dcterms:date "2021"^^xsd:gYear ;
+    dcterms:title "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models" ;
+    mkg:id "thakur-2021-beir" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/wang-2023-plan-and-solve>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Lei Wang" ,
+        "et al." ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models" ;
+    mkg:id "wang-2023-plan-and-solve" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/xu-2023-recomp>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Fangyuan Xu" ,
+        "et al." ;
+    dcterms:date "2023"^^xsd:gYear ;
+    dcterms:title "RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation" ;
+    mkg:id "xu-2023-recomp" ;
+    mkg:sourceStatus "lead" ;
+.
+
+ent:ambiguous-business-terminology
+    a mkg:Problem ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/evans-2003-ddd> ;
+    skos:altLabel
+        "Semantic ambiguity in business language"@en ,
+        "Term ambiguity"@en ;
+    skos:definition "The same business term carries different meanings across teams or systems (or different terms mean the same thing), so a question or metric cannot be interpreted unambiguously without explicit definitions."@en ;
+    skos:prefLabel "Ambiguous business terminology"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain <https://ai-mkg.example.org/id/domain/data-and-knowledge> ;
+    mkg:causes
+        "Bounded contexts merged without explicit translation." ,
+        "No shared, governed vocabulary." ;
+    mkg:classificationRationale "An observable condition in organizations and their data that causes wrong answers; a Problem, addressed by semantic layers and ubiquitous language." ;
+    mkg:context "Analytics assistants, text-to-SQL and enterprise search across departments." ;
+    mkg:counterExample "A glossary page exists but no system references it, so every pipeline re-implements its own definition." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes "Resolving ambiguity silently instead of asking a clarifying question or stating the definition used." ;
+    mkg:forces
+        "Central governance is slow and contested." ,
+        "Each team's definition is locally correct." ;
+    mkg:id "ambiguous-business-terminology" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/discover> ;
+    mkg:misconceptions "Better models resolve terminology ambiguity on their own." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Why can a perfectly accurate text-to-SQL model still give the wrong revenue number?" ;
+    mkg:symptoms
+        "Assistants answer confidently with whichever definition the retrieved document happened to use." ,
+        "Two dashboards show different values for \"revenue\" or \"active customer\"." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Single-team domains with one authoritative glossary (the problem is absent)." ;
+    mkg:workedExample "\"Bookings\" means signed contracts in Sales and recognized revenue in Finance; the assistant must ask or state which." ;
+.
+
+ent:bm25
+    a mkg:Algorithm ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/robertson-zaragoza-2009> ;
+    skos:altLabel
+        "Best Matching 25"@en ,
+        "Okapi BM25"@en ;
+    skos:definition "A probabilistic term-weighting ranking function that scores a document by summing, over query terms, an IDF weight times a saturating function of term frequency normalized by document length."@en ;
+    skos:prefLabel "BM25"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/retrieval> ,
+        <https://ai-mkg.example.org/id/domain/search> ;
+    mkg:classificationRationale "Precisely specified procedure with defined inputs (query terms, inverted index statistics), outputs (scores) and parameters (k1, b); it implements lexical search." ;
+    mkg:context "First-stage retrieval, hybrid-search lexical component, and the default baseline for any retrieval experiment." ;
+    mkg:counterExample "Reporting a new retriever as \"better than BM25\" while using an untuned BM25 with a broken tokenizer." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Different tokenization or stopword lists between implementations produce different scores for the \"same\" BM25." ,
+        "Very short documents (titles) make length normalization noisy." ;
+    mkg:forces
+        "Defaults work well broadly; tuning k1 and b per corpus helps but risks overfitting a small query set." ,
+        "Long documents contain more terms by chance; normalization (b) corrects this but can penalize genuinely comprehensive documents." ,
+        "Term frequency should increase relevance, but with diminishing returns (saturation via k1)." ;
+    mkg:id "bm25" ;
+    mkg:implementationMaturity "tested" ;
+    mkg:implements ent:lexical-search ;
+    mkg:inputs "Tokenized query; per-document term frequencies; document lengths; corpus document frequencies." ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ;
+    mkg:misconceptions
+        "BM25 ignores document length." ,
+        "BM25 is a single fixed formula - several IDF variants and parameter defaults exist across libraries." ;
+    mkg:outputs "A real-valued relevance score per document; documents are ranked by descending score." ;
+    mkg:parameters
+        "b (length normalization strength, 0-1; commonly 0.75)" ,
+        "k1 (term-frequency saturation; commonly 1.2-2.0)" ;
+    mkg:prerequisiteOf ent:hybrid-search ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "What happens to a document's score as the query term's frequency in it grows from 1 to 100, and which parameter controls that?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Cross-lingual retrieval or queries dominated by paraphrase." ;
+    mkg:workedExample "The slice experiment implements BM25 in src/aimkg/retrieval/bm25.py (k1=1.2, b=0.75, Lucene-style IDF) as the baseline every other method is compared against." ;
+.
+
+<https://ai-mkg.example.org/id/condition/frequently-changing-corpus>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Source documents are added, edited or deleted faster than indexes or caches are rebuilt." ;
+    skos:prefLabel "Corpus changes frequently" ;
+    mkg:id "frequently-changing-corpus" ;
+.
+
+<https://ai-mkg.example.org/id/condition/global-sensemaking-questions>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Questions about themes across a whole corpus rather than facts in a few passages." ;
+    skos:prefLabel "Global sense-making questions" ;
+    mkg:id "global-sensemaking-questions" ;
+.
+
+<https://ai-mkg.example.org/id/condition/repeated-similar-queries>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "A significant share of traffic consists of the same or paraphrased questions." ;
+    skos:prefLabel "Many repeated or near-duplicate queries" ;
+    mkg:id "repeated-similar-queries" ;
+.
+
+ent:context-compression
+    a mkg:Technique ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source
+        <https://ai-mkg.example.org/id/source/jiang-2023-llmlingua> ,
+        <https://ai-mkg.example.org/id/source/xu-2023-recomp> ;
+    skos:altLabel
+        "Context distillation (inference-time)"@en ,
+        "Prompt compression"@en ;
+    skos:definition "Reducing the token count of retrieved or accumulated context before generation - by extractive selection, abstractive summarization or token pruning - while trying to preserve the information the task needs."@en ;
+    skos:prefLabel "Context compression"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:alternativeTo ent:context-stuffing ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/context> ,
+        <https://ai-mkg.example.org/id/domain/llm> ,
+        <https://ai-mkg.example.org/id/domain/performance> ;
+    mkg:classificationRationale "A concrete method applied inside context assembly; LLMLingua and RECOMP are implementations." ;
+    mkg:context "RAG and agents whose context budget, cost or latency is dominated by retrieved text." ;
+    mkg:counterExample "Summarizing a contract clause and then answering \"what exactly does clause 7 say?\"." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Abstractive compression introduces content not present in the source." ,
+        "Provenance lost - compressed text cannot be traced back to source passages." ;
+    mkg:forces
+        "Compression itself costs a model call unless extractive." ,
+        "Every compression step can drop the one fact the answer needed." ,
+        "Fewer tokens lower cost and latency." ;
+    mkg:id "context-compression" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ;
+    mkg:misconceptions "Compression is free quality-wise if the summary reads well." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Why is extractive compression easier to keep grounded and attributable than abstractive compression?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "Legal or compliance answers that must quote verbatim." ,
+        "When retrieved context is already small." ;
+    mkg:workedExample "Keep only the sentences of each retrieved chunk that a small model scores as relevant, cutting context by half, and verify groundedness did not drop." ;
+.
+
+<https://ai-mkg.example.org/id/domain/agents>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Agents" ;
+    mkg:id "agents" ;
+.
+
+<https://ai-mkg.example.org/id/domain/semantic-technologies>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Semantic technologies" ;
+    mkg:id "semantic-technologies" ;
+.
+
+ent:groundedness
+    a mkg:QualityAttribute ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source
+        <https://ai-mkg.example.org/id/source/es-2023-ragas> ,
+        <https://ai-mkg.example.org/id/source/rashkin-2021-attribution> ;
+    skos:altLabel
+        "Attributability"@en ,
+        "Attribution"@en ,
+        "Faithfulness"@en ;
+    skos:definition "The degree to which every claim in a generated output is supported by the evidence provided to the model, independent of whether that evidence is itself true."@en ;
+    skos:prefLabel "Groundedness"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/quality> ,
+        <https://ai-mkg.example.org/id/domain/rag> ;
+    mkg:classificationRationale "A graded property of outputs, measured by faithfulness/attribution metrics; a quality attribute." ;
+    mkg:context "RAG and other evidence-conditioned generation." ;
+    mkg:counterExample "Counting an answer as grounded because it contains a citation link." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Grounded answers built on stale or wrong evidence." ,
+        "Judging groundedness with an uncalibrated LLM judge that shares the generator's blind spots." ;
+    mkg:forces
+        "Measuring it needs claim-level checking (humans or calibrated models), which is costly." ,
+        "Strict grounding makes answers shorter and more hedged." ;
+    mkg:id "groundedness" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/operate> ,
+        <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:misconceptions
+        "Grounded means true." ,
+        "Groundedness and relevance are the same." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "An answer is perfectly grounded and factually wrong. What does that tell you about where to look for the defect?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Tasks with no evidence base, where groundedness is undefined." ;
+    mkg:workedExample "Each sentence of an answer is checked for entailment by the cited passage; 9 of 10 sentences are supported, so groundedness is 0.9." ;
+.
+
+ent:metamorphic-testing
+    a mkg:TestPattern ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source
+        <https://ai-mkg.example.org/id/source/chen-1998-metamorphic> ,
+        <https://ai-mkg.example.org/id/source/segura-2016-metamorphic-survey> ;
+    skos:altLabel "Metamorphic relations testing"@en ;
+    skos:definition "Testing without a full oracle by checking metamorphic relations - expected relationships between the outputs of related inputs (e.g. a paraphrased question should yield an equivalent answer)."@en ;
+    skos:prefLabel "Metamorphic testing"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain <https://ai-mkg.example.org/id/domain/testing> ;
+    mkg:cannotDetect
+        "Defects outside the chosen relations." ,
+        "Errors that are consistent across all related inputs (consistently wrong answers)." ;
+    mkg:checks
+        "Invariance to adding irrelevant documents to the corpus." ,
+        "Monotonicity (adding a relevant document should not lower recall)." ,
+        "Paraphrase invariance of answers." ;
+    mkg:classificationRationale "A reusable strategy for testing a class of behaviour where exact expected outputs are unknown; TestPattern." ;
+    mkg:context "LLM and retrieval systems where gold answers are expensive or ambiguous." ;
+    mkg:counterExample "Asserting identical wording of four generated paragraphs." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes "Transformations that change meaning (\"not\" dropped in a paraphrase) produce false failures." ;
+    mkg:fixture "A set of source inputs plus transformations (paraphrase, reorder context, add irrelevant document) with declared relations." ;
+    mkg:forces
+        "Relations are cheap to generate at scale but only test consistency, not correctness." ,
+        "Semantic equivalence of two answers needs its own (possibly fallible) judge." ;
+    mkg:id "metamorphic-testing" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:misconceptions "Passing metamorphic tests means the system is correct." ;
+    mkg:oracle "The metamorphic relation itself (equivalence, monotonicity, invariance) checked by exact, semantic or rule-based comparison." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Write one metamorphic relation for a retriever and one for a generator, and say what each cannot catch." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "When an exact oracle (gold labels) is cheap and available." ;
+    mkg:workedExample "Ask \"total revenue Q3 2025?\" and three paraphrases; assert identical figures (exact oracle on the number)." ;
+.
+
+ent:owl
+    a mkg:Standard ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source
+        <https://ai-mkg.example.org/id/source/w3c-owl2-overview-2012> ,
+        <https://ai-mkg.example.org/id/source/w3c-owl2-profiles-2012> ;
+    skos:altLabel
+        "OWL 2"@en ,
+        "Web Ontology Language"@en ;
+    skos:definition "A W3C language for ontologies with formal, description-logic-based semantics that lets reasoners derive implicit facts (classification, inverse relations) and detect inconsistencies under the open-world assumption."@en ;
+    skos:prefLabel "OWL"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain <https://ai-mkg.example.org/id/domain/semantic-technologies> ;
+    mkg:classificationRationale "A published specification (W3C Recommendation); Standard." ;
+    mkg:complements ent:shacl ;
+    mkg:context "Ontologies where inference and consistency checking add value; this repository's meta-ontology (OWL 2 RL)." ;
+    mkg:counterExample "Expecting an OWL reasoner to report that a required property is missing." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Choosing a reasoner that does not support the ontology's profile." ,
+        "Using rdfs:domain/range as constraints and being surprised by inferred types." ;
+    mkg:forces
+        "Expressivity enables richer inference but raises reasoning cost (profiles EL, QL, RL trade expressivity for tractability)." ,
+        "Open-world semantics suit incomplete knowledge but surprise people expecting validation." ;
+    mkg:id "owl" ;
+    mkg:implementationMaturity "implemented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ;
+    mkg:misconceptions
+        "Absence of a fact means it is false." ,
+        "OWL validates data." ;
+    mkg:publisher "W3C" ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Why does an OWL reasoner not complain when an entity lacks a definition, while SHACL does?" ;
+    mkg:specVersion "OWL 2 (Second Edition, 2012)" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "Pure data validation - use SHACL." ,
+        "When no competency question needs inference." ;
+    mkg:workedExample "tests/fixtures/reasoning/inconsistent-domain-inference.ttl - a Metric that \"motivates\" something is inferred to be a Principle and clashes with disjointness." ;
+.
+
+ent:shacl
+    a mkg:Standard ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/w3c-shacl-2017> ;
+    skos:altLabel "Shapes Constraint Language"@en ;
+    skos:definition "A W3C language for describing constraints (shapes) that RDF data must satisfy and for validating data graphs against them, producing a machine-readable validation report."@en ;
+    skos:prefLabel "SHACL"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/semantic-technologies> ,
+        <https://ai-mkg.example.org/id/domain/testing> ;
+    mkg:classificationRationale "A published specification (W3C Recommendation); Standard." ;
+    mkg:context "Data-quality gates for knowledge graphs; this repository's shapes/ directory." ;
+    mkg:counterExample "Writing a SHACL rule to \"check\" that hybrid search improves recall." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Treating a conforming graph as factually correct." ,
+        "Validating with inference on, so typos are \"explained\" instead of reported." ;
+    mkg:forces
+        "SPARQL-based constraints are powerful but harder to read and slower." ,
+        "Strict shapes catch errors early but block incomplete-but-useful data." ;
+    mkg:id "shacl" ;
+    mkg:implementationMaturity "implemented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:misconceptions
+        "A valid graph is a true graph." ,
+        "SHACL and OWL are interchangeable." ;
+    mkg:publisher "W3C" ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Give one constraint you can express in SHACL but not in OWL, and explain why." ;
+    mkg:specVersion "SHACL (W3C Recommendation, 2017)" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Deriving new facts - use OWL or rules." ;
+    mkg:workedExample "shapes/learning.ttl requires at least two forces per entity; tests/fixtures/shapes/negative/n11-single-force.ru proves it fails." ;
+.
+
+<https://ai-mkg.example.org/id/source/edge-2024-graphrag>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Darren Edge" ,
+        "et al." ;
+    dcterms:date "2024"^^xsd:gYear ;
+    dcterms:title "From Local to Global: A Graph RAG Approach to Query-Focused Summarization" ;
+    mkg:id "edge-2024-graphrag" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/lewis-2020-rag>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Patrick Lewis" ,
+        "et al." ;
+    dcterms:date "2020"^^xsd:gYear ;
+    dcterms:title "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" ;
+    mkg:id "lewis-2020-rag" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/manning-2008-iir>
+    a mkg:Book ;
+    dcterms:creator
+        "Christopher D. Manning" ,
+        "Hinrich Schütze" ,
+        "Prabhakar Raghavan" ;
+    dcterms:date "2008"^^xsd:gYear ;
+    dcterms:title "Introduction to Information Retrieval" ;
+    mkg:id "manning-2008-iir" ;
+    mkg:sourceStatus "lead" ;
+.
+
+<https://ai-mkg.example.org/id/source/nogueira-cho-2019>
+    a mkg:ResearchPaper ;
+    dcterms:creator
+        "Kyunghyun Cho" ,
+        "Rodrigo Nogueira" ;
+    dcterms:date "2019"^^xsd:gYear ;
+    dcterms:title "Passage Re-ranking with BERT" ;
+    mkg:id "nogueira-cho-2019" ;
+    mkg:sourceStatus "lead" ;
+.
+
+ent:structured-output
+    a mkg:Technique ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/willard-louf-2023> ;
+    skos:altLabel
+        "JSON mode"@en ,
+        "Schema-guided generation"@en ;
+    skos:definition "Constraining a model's output to a machine-checkable structure (JSON Schema, grammar, enum), either by constrained decoding or by validation and retry, so downstream code can consume it reliably."@en ;
+    skos:prefLabel "Structured output"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/integration> ,
+        <https://ai-mkg.example.org/id/domain/llm> ;
+    mkg:classificationRationale "A concrete method applied within LLM pipelines; guided-generation libraries and provider JSON modes implement it." ;
+    mkg:complements
+        ent:plan-and-execute ,
+        ent:tool-routing ;
+    mkg:context "Extraction, tool calling, routing and any LLM output consumed by code." ;
+    mkg:counterExample "Parsing free text with regular expressions and retrying until something matches." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Required fields force fabrication instead of \"unknown\"." ,
+        "Schema-valid but semantically wrong values (valid date, wrong date)." ;
+    mkg:forces
+        "Constrained decoding needs access to the decoder; validate-and-retry adds latency." ,
+        "Strict schemas make parsing reliable but can push the model into filling fields it has no evidence for." ;
+    mkg:id "structured-output" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage <https://ai-mkg.example.org/id/lifecycle/implement> ;
+    mkg:misconceptions "Valid JSON means a correct answer." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "How should a schema represent \"the document does not say\", and why does that matter for hallucination?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Free-form prose for humans." ;
+    mkg:workedExample "An extraction step must return {\"invoice_id\": string, \"amount\": number, \"currency\": enum, \"confidence\": low|medium|high}; nulls are allowed when absent." ;
+.
+
+<https://ai-mkg.example.org/id/condition/vocabulary-mismatch>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Users describe the need in different words than the documents use (paraphrase, synonyms, lay vs expert terms)." ;
+    skos:prefLabel "Vocabulary mismatch between queries and documents" ;
+    mkg:id "vocabulary-mismatch" ;
+.
+
+ent:context-stuffing
+    a mkg:AntiPattern ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/liu-2023-lost-in-the-middle> ;
+    skos:altLabel
+        "Dump everything into the prompt"@en ,
+        "Prompt stuffing"@en ;
+    skos:definition "Placing as much potentially relevant material as fits into the model's context window instead of selecting, ranking and compressing the evidence the task actually needs."@en ;
+    skos:prefLabel "Context stuffing"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:apparentBenefit "No ranking or selection logic to build; maximal recall of anything possibly relevant." ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/context> ,
+        <https://ai-mkg.example.org/id/domain/llm> ;
+    mkg:classificationRationale "A chosen solution with an apparent benefit (no retrieval tuning, \"the model will find it\") and net negative consequences; it has a refactored solution, so it is an AntiPattern rather than a Problem." ;
+    mkg:consequences
+        "Harder to attribute answers and to enforce access control per item." ,
+        "Higher token cost and latency per request." ,
+        "Relevant evidence diluted among distractors; positions in the middle of long contexts may be used less." ;
+    mkg:context "RAG and agents with long-context models." ;
+    mkg:counterExample "Summarizing a single 10-page contract that fits comfortably in context - the whole document is the evidence." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes "Ablation is never run, so nobody knows which context items help." ;
+    mkg:forces
+        "Long context windows make stuffing technically possible." ,
+        "Retrieval tuning is effortful and its benefits are not obvious without measurement." ;
+    mkg:id "context-stuffing" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ;
+    mkg:misconceptions "Bigger context windows make retrieval unnecessary." ;
+    mkg:refactoredSolution "Select and rank evidence (hybrid search, reranking), compress it, budget tokens per source, and attach provenance to each item." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Design an ablation that would show whether the last 20 chunks in a stuffed prompt help or hurt." ;
+    mkg:symptoms
+        "Prompts routinely near the context limit." ,
+        "Quality does not improve (or drops) when more documents are added." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "N/A as a solution; acceptable only for one-off exploration of a small, fully relevant document." ;
+    mkg:workedExample "Replacing \"top-50 chunks, 30k tokens\" with \"top-8 reranked chunks, 4k tokens\" and measuring groundedness and cost before and after." ;
+.
+
+ent:query-rewriting
+    a mkg:Technique ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source
+        <https://ai-mkg.example.org/id/source/gao-2022-hyde> ,
+        <https://ai-mkg.example.org/id/source/ma-2023-query-rewriting> ;
+    skos:altLabel
+        "HyDE-style rewriting"@en ,
+        "Query expansion (LLM-based)"@en ,
+        "Query reformulation"@en ;
+    skos:definition "Transforming the user's query before retrieval - expanding, clarifying, decomposing or paraphrasing it, often with an LLM - so that it better matches how relevant documents are written."@en ;
+    skos:prefLabel "Query rewriting"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/query-and-ranking> ,
+        <https://ai-mkg.example.org/id/domain/retrieval> ;
+    mkg:classificationRationale "A concrete method applied inside a retrieval pipeline; HyDE and LLM rewriters are specific implementations." ;
+    mkg:complements ent:semantic-search ;
+    mkg:context "Conversational or underspecified queries; vocabulary mismatch between users and documents." ;
+    mkg:counterExample "Rewriting \"E1234\" into \"error code meaning troubleshooting\", losing the identifier." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Follow-up questions rewritten without conversation context." ,
+        "The rewriter \"answers\" the question and injects its own (possibly wrong) facts into the query." ;
+    mkg:forces
+        "Every rewrite is an extra model call on the critical path." ,
+        "Rewrites can add the missing vocabulary but can also drift from the user's intent." ;
+    mkg:id "query-rewriting" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ;
+    mkg:misconceptions "Rewriting always helps recall." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "How would you detect that a query rewriter has drifted from user intent, without human labels?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "Exact-identifier queries, which rewriting can corrupt." ,
+        "Tight latency budgets without caching of rewrites." ;
+    mkg:workedExample "\"what about for contractors?\" is rewritten to \"parental leave policy for contractors\" using the previous turn." ;
+.
+
+ent:semantic-layer
+    a mkg:Architecture ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/dbt-semantic-layer-docs> ;
+    skos:altLabel
+        "Headless BI semantic model"@en ,
+        "Metrics layer"@en ;
+    skos:definition "A governed layer between data stores and consumers that defines business entities, dimensions and metrics once and compiles requests against those definitions into queries."@en ;
+    skos:prefLabel "Semantic layer"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:addresses ent:ambiguous-business-terminology ;
+    mkg:applicableWhen <https://ai-mkg.example.org/id/condition/shared-business-vocabulary-absent> ;
+    mkg:belongsToDomain <https://ai-mkg.example.org/id/domain/data-and-knowledge> ;
+    mkg:classificationRationale "A component layer in a data architecture realized by products (dbt Semantic Layer, Cube); Architecture rather than Technology. See ADR 0004." ;
+    mkg:complements
+        ent:data-contract ,
+        ent:knowledge-graph ;
+    mkg:consequences
+        "Consistent numbers across consumers." ,
+        "The semantic model becomes a critical, governed artifact with its own release process." ;
+    mkg:context "Analytics assistants and conversational BI over a warehouse." ;
+    mkg:counterExample "An LLM writes free SQL against 400 raw tables and guesses which \"amount\" column is revenue." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes "The layer covers 20% of questions, and the assistant silently falls back to raw SQL for the rest." ;
+    mkg:forces
+        "Analysts want freedom to define ad-hoc metrics." ,
+        "Leadership wants one number for \"revenue\"." ;
+    mkg:id "semantic-layer" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ;
+    mkg:misconceptions "A semantic layer is the same as a knowledge graph." ;
+    mkg:problem "Every dashboard, notebook and assistant re-implements metric logic, producing conflicting numbers." ;
+    mkg:resultingContext "Assistants ask for metrics by name instead of writing raw SQL; definitional changes are made once." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Which competency question would a knowledge graph answer that a semantic layer is not designed for?" ;
+    mkg:solution "Declare metrics, dimensions and joins centrally (as code, versioned, reviewed); route BI tools and AI assistants through an API that generates the SQL." ;
+    mkg:tradeoffs "Consistency and governance versus flexibility for ad-hoc analysis." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Small teams with one warehouse table and one consumer." ;
+    mkg:workedExample "An assistant answers \"net revenue by region last quarter\" by calling the semantic-layer API with metric=net_revenue, dimension=region." ;
+.
+
+ent:tool-routing
+    a mkg:DesignPattern ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source
+        <https://ai-mkg.example.org/id/source/patil-2023-gorilla> ,
+        <https://ai-mkg.example.org/id/source/schick-2023-toolformer> ;
+    skos:altLabel
+        "Function routing"@en ,
+        "Tool selection"@en ;
+    skos:definition "Selecting which tool (function, API, retriever, sub-agent) should handle a request or step, using rules, classifiers or the model itself constrained to a declared tool catalogue with schemas and permissions."@en ;
+    skos:prefLabel "Tool routing"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/agents> ,
+        <https://ai-mkg.example.org/id/domain/integration> ;
+    mkg:classificationRationale "A reusable solution to a recurring agent/integration problem with forces (coverage, accuracy, permissions); DesignPattern." ;
+    mkg:complements ent:plan-and-execute ;
+    mkg:consequences
+        "Fewer wrong or unauthorized calls." ,
+        "Routing errors become a measurable failure class." ;
+    mkg:context "Agents and assistants with more than a handful of tools." ;
+    mkg:counterExample "Exposing 80 tools to the model with one-line descriptions and hoping it chooses well." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Ambiguous tool descriptions cause systematic mis-routing." ,
+        "Routing ignores permissions, exposing admin tools to all users." ;
+    mkg:forces
+        "Large catalogues confuse selection; small ones limit capability." ,
+        "Tool descriptions are prompts and drift as tools change." ;
+    mkg:id "tool-routing" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ;
+    mkg:misconceptions "Function calling solves tool selection." ;
+    mkg:prerequisiteOf ent:plan-and-execute ;
+    mkg:problem "With many tools, models pick the wrong tool, hallucinate tools or arguments, or call tools the user may not use." ;
+    mkg:resultingContext "Tool choice becomes observable and testable (tool-selection tests); catalogue curation becomes ongoing work." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "How would you build a tool-selection test set, and what is its oracle?" ;
+    mkg:solution "Maintain a catalogue of tools with descriptions, schemas and permission scopes; filter it per user and context; route with deterministic rules where possible and model choice where needed; validate arguments before calling." ;
+    mkg:tradeoffs
+        "Catalogue size versus selection accuracy." ,
+        "Flexibility (model-chosen tools) versus predictability (rule-based routing)." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "One or two tools with an obvious deterministic choice." ;
+    mkg:workedExample "Revenue questions route deterministically to the semantic-layer tool; open questions go to RAG; only HR users see the HR tool." ;
+.
+
+ent:context-ablation-testing
+    a mkg:TestPattern ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    skos:altLabel
+        "Context ablation"@en ,
+        "Leave-one-out context testing"@en ;
+    skos:definition "Measuring the contribution of each part of a model's context (documents, instructions, memory, tool outputs) by removing or replacing it and observing the change in output quality."@en ;
+    skos:prefLabel "Context ablation testing"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/context> ,
+        <https://ai-mkg.example.org/id/domain/rag> ,
+        <https://ai-mkg.example.org/id/domain/testing> ;
+    mkg:cannotDetect
+        "Interactions between items when only single items are ablated." ,
+        "Missing context that was never retrieved." ;
+    mkg:checks
+        "Whether irrelevant items degrade quality (interference)." ,
+        "Whether position in context matters." ,
+        "Which context items the answer actually depends on." ;
+    mkg:classificationRationale "A reusable testing strategy that attributes quality to context components; TestPattern. No canonical source identified yet." ;
+    mkg:context "RAG and agents with assembled context; diagnosing context stuffing and attribution." ;
+    mkg:counterExample "Concluding \"context doesn't matter\" from one run with one ablation." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "unsupported" ;
+    mkg:failureModes "Ablating without repetitions and mistaking noise for effect." ;
+    mkg:fixture "A fixed question set with full context snapshots, plus ablated variants (remove item i, shuffle order, replace with distractor)." ;
+    mkg:forces
+        "Exhaustive ablation is combinatorial; sampling or leave-one-out is an approximation." ,
+        "LLM non-determinism requires repetitions to separate effect from noise." ;
+    mkg:id "context-ablation-testing" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ,
+        <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:misconceptions "Ablation measures relevance; it measures dependence of this output on that item." ;
+    mkg:oracle "Quality metric deltas (groundedness, accuracy, Recall@K of cited items) relative to the full-context run, with repetitions for variance." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Why does leave-one-out ablation miss redundant evidence, and how would you detect redundancy?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Single-item contexts." ;
+    mkg:workedExample "Remove each of 8 retrieved chunks in turn; the answer only changes when chunk 3 is removed, so chunks 6-8 are candidates for pruning." ;
+.
+
+<https://ai-mkg.example.org/id/domain/governance>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Governance and security" ;
+    mkg:id "governance" ;
+.
+
+<https://ai-mkg.example.org/id/domain/performance>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Performance" ;
+    mkg:id "performance" ;
+.
+
+<https://ai-mkg.example.org/id/domain/search>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Search" ;
+    mkg:id "search" ;
+.
+
+ent:hallucination
+    a mkg:Problem ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/ji-2023-hallucination-survey> ;
+    skos:altLabel
+        "Confabulation"@en ,
+        "Fabrication"@en ,
+        "Unfaithful generation"@en ;
+    skos:definition "A model output that presents content as fact although it is unsupported by the provided evidence and/or false with respect to the world."@en ;
+    skos:prefLabel "Hallucination"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/llm> ,
+        <https://ai-mkg.example.org/id/domain/quality> ,
+        <https://ai-mkg.example.org/id/domain/rag> ;
+    mkg:causes
+        "Decoding favours fluent continuations over abstention." ,
+        "Missing or irrelevant evidence in context." ,
+        "Training data errors or knowledge cut-off." ;
+    mkg:classificationRationale "An observable undesirable condition that recurs across systems; a specific incident would be a Scenario (ADR 0004)." ;
+    mkg:context "Any generative system whose outputs are read as factual." ;
+    mkg:counterExample "The bot quotes last year's policy accurately from an outdated document - that is stale context, not hallucination." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes "Treating hallucination rate as a single model property, independent of task and context." ;
+    mkg:forces
+        "Detecting unsupported claims requires claim-level verification." ,
+        "Users reward complete, confident answers over abstentions." ;
+    mkg:id "hallucination" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/operate> ,
+        <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:misconceptions
+        "Hallucination only means inventing facts (it also includes unfaithful summaries of given text)." ,
+        "RAG eliminates hallucination." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "How would you tell apart, from logs alone, a hallucination from an answer grounded in stale context?" ;
+    mkg:symptoms
+        "Citations to sources or passages that do not exist or do not say what is claimed." ,
+        "Confident specific numbers, names or dates absent from the context." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "As a label for every wrong answer: wrong-but-grounded answers point to retrieval or data defects instead." ;
+    mkg:workedExample "A support bot invents a refund policy clause; the retrieved passages contain no such clause." ;
+.
+
+ent:hybrid-search
+    a mkg:DesignPattern ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source
+        <https://ai-mkg.example.org/id/source/cormack-2009-rrf> ,
+        <https://ai-mkg.example.org/id/source/thakur-2021-beir> ;
+    skos:altLabel
+        "Hybrid retrieval"@en ,
+        "Lexical-plus-dense retrieval"@en ;
+    skos:definition "Run a lexical retriever and a dense retriever over the same corpus and fuse their ranked lists into one ranking, so that each compensates for the other's characteristic misses."@en ;
+    skos:prefLabel "Hybrid search"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/retrieval> ,
+        <https://ai-mkg.example.org/id/domain/search> ;
+    mkg:classificationRationale "A named, implementation-agnostic solution to a recurring problem (no single retriever handles both exact terms and paraphrase) with identifiable forces and variants (score fusion, rank fusion); not a single algorithm." ;
+    mkg:complements ent:cross-encoder-reranking ;
+    mkg:consequences
+        "Fusion by rank avoids calibrating incompatible score scales; fusion by score needs normalization." ,
+        "Two indexes and two query paths to operate and monitor." ;
+    mkg:context "Search or RAG over corpora with both natural-language paraphrase and exact identifiers." ;
+    mkg:counterExample "Adding a second retriever to a product-code lookup service where BM25 already reaches Recall@10 of 0.99." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Naive score addition lets one retriever's scale dominate." ,
+        "The two indexes drift (documents deleted from one but not the other)." ;
+    mkg:forces
+        "Every extra retriever adds latency, cost and operational surface." ,
+        "Score scales of BM25 and cosine similarity are not comparable." ,
+        "Users mix query styles; no single retriever wins on all of them." ;
+    mkg:id "hybrid-search" ;
+    mkg:implementationMaturity "tested" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ;
+    mkg:misconceptions
+        "Hybrid always beats both components - it can underperform the stronger one when the weaker one adds noise." ,
+        "Hybrid search means a vector database feature flag." ;
+    mkg:problem "Lexical retrieval misses paraphrases; dense retrieval misses rare identifiers and out-of-domain terminology." ;
+    mkg:requires
+        ent:dense-retrieval ,
+        ent:lexical-search ;
+    mkg:resultingContext "Two indexes to build, version and keep in sync; a fusion parameter to choose; recall that is usually at least as good as the better single retriever on mixed query sets." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Why does Reciprocal Rank Fusion not need BM25 and cosine scores to be on the same scale?" ;
+    mkg:solution "Retrieve top-N candidates from each retriever independently, then fuse - e.g. Reciprocal Rank Fusion, score(d) = sum over lists of 1 / (k + rank(d)), with k = 60 - and return the fused top-K." ;
+    mkg:tradeoffs
+        "Recall versus latency and infrastructure cost (two retrievers per query, parallelizable)." ,
+        "Robustness across query types versus peak performance on any single type." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "Extremely tight latency budgets where even parallel retrieval does not fit." ,
+        "Query logs show one retriever dominates on every slice and the other adds latency without recall." ;
+    mkg:workedExample "The slice experiment fuses BM25 top-100 and dense top-100 with RRF (k=60) and compares Recall@10 and p95 latency against each alone." ;
+.
+
+ent:permission-aware-retrieval
+    a mkg:DesignPattern ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    skos:altLabel
+        "ACL-filtered retrieval"@en ,
+        "Document-level access control in RAG"@en ,
+        "Security trimming"@en ;
+    skos:definition "Enforce the requesting user's access rights inside retrieval, so that only documents the user may read can enter the model's context."@en ;
+    skos:prefLabel "Permission-aware retrieval"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:applicableWhen <https://ai-mkg.example.org/id/condition/access-controlled-content> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/context> ,
+        <https://ai-mkg.example.org/id/domain/governance> ,
+        <https://ai-mkg.example.org/id/domain/retrieval> ;
+    mkg:classificationRationale "A named, reusable solution to a recurring problem (assistants leaking content across permission boundaries) with forces and variants (pre-filter, post-filter, per-tenant index). No canonical source identified yet." ;
+    mkg:complements
+        ent:context-provenance ,
+        ent:hybrid-search ,
+        ent:rag ;
+    mkg:consequences
+        "Evaluation must be repeated per permission profile." ,
+        "Every index and cache becomes identity-dependent." ;
+    mkg:context "Enterprise RAG over SharePoint, wikis, tickets or mailboxes with heterogeneous permissions." ;
+    mkg:counterExample "Retrieving with a service account and asking the model \"not to reveal confidential information\"." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "unsupported" ;
+    mkg:failureModes
+        "Permissions synced daily while revocations must apply immediately." ,
+        "Post-filtering top-K leaves zero results for restricted users." ,
+        "Semantic cache shared across users returns another user's answer." ;
+    mkg:forces
+        "ANN indexes perform worse with highly selective filters." ,
+        "Source systems express permissions differently." ,
+        "Users expect complete answers; permissions are fine-grained and change." ;
+    mkg:id "permission-aware-retrieval" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ;
+    mkg:misconceptions "Instructing the model not to reveal content is an access control." ;
+    mkg:problem "A shared index over access-controlled content lets any user's question surface any document." ;
+    mkg:resultingContext "Retrieval results differ per user; caches and evaluation sets must be permission-scoped; ACL sync becomes a critical pipeline." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Why does post-filtering the top 10 results fail users with narrow permissions, and what fixes it?" ;
+    mkg:solution "Store ACL metadata with every chunk, resolve the user's identity and groups at query time, and apply the filter inside the search (pre-filtering) rather than on the final answer." ;
+    mkg:tradeoffs
+        "Freshness of permissions versus cost of re-syncing ACLs." ,
+        "Security versus latency (filter evaluation) and recall (aggressive pre-filters can starve ANN search)." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Fully public corpora." ;
+    mkg:workedExample "A query carries the user's group claims; the vector search applies \"acl_groups IN (...)\" as a filter before similarity ranking." ;
+.
+
+ent:semantic-caching
+    a mkg:DesignPattern ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/bang-2023-gptcache> ;
+    skos:altLabel
+        "Embedding-keyed cache"@en ,
+        "Semantic cache"@en ;
+    skos:definition "Reuse a stored response when a new request is semantically similar (by embedding similarity above a threshold) to a previously answered one, instead of recomputing it."@en ;
+    skos:prefLabel "Semantic caching"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:applicableWhen <https://ai-mkg.example.org/id/condition/repeated-similar-queries> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/llm> ,
+        <https://ai-mkg.example.org/id/domain/performance> ;
+    mkg:classificationRationale "A reusable solution to a recurring problem (repeated, paraphrased requests are expensive) with clear forces (hit rate vs false hits vs staleness); a design pattern rather than a product." ;
+    mkg:consequences
+        "Cached answers go stale when sources change." ,
+        "False hits return an answer to a different question." ;
+    mkg:context "High-volume assistants with repetitive questions (FAQ-like traffic)." ;
+    mkg:contraindicatedWhen <https://ai-mkg.example.org/id/condition/frequently-changing-corpus> ;
+    mkg:counterExample "Caching \"what is my balance?\" across users." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "A cache shared across tenants leaks answers." ,
+        "Threshold tuned on a demo set produces false hits in production." ;
+    mkg:forces
+        "Answers may depend on user, time and permissions." ,
+        "Similar wording does not guarantee the same intent (\"cancel my order\" vs \"can I cancel orders\")." ;
+    mkg:id "semantic-caching" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ,
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ;
+    mkg:misconceptions "A semantic cache is just an exact-match cache with embeddings - false hits are a new failure mode." ;
+    mkg:problem "Many requests are paraphrases of earlier ones, yet each pays full retrieval and generation cost and latency." ;
+    mkg:resultingContext "Lower cost and latency on hits; a similarity threshold to tune; invalidation and scoping rules to maintain." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Which two keys besides the query embedding must a semantic cache include for an access-controlled assistant?" ;
+    mkg:solution "Embed each request, look up the nearest cached request; if similarity exceeds a threshold (and scope keys such as user permissions and data version match), return the cached response; otherwise compute and store." ;
+    mkg:tradeoffs
+        "Cost and latency versus freshness." ,
+        "Hit rate versus false-hit rate (threshold)." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "Personalized or permission-dependent answers without per-scope cache keys." ,
+        "Rapidly changing source data." ;
+    mkg:workedExample "\"How do I reset my password?\" and \"password reset steps\" hit the same cached answer, keyed by help-center version." ;
+.
+
+ent:semantic-correctness
+    a mkg:QualityAttribute ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    skos:altLabel
+        "Business correctness"@en ,
+        "Meaning-level correctness"@en ;
+    skos:definition "The degree to which an output means what the domain requires - right entities, definitions, units and business rules - beyond being syntactically valid or superficially plausible."@en ;
+    skos:prefLabel "Semantic correctness"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/data-and-knowledge> ,
+        <https://ai-mkg.example.org/id/domain/quality> ;
+    mkg:classificationRationale "A graded property of outputs (e.g. share of generated queries whose results match the governed metric definition); a quality attribute distinct from syntactic validity." ;
+    mkg:context "Text-to-SQL, analytics assistants, structured extraction and any output interpreted against a domain model." ;
+    mkg:counterExample "Accepting a chart because the query ran without errors." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "unsupported" ;
+    mkg:failureModes
+        "Extracted dates in the wrong fiscal calendar." ,
+        "Valid SQL that sums gross instead of net revenue." ;
+    mkg:forces
+        "Business definitions differ across teams and change over time." ,
+        "Syntactic checks are cheap; meaning checks need a domain model or expert." ;
+    mkg:id "semantic-correctness" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:misconceptions "If it parses and runs, it is correct." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Give an example of an output that is accurate against a gold label set but semantically incorrect for the business." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Free-form text where no formal domain definition exists." ;
+    mkg:workedExample "A generated query for \"active customers\" is checked against the semantic layer's governed definition (90-day activity) rather than only executed." ;
+.
+
+ent:stale-context
+    a mkg:Problem ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    skos:altLabel
+        "Context staleness"@en ,
+        "Outdated context"@en ;
+    skos:definition "Information placed in a model's context is outdated relative to the current state of the source of truth, so outputs that faithfully use it are wrong."@en ;
+    skos:prefLabel "Stale context"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/context> ,
+        <https://ai-mkg.example.org/id/domain/data-and-knowledge> ,
+        <https://ai-mkg.example.org/id/domain/rag> ;
+    mkg:causes
+        "Caches without invalidation on source change." ,
+        "Incremental indexing lag or failed sync jobs." ,
+        "Long-running agent memory not refreshed." ;
+    mkg:classificationRationale "Drafted as a Problem (an observable condition) rather than an AntiPattern: the chosen solution that produces it (serving cached or long-lived context without freshness checks) is the anti-pattern. See ADR 0004 borderline table." ;
+    mkg:context "RAG, semantic caches and agent memory over sources that change." ;
+    mkg:counterExample "The model invents a price absent from any source - that is hallucination." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "unsupported" ;
+    mkg:failureModes "Freshness is not observable because context items carry no timestamps or versions." ;
+    mkg:forces
+        "Caching improves latency and cost." ,
+        "Fresh data requires frequent re-indexing and cache invalidation, which costs money." ;
+    mkg:id "stale-context" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage <https://ai-mkg.example.org/id/lifecycle/operate> ;
+    mkg:misconceptions "Grounded answers are up to date." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Which metadata would you attach to every context item so stale context is detectable at answer time?" ;
+    mkg:symptoms
+        "Answers cite superseded document versions or old prices." ,
+        "Correct answers after an index rebuild, wrong ones before." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Archival corpora that never change." ;
+    mkg:workedExample "A pricing assistant quotes last month's price because the semantic cache kept the earlier answer." ;
+.
+
+ent:cost-efficiency
+    a mkg:QualityAttribute ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    skos:altLabel
+        "Cost per query"@en ,
+        "Unit economics"@en ;
+    skos:definition "The quality delivered per unit of spend (tokens, compute, infrastructure, human review) for a given workload."@en ;
+    skos:prefLabel "Cost efficiency"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/performance> ,
+        <https://ai-mkg.example.org/id/domain/quality> ;
+    mkg:classificationRationale "A graded property of systems that is traded against accuracy and latency; a quality attribute." ;
+    mkg:context "Any production AI workload billed by tokens, GPU time or calls." ;
+    mkg:counterExample "Switching to a cheaper model and discovering later that support tickets doubled." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "unsupported" ;
+    mkg:failureModes
+        "Ignoring one-off costs such as re-embedding a corpus after a model upgrade." ,
+        "Optimizing token cost while human escalation cost grows." ;
+    mkg:forces
+        "Caching and compression lower cost but can degrade freshness and fidelity." ,
+        "Costs are often hidden in indexing, re-embedding and evaluation rather than in serving." ,
+        "Larger models and more context usually improve quality at higher cost." ;
+    mkg:id "cost-efficiency" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ,
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ;
+    mkg:misconceptions "Cost efficiency means lowest cost." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "List three costs of a RAG system that do not appear in the per-request token bill." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Early feasibility studies, where cost optimization is premature." ;
+    mkg:workedExample "Compressing retrieved context from 6k to 2k tokens cuts cost per answer by a measured share while groundedness stays within tolerance." ;
+.
+
+ent:plan-and-execute
+    a mkg:DesignPattern ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source
+        <https://ai-mkg.example.org/id/source/wang-2023-plan-and-solve> ,
+        <https://ai-mkg.example.org/id/source/yao-2022-react> ;
+    skos:altLabel
+        "Plan-then-act"@en ,
+        "Planner-executor"@en ;
+    skos:definition "An agent pattern that first produces an explicit multi-step plan for a task and then executes the steps (often with a separate executor), re-planning only when a step fails or new information invalidates the plan."@en ;
+    skos:prefLabel "Plan and execute"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:applicableWhen <https://ai-mkg.example.org/id/condition/autonomous-multi-step-tasks> ;
+    mkg:belongsToDomain <https://ai-mkg.example.org/id/domain/agents> ;
+    mkg:classificationRationale "A reusable solution to a recurring problem in agent design with forces and variants; DesignPattern." ;
+    mkg:complements ent:structured-output ;
+    mkg:consequences
+        "Human or policy approval can be applied to the plan." ,
+        "Rigid plans fail when early steps reveal surprises." ;
+    mkg:context "Multi-step tasks with several tools (research, data analysis, workflow automation)." ;
+    mkg:counterExample "Producing a 15-step plan to answer \"what time is it in Tokyo?\"." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Re-planning loops without a budget." ,
+        "The executor deviates from the plan without re-planning." ;
+    mkg:forces
+        "Explicit plans aid control; reactive loops adapt better to surprises." ,
+        "Planning quality depends on the model knowing what tools can do." ;
+    mkg:id "plan-and-execute" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ;
+    mkg:misconceptions "Planning removes the need for runtime limits." ;
+    mkg:problem "Step-by-step reactive agents lose track of the overall goal, repeat steps and are hard to inspect or bound." ;
+    mkg:resultingContext "Plans are inspectable and approvable before execution; total cost is bounded by plan length." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "When does plan-and-execute cost more tool calls than a reactive (ReAct-style) loop?" ;
+    mkg:solution "Generate a plan (list of steps with expected tools and outputs), validate it against budgets and permissions, execute steps, and re-plan on failure." ;
+    mkg:tradeoffs
+        "An extra planning call versus fewer wasted tool calls." ,
+        "Predictability and control versus adaptivity." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "Highly exploratory tasks where each observation changes the next step." ,
+        "Single-tool or single-step tasks." ;
+    mkg:workedExample "\"Compare Q3 churn across regions\": plan = [query semantic layer for churn by region, compute deltas, chart, summarize]; the plan is checked against a 6-step budget before execution." ;
+.
+
+ent:semantic-search
+    a mkg:Technique ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/reimers-gurevych-2019-sbert> ;
+    skos:altLabel
+        "Meaning-based search"@en ,
+        "Neural search"@en ;
+    skos:definition "Search that ranks documents by similarity of meaning to the query rather than by shared surface terms, using learned representations (dense embeddings, learned sparse representations or cross-encoders)."@en ;
+    skos:prefLabel "Semantic search"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/retrieval> ,
+        <https://ai-mkg.example.org/id/domain/search> ;
+    mkg:classificationRationale "A technique defined by its goal (match meaning); dense retrieval specializes it. Drafted as Technique rather than synonym of dense retrieval - see ADR 0004 borderline table." ;
+    mkg:context "Search over natural-language content where users paraphrase." ;
+    mkg:counterExample "Searching a parts catalogue by exact SKU with an embedding model alone." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes "Topically similar but non-answering documents rank highly." ;
+    mkg:forces
+        "Learned models must be trained, versioned and evaluated per domain." ,
+        "Meaning-level matching recovers paraphrases but blurs exact identifiers." ;
+    mkg:id "semantic-search" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage <https://ai-mkg.example.org/id/lifecycle/design> ;
+    mkg:misconceptions
+        "Semantic search and dense retrieval are synonyms." ,
+        "Semantic search requires a vector database." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Name a semantic search method that is not dense retrieval." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Exact-lookup workloads (codes, IDs, legal citations) without a lexical companion." ;
+    mkg:workedExample "\"laptop gets hot and slow\" retrieves an article on thermal throttling that shares none of the query's words." ;
+.
+
+ent:cross-encoder-reranking
+    a mkg:Technique ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/nogueira-cho-2019> ;
+    skos:altLabel
+        "BERT reranking"@en ,
+        "Neural reranking"@en ,
+        "Second-stage reranking"@en ;
+    skos:definition "Reorder a small candidate set from a first-stage retriever by scoring each (query, document) pair jointly with a transformer that attends across both texts, producing a relevance score per pair."@en ;
+    skos:prefLabel "Cross-encoder reranking"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/query-and-ranking> ,
+        <https://ai-mkg.example.org/id/domain/retrieval> ;
+    mkg:classificationRationale "A concrete method applied within a multi-stage retrieval pattern; specific models (e.g. MiniLM cross-encoders) implement it. Narrower than a pattern, not a precisely specified algorithm." ;
+    mkg:context "Search and RAG where the first stage has adequate recall at depth N but poor ordering in the top K." ;
+    mkg:counterExample "Reranking the top-1000 for every query on CPU and then caching results to hide the latency." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Rerank depth too small to contain the relevant documents." ,
+        "Truncation of long documents to the model's maximum length drops the relevant passage." ;
+    mkg:forces
+        "Cost grows linearly with the number of candidates, and nothing can be precomputed per document." ,
+        "Joint attention over query and document is far more accurate than comparing independent vectors." ,
+        "Reranking can only reorder; it cannot recover documents the first stage missed." ;
+    mkg:id "cross-encoder-reranking" ;
+    mkg:implementationMaturity "tested" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/implement> ,
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ;
+    mkg:misconceptions
+        "A cross-encoder is just a better embedding model." ,
+        "A reranker improves recall at the rerank depth." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "You rerank the top 100. Which of Recall@10 and Recall@100 can change, and why?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "First-stage recall at the rerank depth is already the bottleneck." ,
+        "Strict latency budgets on CPU with deep candidate pools." ;
+    mkg:workedExample "The slice experiment reranks the hybrid top-100 with ms-marco-MiniLM-L-6-v2 and measures how Recall@10 and p95 latency change." ;
+.
+
+ent:dense-retrieval
+    a mkg:Technique ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source
+        <https://ai-mkg.example.org/id/source/karpukhin-2020-dpr> ,
+        <https://ai-mkg.example.org/id/source/reimers-gurevych-2019-sbert> ;
+    skos:altLabel
+        "Bi-encoder retrieval"@en ,
+        "Embedding retrieval"@en ,
+        "Vector search (retrieval sense)"@en ;
+    skos:definition "Retrieval in which queries and documents are encoded independently into dense vectors by a neural encoder, and documents are ranked by vector similarity (dot product or cosine) to the query vector."@en ;
+    skos:prefLabel "Dense retrieval"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:alternativeTo ent:lexical-search ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/retrieval> ,
+        <https://ai-mkg.example.org/id/domain/search> ;
+    mkg:classificationRationale "A concrete method used within search and RAG; specific encoders and ANN indexes (HNSW) implement it." ;
+    mkg:context "Corpora where users paraphrase and the vocabulary of queries differs from the vocabulary of documents." ;
+    mkg:counterExample "Replacing a well-tuned BM25 with an off-the-shelf embedding model on a legal-codes corpus without measuring Recall@K first." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Approximate nearest-neighbour index silently drops recall at high compression settings." ,
+        "Embedding model changed for queries but not for documents (version skew)." ,
+        "Similar-but-wrong documents (same topic, opposite claim) ranked highly." ;
+    mkg:forces
+        "Documents are encoded once offline, so query-time cost is one encoder pass plus a nearest-neighbour search." ,
+        "Every encoder upgrade requires re-embedding the whole corpus." ,
+        "Learned embeddings capture paraphrase, but compress a whole passage into one vector, losing rare-term detail." ,
+        "Quality depends heavily on whether the encoder was trained on similar data." ;
+    mkg:id "dense-retrieval" ;
+    mkg:implementationMaturity "tested" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ;
+    mkg:misconceptions
+        "Dense retrieval understands meaning, so it always beats lexical search." ,
+        "Semantic search and dense retrieval are synonyms." ;
+    mkg:prerequisiteOf
+        ent:cross-encoder-reranking ,
+        ent:hybrid-search ,
+        ent:permission-aware-retrieval ,
+        ent:query-rewriting ,
+        ent:rag ,
+        ent:semantic-caching ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Why is dense retrieval cheap at query time even though it uses a neural network, and what does that design give up compared with a cross-encoder?" ;
+    mkg:specializes ent:semantic-search ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "Domains far from the encoder's training data when no in-domain fine-tuning is possible and lexical baselines have not been compared." ,
+        "Identifier- or code-heavy queries without a lexical companion." ;
+    mkg:workedExample "The slice experiment encodes SciFact abstracts with all-MiniLM-L6-v2 and ranks by cosine similarity (exact search, no ANN)." ;
+.
+
+<https://ai-mkg.example.org/id/domain/context>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Context engineering" ;
+    mkg:id "context" ;
+.
+
+<https://ai-mkg.example.org/id/domain/data-and-knowledge>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Data and knowledge" ;
+    mkg:id "data-and-knowledge" ;
+.
+
+<https://ai-mkg.example.org/id/domain/quality>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Quality attributes" ;
+    mkg:id "quality" ;
+.
+
+<https://ai-mkg.example.org/id/domain/testing>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Testing and evaluation" ;
+    mkg:id "testing" ;
+.
+
+ent:graphrag
+    a mkg:Architecture ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/edge-2024-graphrag> ;
+    skos:altLabel
+        "Graph RAG"@en ,
+        "Graph-based retrieval-augmented generation"@en ;
+    skos:definition "A RAG variant that builds a graph of entities and relations (and often community summaries) from the corpus at indexing time and retrieves over that graph, enabling answers that aggregate information across many documents."@en ;
+    skos:prefLabel "GraphRAG"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:applicableWhen <https://ai-mkg.example.org/id/condition/global-sensemaking-questions> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/data-and-knowledge> ,
+        <https://ai-mkg.example.org/id/domain/rag> ;
+    mkg:classificationRationale "An architecture (indexing pipeline + graph store + graph-aware retrieval + generator) that keeps RAG's core idea but changes the retrieval unit; variantOf rag." ;
+    mkg:consequences
+        "Global and multi-hop questions become answerable." ,
+        "Indexing cost and extraction errors move upstream into the graph." ;
+    mkg:context "Sense-making over large, relatively stable corpora (reports, research, investigations)." ;
+    mkg:contraindicatedWhen
+        <https://ai-mkg.example.org/id/condition/frequently-changing-corpus> ,
+        <https://ai-mkg.example.org/id/condition/strict-latency-budget> ;
+    mkg:counterExample "Building a GraphRAG index to answer \"what is the VPN hostname?\"." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Extraction errors (merged or split entities) propagate into every answer." ,
+        "The graph is treated as ground truth although it is LLM-generated." ;
+    mkg:forces
+        "Graph extraction by LLMs is costly and imperfect." ,
+        "Users ask both local factual and global thematic questions." ;
+    mkg:id "graphrag" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ;
+    mkg:misconceptions
+        "GraphRAG always beats RAG." ,
+        "GraphRAG requires a formal ontology." ;
+    mkg:problem "Passage-level RAG cannot answer global questions whose answer is spread across the whole corpus." ;
+    mkg:resultingContext "An expensive, LLM-generated index that must be rebuilt or incrementally updated as the corpus changes." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Which question types should favour GraphRAG over RAG, and what does the extra indexing cost buy?" ;
+    mkg:solution "Use an LLM to extract entities and relations into a graph, cluster it into communities, summarize communities, and answer by retrieving and combining relevant community summaries or graph neighbourhoods." ;
+    mkg:tradeoffs "Comprehensiveness on global questions versus indexing cost, latency and freshness." ;
+    mkg:variantOf ent:rag ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "Frequently changing corpora." ,
+        "Simple local fact lookup where plain RAG already works." ;
+    mkg:workedExample "\"What are the recurring themes in this year's incident reports?\" is answered from community summaries rather than five retrieved reports." ;
+.
+
+<https://ai-mkg.example.org/id/domain/llm>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "LLM engineering" ;
+    mkg:id "llm" ;
+.
+
+<https://ai-mkg.example.org/id/domain/rag>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Retrieval-augmented generation" ;
+    mkg:id "rag" ;
+.
+
+ent:lexical-search
+    a mkg:Technique ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/manning-2008-iir> ;
+    skos:altLabel
+        "Keyword search"@en ,
+        "Sparse retrieval (classic)"@en ,
+        "Term-based retrieval"@en ;
+    skos:definition "Retrieval that scores documents by the overlap of surface terms (tokens) between query and document, typically through an inverted index and a term-weighting function."@en ;
+    skos:prefLabel "Lexical search"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/retrieval> ,
+        <https://ai-mkg.example.org/id/domain/search> ;
+    mkg:classificationRationale "A concrete method used inside search systems; less precisely specified than an algorithm (BM25 and TF-IDF are algorithms that implement it) and narrower than a pattern." ;
+    mkg:context "Corpora where exact terms (identifiers, names, codes, jargon) carry most of the relevance signal." ;
+    mkg:counterExample "A user asks \"why is my laptop so hot\" and the relevant article says \"thermal throttling\"; lexical search finds nothing." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Tokenizer splits identifiers (e.g. \"ISO-25010\") differently at index and query time." ,
+        "Vocabulary mismatch - \"car\" does not match \"automobile\"." ;
+    mkg:forces
+        "Exact-term matching is precise and explainable but misses paraphrases." ,
+        "Inverted indexes are cheap, fast and mature, but tokenization and stemming choices change results." ,
+        "No training data is needed, but there is no notion of meaning beyond terms." ;
+    mkg:id "lexical-search" ;
+    mkg:implementationMaturity "tested" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ;
+    mkg:misconceptions
+        "Lexical means no ranking - term weighting (IDF, length normalization) is a ranking model." ,
+        "Lexical search is obsolete since embeddings - it remains a strong zero-shot baseline on many benchmarks." ;
+    mkg:prerequisiteOf
+        ent:bm25 ,
+        ent:dense-retrieval ,
+        ent:permission-aware-retrieval ,
+        ent:query-rewriting ,
+        ent:rag ,
+        ent:semantic-search ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Give one query type where lexical search beats dense retrieval and one where it loses, and explain why in terms of what each represents." ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "As the only retriever when users paraphrase heavily or ask in a different language than the documents." ;
+    mkg:workedExample "A support search for error code \"E1234\" returns the one runbook containing that exact code, which an embedding model ranks 40th." ;
+.
+
+ent:p95-latency
+    a mkg:Metric ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/dean-barroso-2013> ;
+    skos:altLabel
+        "95th percentile latency"@en ,
+        "Tail latency"@en ;
+    skos:definition "The latency value below which 95% of observed requests complete; a tail-latency metric that exposes slow requests hidden by the mean."@en ;
+    skos:prefLabel "P95 latency"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/observability> ,
+        <https://ai-mkg.example.org/id/domain/performance> ,
+        <https://ai-mkg.example.org/id/domain/testing> ;
+    mkg:calculation "Sort per-request latencies; take the value at the 95th percentile (state the interpolation method, e.g. numpy 'linear')." ;
+    mkg:classificationRationale "An operationalized measurement with unit, direction and calculation that measures the latency quality attribute." ;
+    mkg:context "Interactive systems with service-level objectives; comparing pipeline variants that add model calls." ;
+    mkg:counterExample "Reporting p95 of averages-per-minute, which hides the slow individual requests." ;
+    mkg:direction "lower-is-better" ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "proposed" ;
+    mkg:failureModes
+        "Comparing p95 measured on different hardware or under different load." ,
+        "Measuring p95 over 20 requests and treating it as stable." ;
+    mkg:forces
+        "Reducing tail latency (hedging, timeouts) costs extra compute or partial results." ,
+        "Tail latency matters most to user experience but needs many samples to estimate." ;
+    mkg:id "p95-latency" ;
+    mkg:implementationMaturity "tested" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/operate> ,
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ,
+        <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:measures ent:latency ;
+    mkg:misconceptions
+        "Halving the mean halves p95." ,
+        "P95 latency is \"the slowest 5% of requests\" - it is the threshold, not the average of the slowest 5%." ;
+    mkg:pitfalls
+        "Percentiles cannot be averaged across hosts or time windows; merge raw samples or histograms instead." ,
+        "Unstable with few samples - with 100 requests p95 is decided by about 5 of them." ,
+        "Warm-up effects (model loading, caches) distort the tail if not excluded consistently." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "You have p95 from two servers (200 ms and 400 ms). Why can you not report 300 ms as the fleet p95?" ;
+    mkg:unit "milliseconds" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Throughput-bound batch processing, where total wall-clock time or cost per item is the target." ;
+    mkg:workedExample "Over 300 SciFact queries, record per-query retrieval time for each method and report p50 and p95 side by side." ;
+.
+
+<https://ai-mkg.example.org/id/scheme/lifecycle>
+    a skos:ConceptScheme ;
+.
+
+<https://ai-mkg.example.org/id/domain/retrieval>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Retrieval" ;
+    mkg:id "retrieval" ;
+.
+
+ent:recall-at-k
+    a mkg:Metric ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/manning-2008-iir> ;
+    skos:altLabel
+        "R@K"@en ,
+        "Recall at K"@en ;
+    skos:definition "The fraction of a query's relevant documents that appear in the top K retrieved results, averaged over queries."@en ;
+    skos:prefLabel "Recall@K"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/retrieval> ,
+        <https://ai-mkg.example.org/id/domain/testing> ;
+    mkg:calculation "For each query q: |relevant(q) intersect top_K(q)| / |relevant(q)|; report the mean over queries that have at least one relevant document." ;
+    mkg:classificationRationale "An operationalized measurement with a unit, direction and calculation; it measures retrieval-stage accuracy." ;
+    mkg:context "Evaluating the candidate-generation stage of search and RAG, where missing a relevant document cannot be repaired downstream." ;
+    mkg:counterExample "Using Recall@1000 to argue a retriever is good enough for a RAG prompt that only holds 5 passages." ;
+    mkg:direction "higher-is-better" ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "proposed" ;
+    mkg:failureModes
+        "Choosing K after looking at the results." ,
+        "Comparing Recall@10 across datasets with very different numbers of relevant documents per query." ;
+    mkg:forces
+        "Large K flatters the retriever but costs downstream context tokens or reranking time." ,
+        "Requires relevance labels, which are expensive and incomplete." ;
+    mkg:id "recall-at-k" ;
+    mkg:implementationMaturity "tested" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ,
+        <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:measures ent:accuracy ;
+    mkg:misconceptions
+        "Higher Recall@K means better answers - generation can still ignore or misuse the retrieved passages." ,
+        "Recall@K and precision@K move together." ;
+    mkg:pitfalls
+        "Ignores ranking order within the top K (use nDCG or MRR when order matters)." ,
+        "Saturates when K is large relative to the number of relevant documents." ,
+        "Unjudged documents are treated as non-relevant, penalizing systems that find relevant but unlabelled documents." ;
+    mkg:prerequisiteOf ent:cross-encoder-reranking ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Why can a reranker improve Recall@10 but never Recall@100 when it only reorders the top 100 candidates?" ;
+    mkg:unit "ratio (0-1)" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "When users only see the first result - precision@1 or MRR is closer to their experience." ;
+    mkg:workedExample "A query has 2 relevant documents; one appears in the top 10. Recall@10 = 0.5 for that query." ;
+.
+
+ent:rag
+    a mkg:Architecture ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/lewis-2020-rag> ;
+    skos:altLabel "Retrieval-augmented generation"@en ;
+    skos:definition "An architecture in which a retriever selects passages from an external corpus for each request, a context assembler places them in the prompt, and a generator produces an answer conditioned on them."@en ;
+    skos:prefLabel "RAG"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:addresses
+        ent:hallucination ,
+        ent:stale-context ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/llm> ,
+        <https://ai-mkg.example.org/id/domain/rag> ;
+    mkg:classificationRationale "Defined by a composition of components (retriever, context assembly, generator); the underlying idea is the principle ground-before-generate. Borderline with DesignPattern - see ADR 0004." ;
+    mkg:consequences
+        "Knowledge can be updated by re-indexing instead of retraining." ,
+        "New failure modes - retrieval misses, context interference, stale indexes." ;
+    mkg:context "Question answering over private, changing or citable corpora." ;
+    mkg:contraindicatedWhen <https://ai-mkg.example.org/id/condition/global-sensemaking-questions> ;
+    mkg:counterExample "\"Summarize the main themes across 10,000 customer tickets\" answered from the top-5 retrieved tickets." ;
+    mkg:dependsOn
+        ent:lexical-search ,
+        ent:semantic-search ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "source-cited" ;
+    mkg:failureModes
+        "Chunking splits the answer across chunks that are not retrieved together." ,
+        "Retrieval succeeds but generation ignores or misreads the evidence." ;
+    mkg:forces
+        "More context helps recall but costs tokens and can distract the model." ,
+        "Retrieval recall limits what the generator can know." ;
+    mkg:id "rag" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/implement> ;
+    mkg:misconceptions
+        "RAG is a single technique; it is a family of architectures with many design choices." ,
+        "RAG prevents hallucination." ;
+    mkg:prerequisiteOf
+        ent:context-ablation-testing ,
+        ent:context-compression ,
+        ent:graphrag ,
+        ent:rag-chatbot ;
+    mkg:problem "Model knowledge is static, unattributable and not access-controlled." ;
+    mkg:resultingContext "Answer quality now depends on retrieval quality, chunking, ranking and context assembly, each of which must be evaluated separately." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Describe a test that distinguishes a retrieval failure from a generation failure in a RAG answer." ;
+    mkg:solution "Retrieve relevant passages per request, assemble them into context with provenance, and generate from them." ;
+    mkg:tradeoffs "Groundedness and freshness versus latency and pipeline complexity." ;
+    mkg:validatedBy
+        ent:context-ablation-testing ,
+        ent:metamorphic-testing ;
+    mkg:version 1 ;
+    mkg:whenNotToUse
+        "Global sense-making questions over a whole corpus, where top-K passages cannot represent the answer." ,
+        "Tasks needing skills or style rather than facts (fine-tuning or prompting may fit better)." ;
+    mkg:workedExample "A policy assistant retrieves the three most relevant policy paragraphs with hybrid search and answers with citations." ;
+.
+
+ent:latency
+    a mkg:QualityAttribute ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source <https://ai-mkg.example.org/id/source/iso-iec-25010> ;
+    skos:altLabel "Response time"@en ;
+    skos:definition "The elapsed time between a request entering a system (or stage) and the corresponding response becoming available, observed as a distribution over requests rather than a single value."@en ;
+    skos:prefLabel "Latency"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain
+        <https://ai-mkg.example.org/id/domain/performance> ,
+        <https://ai-mkg.example.org/id/domain/quality> ;
+    mkg:classificationRationale "A property a system has to a greater or lesser degree; operationalized by percentile metrics such as p95 latency." ;
+    mkg:context "Interactive AI systems (search, chat, copilots) and any pipeline stage with a time budget." ;
+    mkg:counterExample "Reporting \"average response 300 ms\" for a chatbot where one request in twenty takes eight seconds." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "proposed" ;
+    mkg:failureModes
+        "Excluding queueing and network time from the measurement." ,
+        "Measuring a warm cache in development and a cold cache in production." ,
+        "Optimizing the mean while the tail grows." ;
+    mkg:forces
+        "Better ranking and grounding usually add model calls and therefore time." ,
+        "Parallelism reduces latency but increases cost and complexity." ,
+        "Users perceive the slowest responses more than the average ones." ;
+    mkg:id "latency" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ,
+        <https://ai-mkg.example.org/id/lifecycle/optimize> ;
+    mkg:misconceptions
+        "Adding a fast component cannot increase end-to-end latency (it can, via fan-out and tail amplification)." ,
+        "Latency is a single number." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "A request fans out to 10 services, each with a 1% chance of being slow. Roughly what share of requests is slow, and which metric shows it?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Offline batch jobs where throughput or total cost is the real constraint." ;
+    mkg:workedExample "In the slice experiment, per-query retrieval latency is recorded for each method; indexing time is reported separately." ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/validate>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Validate" ;
+    mkg:id "validate" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/optimize>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Optimize" ;
+    mkg:id "optimize" ;
+.
+
+ent:accuracy
+    a mkg:QualityAttribute ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    skos:altLabel
+        "Correctness"@en ,
+        "Effectiveness"@en ;
+    skos:definition "The degree to which a system's outputs match the correct output for the task, as judged by a reference (labels, a gold answer, or an expert)."@en ;
+    skos:prefLabel "Accuracy"@en ;
+    prov:wasAttributedTo <https://ai-mkg.example.org/id/agent/agent> ;
+    mkg:belongsToDomain <https://ai-mkg.example.org/id/domain/quality> ;
+    mkg:classificationRationale "A property a system has to a greater or lesser degree; it is operationalized by task-specific metrics (Recall@K, exact match, F1) rather than measured directly." ;
+    mkg:context "Every AI system with a definable notion of a correct answer, document or action." ;
+    mkg:counterExample "Declaring a chatbot \"95% accurate\" from a demo of twenty hand-picked questions." ;
+    mkg:draftedBy "agent" ;
+    mkg:evidenceStatus "proposed" ;
+    mkg:failureModes
+        "Measuring retrieval accuracy and assuming answer accuracy follows." ,
+        "Reporting an aggregate that hides failure on an important slice of queries." ;
+    mkg:forces
+        "Accuracy must be defined per task and per stage (retrieval vs generation), or it means nothing." ,
+        "Higher accuracy usually costs latency, money or engineering effort." ,
+        "Reference labels are expensive and themselves imperfect." ;
+    mkg:id "accuracy" ;
+    mkg:implementationMaturity "documented" ;
+    mkg:lifecycleStage
+        <https://ai-mkg.example.org/id/lifecycle/design> ,
+        <https://ai-mkg.example.org/id/lifecycle/operate> ,
+        <https://ai-mkg.example.org/id/lifecycle/validate> ;
+    mkg:misconceptions
+        "Accuracy is one number for the whole system." ,
+        "Classification accuracy is meaningful on imbalanced data." ;
+    mkg:reviewStatus "proposed" ;
+    mkg:selfTestQuestion "Why can a retriever's Recall@10 go up while the chatbot's answer accuracy goes down?" ;
+    mkg:version 1 ;
+    mkg:whenNotToUse "Open-ended generative tasks with no single correct output - use groundedness, preference or rubric-based quality instead." ;
+    mkg:workedExample "For the slice experiment, retrieval accuracy is operationalized as Recall@10 against SciFact relevance labels." ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/operate>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Operate" ;
+    mkg:id "operate" ;
+.
+
+<https://ai-mkg.example.org/id/scheme/domains>
+    a skos:ConceptScheme ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/implement>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Implement" ;
+    mkg:id "implement" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/design>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Design" ;
+    mkg:id "design" ;
+.
+
+<https://ai-mkg.example.org/id/agent/agent>
+    a prov:SoftwareAgent ;
+    rdfs:label "agent" ;
+.

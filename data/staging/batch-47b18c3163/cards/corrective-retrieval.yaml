@@ -1,0 +1,78 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: corrective-retrieval
+type: Technique
+label: Corrective Retrieval
+aliases:
+  - Bias‑mitigating retrieval
+  - Error‑correcting retrieval
+definition: A retrieval technique that inspects an initial result list, identifies systematic bias or error, and adjusts rankings or adds missing documents to improve overall quality.
+classification_rationale: The description specifies a concrete, repeatable method applied within the retrieval pipeline, which matches the Technique meta‑class. A bordering alternative would be a Strategy, which is a higher‑level plan rather than an operational step.
+domains:
+  - retrieval
+  - quality
+  - search
+  - semantic-technologies
+  - performance
+  - governance
+lifecycle:
+  - implement
+  - validate
+  - optimize
+context: Used when an initial retrieval pass yields results that exhibit known biases (e.g., source over‑representation) or obvious errors, and the system can afford a secondary processing step to re‑rank or augment the list.
+forces:
+  - need for unbiased, high‑quality results vs limited latency budget
+  - desire for relevance vs risk of over‑correcting and harming precision
+when_not_to_use:
+  - Strict latency budgets that cannot accommodate an extra re‑ranking pass
+  - Low‑volume, real‑time queries where any added latency is unacceptable
+  - Static corpora with negligible or well‑understood bias
+failure_modes:
+  - Re‑ranking introduces a new, unintended bias
+  - Augmented documents are irrelevant, lowering precision
+  - Feedback loop amplifies errors from the initial retrieval
+  - System overload due to the computational cost of a second pass
+worked_example: A medical literature search returns many papers from a few high‑impact journals, crowding out smaller studies. Corrective retrieval detects the source skew, boosts under‑represented papers, and re‑ranks the list, yielding a more balanced evidence set.
+counter_example: A user looks up an exact product SKU. The initial lexical search returns the correct item as the top hit; applying corrective retrieval adds unnecessary computation and may replace the perfect match with less relevant alternatives.
+misconceptions:
+  - It replaces the primary retrieval model rather than augmenting it
+  - It always improves recall regardless of the bias type
+  - A single corrective step can fix any bias without tuning
+self_test_question: If a retrieval system returns results that are heavily skewed toward a single source, which technique can be applied to detect and rebalance the list after the initial search?
+relations:
+  requires:
+    - cross-encoder-reranking
+    - learning-to-rank
+  conflicts_with:
+    - blind-llm-trust
+  alternative_to:
+    - adaptive-retrieval
+  applicable_when:
+    - vocabulary-mismatch
+    - rare-identifier-queries
+  contraindicated_when:
+    - strict-latency-budget
+    - cpu-only-inference
+  depends_on:
+    - metadata-filtered-retrieval
+prerequisites:
+  - dense-retrieval
+  - cross-encoder-reranking
+  - metadata-filtered-retrieval
+distinguished_from:
+  - entity: adaptive-retrieval
+    criterion: Corrective retrieval fixes bias after an initial search, while adaptive retrieval changes the retrieval strategy before the first pass.
+  - entity: diversity-aware-retrieval
+    criterion: Corrective retrieval targets known error patterns, whereas diversity‑aware retrieval aims to broaden result sets without explicitly correcting bias.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::corrective retrieval'
+    - 'pruned references: addresses -> accuracy, addresses -> relevance'

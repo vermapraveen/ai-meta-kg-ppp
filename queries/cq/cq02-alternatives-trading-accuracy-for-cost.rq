@@ -1,0 +1,9 @@
+# CQ02: Which alternatives may improve cost efficiency while possibly degrading accuracy?
+SELECT ?id ?alternativeTo
+WHERE {
+  ?x mkg:alternativeTo|^mkg:alternativeTo ?y .
+  ?x mkg:id ?id . ?y mkg:id ?alternativeTo .
+  ?up a mkg:Assertion ; mkg:assertionSubject ?x ; mkg:assertionPredicate mkg:mayImprove ; mkg:assertionObject {{cost}} .
+  ?down a mkg:Assertion ; mkg:assertionSubject ?x ; mkg:assertionPredicate mkg:mayDegrade ; mkg:assertionObject {{accuracy}} .
+}
+ORDER BY ?id ?alternativeTo

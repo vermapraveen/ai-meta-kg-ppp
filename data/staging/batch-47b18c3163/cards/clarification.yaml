@@ -1,0 +1,72 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: clarification
+type: Technique
+label: Clarification
+aliases:
+  - follow‑up clarification
+  - interactive disambiguation
+definition: An interactive step that asks the user targeted follow‑up questions to resolve ambiguity in the original query before the system proceeds to ranking or retrieval.
+classification_rationale: Clarification is a technique because it defines a concrete procedural method applied during query processing, distinct from higher‑level strategies (e.g., RAG) and from static artifacts (e.g., data contracts). It could be confused with query‑rewriting, but the key difference is the interactive user involvement.
+domains:
+  - query-and-ranking
+  - retrieval
+  - llm
+  - agents
+  - context
+  - quality
+  - governance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Used when a user's request is ambiguous, contains vague terminology, or mismatches the system's vocabulary, typically in a conversational search or RAG interface.
+forces:
+  - Need for precise intent extraction vs. latency budget constraints
+  - User experience quality vs. risk of user fatigue from too many questions
+when_not_to_use:
+  - strict latency budget where additional round‑trip would break SLAs
+  - queries that are already disambiguated by robust intent classification
+  - situations where the user cannot respond (batch processing)
+failure_modes:
+  - asking irrelevant follow‑up questions, leading to user frustration
+  - over‑clarifying and increasing latency without measurable gain in relevance
+  - misinterpreting user answers and propagating errors downstream
+worked_example: 'User asks: "Show me the latest report on sales." The system detects ambiguity between "sales" as revenue vs. sales orders, asks: "Do you mean revenue figures or number of orders?" User selects "revenue figures," and the system then retrieves the correct document set before ranking.'
+counter_example: 'User asks: "List all Python tutorials." The system immediately runs a search without clarification because the intent is clear and no domain‑specific ambiguity exists.'
+misconceptions:
+  - Clarification is the same as query rewriting; in fact, it elicits user input rather than automatically altering the query.
+  - All ambiguous queries require clarification; many can be resolved with better intent models.
+  - Clarification always improves relevance; excessive questioning can degrade user satisfaction.
+self_test_question: When would you choose an interactive clarification step over a purely model‑based intent classification for a user query?
+relations:
+  addresses:
+    - ambiguous-business-terminology
+  complements:
+    - intent-classification-for-query-and-ranking
+  conflicts_with:
+    - blind-llm-trust
+  depends_on:
+    - query-disambiguation
+prerequisites:
+  - query-disambiguation
+  - intent-classification-for-query-and-ranking
+distinguished_from:
+  - entity: query-rewriting
+    criterion: Clarification involves asking the user for clarification, while query rewriting modifies the query automatically without user interaction.
+  - entity: query-expansion
+    criterion: Query expansion adds terms to broaden recall, whereas clarification narrows focus by resolving uncertainty through dialogue.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::clarification'
+    - 'dropped unresolved references: motivates -> user-centric design'

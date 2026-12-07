@@ -1,0 +1,81 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: infinite-loops
+type: AntiPattern
+label: Infinite Loops
+aliases:
+  - Non‑terminating Cycle
+  - Unbounded Recursion
+definition: An infinite loop is a situation where an AI‑driven process repeats the same actions without reaching a terminating condition, continuously consuming compute, memory, or API calls until resources are exhausted or the system becomes unresponsive.
+classification_rationale: Infinite loops fit the AntiPattern meta‑class because they represent a design flaw that systematically degrades system reliability. A borderline alternative could be a long‑running task, but the key difference is the lack of a defined exit condition.
+domains:
+  - agents
+  - performance
+  - observability
+  - governance
+lifecycle:
+  - design
+  - implement
+  - operate
+  - optimize
+context: Occurs in autonomous agents or multi‑step pipelines that invoke tools, search, or generation repeatedly without proper state checks, often hidden behind complex prompting or orchestration logic.
+forces:
+  - Desire for exhaustive reasoning vs. need for bounded latency
+  - Autonomy and self‑improvement vs. requirement for operational safety
+when_not_to_use:
+  - Real‑time user‑facing services with strict latency budgets
+  - Cost‑sensitive deployments where unbounded API calls are prohibited
+failure_modes:
+  - Resource exhaustion (CPU, memory, API quota)
+  - System unresponsiveness or crash
+  - Escalating cost due to unchecked external calls
+  - Denial‑of‑service for downstream components
+worked_example: An agent receives a query, calls a search tool, extracts a result, decides it needs more context, calls the same search tool with the identical query, and repeats indefinitely because the loop‑termination check mistakenly compares the new result to the previous one using a non‑deterministic LLM output.
+counter_example: The same agent includes a step counter and a similarity threshold; after five iterations or when the new result matches the prior one above the threshold, the loop exits and returns the best answer.
+misconceptions:
+  - Infinite loops are extremely rare and can be ignored during testing
+  - They only happen when the model generates nonsensical text
+  - Adding more compute automatically resolves the problem
+self_test_question: What observable symptom typically indicates that an AI agent has entered an infinite loop?
+apparent_benefit: 'Perceived thoroughness: developers may think repeating a step ensures no relevant information is missed.'
+consequences:
+  - Unpredictable cost spikes
+  - Violation of service‑level agreements
+  - Reduced trust from users and operators
+  - Potential cascading failures in dependent services
+symptoms:
+  - Sudden spikes in CPU or memory usage
+  - Repeated identical log entries
+  - No output returned to the user despite ongoing activity
+  - Exhausted API rate limits
+refactored_solution: Introduce explicit termination criteria such as a maximum iteration count, state‑change detection, or idempotent guard checks; combine with observability hooks that trigger a fail‑closed fallback when the loop exceeds safe limits.
+relations:
+  conflicts_with:
+    - determinism
+    - fail-closed
+  requires:
+    - observability-by-default
+    - traceability
+  alternative_to:
+    - idempotency-by-design
+prerequisites:
+  - observability-by-default
+  - traceability
+  - determinism
+distinguished_from:
+  - entity: silent-failure
+    criterion: Infinite loops keep the system busy and consume resources, whereas silent failures halt progress and produce no further activity.
+  - entity: determinism
+    criterion: Deterministic designs guarantee the same outcome for a given input, while infinite loops introduce non‑terminating nondeterminism.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Anti-patterns::infinite loops'
+    - 'pruned references: addresses -> silent-failure'

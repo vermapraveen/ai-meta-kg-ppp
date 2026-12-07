@@ -1,0 +1,78 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: semantic-query-planning
+type: Technique
+label: Semantic query planning
+aliases:
+  - Semantic intent planning
+  - Query semantic planner
+  - Semantic query optimizer
+definition: A technique that analyzes a user query’s underlying semantic intent and constructs a multi‑step execution plan that selects the most appropriate retrieval, reasoning, or augmentation components before the query is answered.
+classification_rationale: It is a systematic method for transforming intent into an executable plan, fitting the Technique meta‑class. It differs from a mere algorithm (e.g., semantic search) because it orchestrates multiple components rather than performing a single matching operation.
+domains:
+  - semantic-technologies
+  - search
+  - retrieval
+  - query-and-ranking
+  - llm
+  - agents
+  - integration
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used when a system must go beyond keyword matching and decide whether to invoke dense retrieval, hybrid search, tool calling, or reasoning chains based on the query’s meaning.
+forces:
+  - maximizing relevance through semantic fidelity vs. keeping latency low
+  - leveraging rich retrieval pipelines vs. limiting computational cost
+when_not_to_use:
+  - strict latency budgets that cannot accommodate multi‑step planning
+  - queries that are simple keyword lookups where a single retrieval pass suffices
+  - environments lacking the necessary retrieval or reasoning modules
+failure_modes:
+  - over‑planning leading to unnecessary component calls and high latency
+  - mis‑identifying intent, causing the plan to select irrelevant retrieval paths
+  - plan collapse when a required component is unavailable, resulting in silent failure
+worked_example: A user asks, “What are the latest regulatory changes for data privacy in Europe?” Semantic query planning first classifies the intent as ‘policy update lookup’, then decides to (1) invoke a metadata‑filtered retrieval over a compliance knowledge graph, (2) run a brief LLM reasoning step to summarize, and (3) cite the source documents. The plan is executed in three stages, delivering a concise, sourced answer.
+counter_example: A query like “define entropy” is handled by direct lexical search; applying semantic query planning adds unnecessary decomposition and tool calls, increasing latency without improving answer quality.
+misconceptions:
+  - Semantic query planning is the same as semantic search; it actually adds a planning layer before search.
+  - It guarantees perfect intent detection; in practice the planner relies on downstream classifiers that can err.
+  - More planning always improves relevance; excessive steps can degrade user experience due to latency.
+self_test_question: When would you choose semantic query planning over a single-pass dense retrieval for a user request?
+relations:
+  depends_on:
+    - intent-classification-for-query-and-ranking
+    - semantic-search
+    - query-decomposition
+  implements:
+    - plan-and-execute
+  complements:
+    - adaptive-retrieval
+    - cross-encoder-reranking
+  conflicts_with:
+    - lexical-search
+prerequisites:
+  - intent-classification-for-query-and-ranking
+  - semantic-search
+  - query-decomposition
+  - knowledge-graph
+distinguished_from:
+  - entity: semantic-search
+    criterion: Semantic search directly matches queries to documents, while semantic query planning first creates a structured execution plan that may combine multiple retrieval and reasoning steps before matching.
+  - entity: lexical-search
+    criterion: Lexical search relies on exact term matching without considering intent; semantic query planning adds intent analysis and component selection.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::semantic query planning'

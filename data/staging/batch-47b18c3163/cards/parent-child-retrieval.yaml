@@ -1,0 +1,71 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: parent-child-retrieval
+type: Technique
+label: Parent‑Child Retrieval
+aliases:
+  - Parent‑Child Retrieval
+  - Parent‑Child Document Indexing
+definition: A technique that stores documents in a hierarchical parent‑child structure so that retrieval can be scoped to a specific subtree, limiting the search space and preserving contextual relationships.
+classification_rationale: It is a retrieval technique because its primary purpose is to change how the index is organized to affect query matching. It borders on a data modeling pattern, but the focus on scoped search makes it a technique rather than a pure data schema.
+domains:
+  - search
+  - retrieval
+  - semantic-technologies
+  - context
+  - data-and-knowledge
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used when a corpus naturally forms a hierarchy—e.g., manuals with chapters and sections, legal codes with articles and clauses, or product documentation with families and variants. The hierarchy is encoded in the index so that a query can target a specific parent node and retrieve only its children.
+forces:
+  - 'Precision vs. recall: limiting search to a subtree boosts precision but may miss relevant items outside the branch.'
+  - 'Latency vs. index complexity: a deeper hierarchy reduces candidate set, improving latency, but requires more sophisticated index maintenance.'
+when_not_to_use:
+  - rare-identifier-queries
+  - vocabulary-mismatch
+  - frequently-changing-corpus
+  - access-controlled-content
+failure_modes:
+  - Stale parent links cause queries to miss newly added child documents.
+  - Incorrect scope selection leads to empty results even though relevant items exist higher in the hierarchy.
+  - Overly deep hierarchies increase query latency due to repeated traversal.
+worked_example: A company’s policy handbook is indexed with each policy as a parent node and its subsections as child nodes. A user asks, “What is the vacation accrual rule for senior engineers?” The system scopes the query to the “Vacation Policies” parent, retrieves only its child sections, and returns the precise clause without scanning unrelated HR policies.
+counter_example: A news archive containing unrelated articles is forced into a parent‑child layout by date. A query for “climate change legislation” is scoped to the “2023” parent and misses relevant articles from 2022, reducing recall.
+misconceptions:
+  - Parent‑Child Retrieval is the same as hierarchical query decomposition; the former organizes data, the latter splits queries.
+  - A deeper hierarchy always improves performance; excessive depth can add overhead and hurt latency.
+self_test_question: If a knowledge base contains product specifications grouped by product line, how does Parent‑Child Retrieval improve query relevance compared to a flat index?
+relations:
+  depends_on:
+    - metadata-filtered-retrieval
+    - dense-retrieval
+  applicable_when:
+    - in-domain-training-data
+    - long-context-window
+  contraindicated_when:
+    - frequently-changing-corpus
+    - access-controlled-content
+prerequisites:
+  - hierarchical-retrieval
+  - metadata-filtered-retrieval
+  - dense-retrieval
+distinguished_from:
+  - entity: metadata-filtered-retrieval
+    criterion: Metadata‑Filtered Retrieval uses attribute filters to limit the candidate set, while Parent‑Child Retrieval relies on a structural parent‑child relationship to define the scope.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::parent-child'
+    - 'pruned references: addresses -> hierarchical-retrieval'

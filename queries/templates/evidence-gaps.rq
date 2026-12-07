@@ -1,0 +1,15 @@
+# Knowledge entities with no assertion at all, or whose assertions lack verified supporting evidence.
+SELECT ?id ?gap
+WHERE {
+  ?e a/rdfs:subClassOf* mkg:KnowledgeEntity ; mkg:id ?id .
+  {
+    FILTER NOT EXISTS { ?a mkg:assertionSubject ?e }
+    BIND("no assertions" AS ?gap)
+  } UNION {
+    ?a mkg:assertionSubject ?e ; mkg:id ?aid .
+    FILTER NOT EXISTS { ?a mkg:hasEvidence ?ev . ?ev mkg:stance "supports" ;
+                        mkg:evidenceSource/mkg:sourceStatus "verified" }
+    BIND(CONCAT("unverified: ", ?aid) AS ?gap)
+  }
+}
+ORDER BY ?id ?gap

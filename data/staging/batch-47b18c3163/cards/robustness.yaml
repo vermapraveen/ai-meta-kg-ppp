@@ -1,0 +1,72 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: robustness
+type: QualityAttribute
+label: Robustness
+aliases:
+  - Resilience
+  - Fault tolerance
+definition: The ability of a system to continue delivering correct outputs and remain operational when faced with adverse conditions, unexpected inputs, or component failures.
+classification_rationale: Robustness is a quality attribute because it describes a non‑functional property of the system’s behavior under stress. It is not a lifecycle activity (like testing) nor a domain concept; the borderline alternative would be Reliability, which measures failure frequency rather than behavior under abnormal conditions.
+domains:
+  - quality
+  - performance
+  - observability
+  - governance
+lifecycle:
+  - discover
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+  - research
+context: In retrieval‑augmented generation pipelines, robustness ensures that the system can still produce sensible answers when the knowledge base is missing documents or when the model hallucinates.
+forces:
+  - Desire for low latency and minimal computational overhead
+  - Requirement for high availability and graceful handling of unexpected inputs
+when_not_to_use:
+  - In ultra‑low‑latency use‑cases where any redundancy adds unacceptable delay
+  - In throw‑away prototypes where robustness engineering outweighs development speed
+failure_modes:
+  - Silent failure where the system returns no response without indication
+  - Catastrophic crash triggered by an out‑of‑domain query
+  - Graceful degradation not implemented, causing abrupt service interruption
+worked_example: A multi‑stage retrieval system first attempts dense vector search; if the vector index is unavailable, it automatically falls back to BM25 lexical search and returns a confidence‑annotated result, preserving service continuity.
+counter_example: A chatbot that aborts with an error when a user asks about a topic not covered by its training data, instead of providing a fallback answer or clarification request.
+misconceptions:
+  - Robustness is the same as reliability; reliability measures uptime, while robustness is about behavior under abnormal conditions.
+  - A robust system never produces errors; it can still err but does so in a controlled and predictable way.
+  - Robustness only concerns hardware failures; software‑level unexpected inputs are equally important.
+self_test_question: 'Which mechanism best improves robustness in a retrieval pipeline: adding a fallback lexical search, or increasing the size of the vector index?'
+relations:
+  addresses:
+    - hallucination
+  conflicts_with:
+    - latency
+    - cost-efficiency
+  depends_on:
+    - observability-by-default
+    - reliability
+  validated_by:
+    - metamorphic-testing
+prerequisites:
+  - observability-by-default
+  - reliability
+distinguished_from:
+  - entity: latency
+    criterion: Latency measures response speed, while Robustness may deliberately add overhead (e.g., fallback logic) to preserve correct operation under stress.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::robustness'
+    - 'pruned references: addresses -> silent-failure, motivates -> defense-in-depth, motivates -> graceful-degradation'
+    - dropped prerequisite graceful-degradation (would create a cycle)

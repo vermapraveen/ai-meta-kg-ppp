@@ -1,0 +1,73 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: temporal-retrieval
+type: Technique
+label: Temporal Retrieval
+aliases:
+  - Time-aware Retrieval
+  - Temporal Query Retrieval
+definition: A retrieval technique that incorporates explicit time constraints or ordering so that only documents relevant to a specified period are returned, often sorting results chronologically.
+classification_rationale: Temporal Retrieval is a concrete method applied during the search phase, describing how to modify the retrieval pipeline; therefore it fits the Technique meta‑class rather than a principle or metric.
+domains:
+  - retrieval
+  - query-and-ranking
+  - rag
+  - data-and-knowledge
+  - semantic-technologies
+  - context
+  - performance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Use when a user’s intent includes a specific time window, such as searching news from a particular month, retrieving regulatory filings from a fiscal year, or answering historical questions.
+forces:
+  - Need for up‑to‑date information versus need to keep query latency low
+  - Desire for comprehensive historical coverage versus storage and indexing cost
+when_not_to_use:
+  - When the latency budget is extremely strict and extra timestamp filtering would breach the budget
+  - When the corpus is static and has no meaningful temporal dimension
+failure_modes:
+  - Documents outside the requested time window are returned
+  - Ambiguous timestamps are mis‑interpreted, causing off‑by‑one period errors
+  - Recent updates are omitted because the time filter is applied before cache refresh
+worked_example: A user asks, “What were the unemployment rates in Canada during Q2 2022?” The system parses the date range, filters the index to only keep records stamped between 2022‑04‑01 and 2022‑06‑30, then orders the remaining documents by their timestamps before ranking and returning them.
+counter_example: A naïve BM25 search for the same query returns a mix of 2021 and 2023 articles because no temporal filter is applied, leading to irrelevant dates in the result set.
+misconceptions:
+  - Temporal Retrieval only requires a date field; it also needs correct parsing of relative expressions and proper index support.
+  - Applying a time filter automatically ensures the freshest documents; it only restricts the window, not the recency of the data inside it.
+self_test_question: If a user asks for “the latest GDPR compliance guidelines as of March 2024”, why would Temporal Retrieval be preferred over a plain keyword search?
+relations:
+  alternative_to:
+    - metadata-filtered-retrieval
+  conflicts_with:
+    - stale-context
+  requires:
+    - metadata-filtered-retrieval
+  complements:
+    - context-provenance
+  applicable_when:
+    - frequently-changing-corpus
+  contraindicated_when:
+    - strict-latency-budget
+prerequisites:
+  - metadata-filtered-retrieval
+  - semantic-search
+distinguished_from:
+  - entity: metadata-filtered-retrieval
+    criterion: Temporal Retrieval not only filters by a time tag but also enforces ordering and range logic, whereas metadata‑filtered retrieval may simply exclude documents without considering chronological relevance.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::temporal'
+    - 'pruned references: addresses -> freshness'

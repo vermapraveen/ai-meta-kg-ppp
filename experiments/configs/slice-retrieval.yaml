@@ -1,0 +1,60 @@
+# Phase 2 vertical-slice experiment. Hypotheses are agent-drafted proposals: edit them BEFORE you predict.
+# Once experiments/predictions/slice-retrieval.yaml is committed, changing this file blocks the run until recommitted.
+id: slice-retrieval
+title: "Slice: BM25 vs dense vs hybrid vs hybrid+rerank on SciFact"
+dataset: {source: beir, name: scifact, split: test}
+seed: 13
+methods:
+  bm25: {k1: 1.2, b: 0.75}
+  dense: {model: sentence-transformers/all-MiniLM-L6-v2, revision: null, batch_size: 64}
+  hybrid: {fusion: rrf, rrf_k: 60, depth: 100}
+  hybrid-rerank: {model: cross-encoder/ms-marco-MiniLM-L-6-v2, revision: null, depth: 100, max_length: 512}
+metrics:
+  retrieve_top: 100
+  recall_k: [10, 100]
+  latency_percentiles: [50, 95]
+  warmup_queries: 5
+  bootstrap: 1000
+hypotheses:
+  - id: H1
+    statement: Hybrid search has higher Recall@10 than BM25.
+    metric: recall@10
+    compare: [hybrid, bm25]
+    comparison: difference
+    relates_to: [assertion/hybrid-search-improves-accuracy]
+  - id: H2
+    statement: Hybrid search has higher Recall@10 than dense retrieval.
+    metric: recall@10
+    compare: [hybrid, dense]
+    comparison: difference
+    relates_to: [assertion/hybrid-search-improves-accuracy]
+  - id: H3
+    statement: Dense retrieval (zero-shot MiniLM) differs from BM25 on Recall@10 for scientific claims.
+    metric: recall@10
+    compare: [dense, bm25]
+    comparison: difference
+    relates_to: [assertion/dense-retrieval-degrades-accuracy-out-of-domain, assertion/dense-retrieval-improves-accuracy-in-domain]
+  - id: H4
+    statement: Cross-encoder reranking of the hybrid top-100 raises Recall@10.
+    metric: recall@10
+    compare: [hybrid-rerank, hybrid]
+    comparison: difference
+    relates_to: [assertion/cross-encoder-reranking-improves-accuracy]
+  - id: H5
+    statement: Reranking the top-100 changes Recall@100.
+    metric: recall@100
+    compare: [hybrid-rerank, hybrid]
+    comparison: difference
+    relates_to: [assertion/cross-encoder-reranking-improves-accuracy]
+  - id: H6
+    statement: Hybrid search has a higher p95 latency than BM25 (ratio hybrid / bm25).
+    metric: p95_ms
+    compare: [hybrid, bm25]
+    comparison: ratio
+    relates_to: [assertion/hybrid-search-degrades-latency]
+  - id: H7
+    statement: Reranking multiplies hybrid p95 latency (ratio hybrid-rerank / hybrid) on CPU.
+    metric: p95_ms
+    compare: [hybrid-rerank, hybrid]
+    comparison: ratio
+    relates_to: [assertion/cross-encoder-reranking-degrades-latency]

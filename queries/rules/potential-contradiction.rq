@@ -1,0 +1,8 @@
+# Rule: opposite-effect assertions on the same subject/object under identical condition sets potentially contradict.
+CONSTRUCT { ?a1 mkg:potentiallyContradicts ?a2 . ?a2 mkg:potentiallyContradicts ?a1 . }
+WHERE {
+  ?a1 mkg:assertionPredicate mkg:mayImprove ; mkg:assertionSubject ?s ; mkg:assertionObject ?o .
+  ?a2 mkg:assertionPredicate mkg:mayDegrade ; mkg:assertionSubject ?s ; mkg:assertionObject ?o .
+  FILTER NOT EXISTS { ?a1 mkg:condition ?c1 . FILTER NOT EXISTS { ?a2 mkg:condition ?c1 } }
+  FILTER NOT EXISTS { ?a2 mkg:condition ?c2 . FILTER NOT EXISTS { ?a1 mkg:condition ?c2 } }
+}

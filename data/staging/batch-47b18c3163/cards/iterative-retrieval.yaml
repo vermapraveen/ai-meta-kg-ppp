@@ -1,0 +1,77 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: iterative-retrieval
+type: Technique
+label: Iterative Retrieval
+aliases:
+  - Feedback‑Driven Retrieval
+  - Looped Retrieval
+definition: Iterative Retrieval repeats the retrieval step, using results from the previous pass to refine the query or retrieval parameters, aiming to converge on more relevant documents.
+classification_rationale: It belongs to the Technique meta‑class because it describes a concrete procedural pattern applied during the retrieval phase. It borders on an Approach such as Adaptive Retrieval, but those are higher‑level strategies, whereas Iterative Retrieval specifies the step‑by‑step loop.
+domains:
+  - retrieval
+  - query-and-ranking
+  - rag
+  - llm
+  - agents
+  - performance
+lifecycle:
+  - discover
+  - design
+  - implement
+  - validate
+  - optimize
+context: Used when a single retrieval pass does not yield sufficient relevance, often in open‑ended or multi‑hop questioning scenarios.
+forces:
+  - accuracy vs. latency
+  - depth of relevance vs. cost‑efficiency
+when_not_to_use:
+  - strict-latency-budget
+  - cpu-only-inference
+  - rare-identifier-queries
+failure_modes:
+  - topic drift as the query diverges from the original intent
+  - exponential latency growth with each additional iteration
+  - failure to converge, resulting in diminishing returns
+  - infinite loop if stopping criteria are mis‑configured
+worked_example: A user asks for the latest techniques in graph neural networks. The system first retrieves a set of recent papers, extracts key terminology (e.g., "attention", "heterogeneous graphs"), expands the query with these terms, and runs a second retrieval. The second pass surfaces more focused papers, which are then fed to the generator for a concise answer.
+counter_example: A simple factoid query like "What is the capital of France?" is answered in one pass; adding iterative loops only adds latency without improving answer quality.
+misconceptions:
+  - More iterations always improve answer quality.
+  - Iterative Retrieval eliminates the need for a strong initial retrieval model.
+  - The technique guarantees convergence to the optimal answer.
+self_test_question: "Which condition below most likely makes Iterative Retrieval harmful rather than helpful?\nA) The query is ambiguous and needs clarification.\nB) The system must respond within a strict latency budget.\nC) The corpus contains many recent documents.\nD) The user asks a multi‑hop reasoning question."
+relations:
+  depends_on:
+    - dense-retrieval
+    - lexical-search
+  requires:
+    - query-rewriting
+  complements:
+    - query-rewriting
+  alternative_to:
+    - multi-stage-retrieval
+  conflicts_with:
+    - latency
+  specializes:
+    - adaptive-retrieval
+prerequisites:
+  - dense-retrieval
+  - lexical-search
+  - query-rewriting
+distinguished_from:
+  - entity: multi-stage-retrieval
+    criterion: Iterative Retrieval feeds back results to modify the query, while Multi‑Stage Retrieval simply concatenates independent stages without such feedback.
+  - entity: hierarchical-retrieval
+    criterion: Hierarchical Retrieval organizes documents in a tree‑like structure for progressive narrowing, whereas Iterative Retrieval repeatedly re‑issues flat queries refined by prior outputs.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::iterative'

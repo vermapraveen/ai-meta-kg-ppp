@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Downloaded corpora and model caches are reproducible from scripts; never commit them.
+experiments/fixtures/downloads/
+experiments/cache/
+experiments/results/*/smoke.json
+.env
+data/ingest/llm-cache/
+data/inferred/*.trig
+experiments/results/lab/smoke-latest.json
+reports/lab-smoke-latest.md
+exports/
+reports/coverage.md
+reports/coverage.csv
+reports/research-gaps.md
+reports/inventory-coverage.md
+reports/comparisons/
+reports/review-queue.md

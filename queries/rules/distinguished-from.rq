@@ -1,0 +1,3 @@
+# Rule: every Distinction between A and B entails A distinguishedFrom B (and, by symmetry, B distinguishedFrom A).
+CONSTRUCT { ?a mkg:distinguishedFrom ?b . }
+WHERE { ?d a mkg:Distinction ; mkg:between ?a, ?b . FILTER (?a != ?b) }

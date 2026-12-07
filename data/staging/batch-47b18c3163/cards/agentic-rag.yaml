@@ -1,0 +1,99 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: agentic-rag
+type: Architecture
+label: Agentic RAG
+aliases:
+  - Autonomous Retrieval‑Augmented Generation
+  - Agent‑Driven RAG
+definition: A Retrieval‑Augmented Generation architecture where autonomous agents decide which documents to retrieve, which tools to invoke, and how to compose the final generation, enabling dynamic multi‑step reasoning.
+classification_rationale: Fits the Architecture meta‑class because it specifies a structural pattern of components (agents, retrievers, tool handlers) and their coordination, rather than a single technique or metric.
+domains:
+  - rag
+  - agents
+  - integration
+  - search
+  - retrieval
+  - llm
+  - performance
+  - governance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used when a system must answer complex, multi‑step queries that may require external tools (e.g., calculators, APIs) and up‑to‑date knowledge from a rapidly changing corpus.
+forces:
+  - need for autonomous decision‑making vs latency constraints
+  - flexibility of tool use vs system complexity
+when_not_to_use:
+  - strict latency budgets where extra reasoning steps exceed limits
+  - CPU‑only inference environments with limited compute
+  - scenarios where a fixed retrieval pipeline already meets business goals
+failure_modes:
+  - infinite loops caused by agents repeatedly invoking the same tool
+  - tool misuse leading to incorrect or unsafe actions
+  - excessive retrieval causing context overload and hallucination
+  - privacy leakage when agents retrieve restricted content
+worked_example: A help‑desk bot receives a user query about refund eligibility. The agent first retrieves the company's policy document, then calls an internal accounting API to check the specific transaction, finally composes a response citing both sources.
+counter_example: The same bot using a static RAG pipeline retrieves only the policy document and never calls the accounting API, resulting in an incomplete answer.
+misconceptions:
+  - Adding autonomy automatically improves relevance
+  - More tools always lead to better answers
+self_test_question: 'Which condition makes Agentic RAG a poor choice: strict latency budget, autonomous multi‑step tasks, or frequently changing corpus?'
+problem: Complex user intents require on‑the‑fly retrieval decisions and the invocation of external tools to produce accurate answers.
+solution: Introduce an autonomous agent that decomposes the intent, selects appropriate retrievers and tools, and orchestrates generation based on retrieved evidence.
+resulting_context: The final answer includes up‑to‑date policy excerpts, real‑time data from the accounting system, and explicit citations, providing a trustworthy and complete response.
+consequences:
+  - Higher relevance and grounding of generation
+  - Increased latency due to multiple retrieval and tool calls
+  - Greater engineering effort to maintain agent logic
+  - Potential for tool‑related failures or security exposures
+tradeoffs:
+  - Flexibility vs. predictability
+  - Improved grounding vs. higher computational cost
+  - Dynamic adaptivity vs. increased system complexity
+relations:
+  addresses:
+    - hallucination
+  alternative_to:
+    - naive-rag
+  applicable_when:
+    - autonomous-multi-step-tasks
+    - frequently-changing-corpus
+  contraindicated_when:
+    - strict-latency-budget
+    - cpu-only-inference
+  conflicts_with:
+    - agent-overengineering
+    - bounded-autonomy
+  requires:
+    - plan-and-execute
+    - tool-routing
+    - iterative-retrieval
+  depends_on:
+    - modular-rag
+prerequisites:
+  - rag
+  - plan-and-execute
+  - tool-routing
+  - iterative-retrieval
+distinguished_from:
+  - entity: naive-rag
+    criterion: Agentic RAG adds autonomous decision‑making for retrieval and tool selection, whereas Naïve RAG follows a fixed retrieve‑then‑generate pipeline without dynamic control.
+  - entity: advanced-rag
+    criterion: Advanced RAG typically enriches retrieval but still executes a predetermined sequence; Agentic RAG lets an agent decide each step based on intermediate results.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: RAG::agentic'
+    - 'dropped unresolved references: prerequisite agents'

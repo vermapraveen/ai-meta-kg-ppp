@@ -1,0 +1,70 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: entity-linking-for-query-and-ranking
+type: Technique
+label: Entity linking for query and ranking
+aliases:
+  - KG entity linking
+  - knowledge graph entity linking
+definition: The process of detecting mentions in a user query, mapping each mention to a canonical entity in a knowledge graph, and using the resulting entity IDs as additional signals to improve document retrieval and ranking.
+classification_rationale: Entity linking is an operational method that transforms input queries into structured representations; it is therefore a Technique rather than a higher‑level strategy or a data artifact. A borderline alternative would be a component, but its primary role is to apply a systematic process.
+domains:
+  - search
+  - retrieval
+  - query-and-ranking
+  - semantic-technologies
+  - data-and-knowledge
+lifecycle:
+  - discover
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Commonly used in enterprise search, web search, and Retrieval‑Augmented Generation pipelines to enrich queries with grounded entity identifiers, enabling more precise relevance scoring.
+forces:
+  - Need for high‑quality relevance signals vs strict latency budgets
+  - Desire for broad entity coverage vs limited completeness of the underlying knowledge graph
+when_not_to_use:
+  - strict-latency-budget
+  - cpu-only-inference
+  - rare-identifier-queries
+failure_modes:
+  - Incorrect entity assignment (semantic drift) leads to irrelevant ranking
+  - Failure to link a mention discards a valuable signal and harms recall
+  - Over‑linking adds noisy IDs that dilute ranking quality
+worked_example: 'Query: "Apple battery life". The system detects the mention "Apple", links it to the KG entity Apple Inc., and adds the entity ID to the ranking model. Documents about iPhone battery specifications receive a higher score, while fruit‑related pages stay lower.'
+counter_example: 'Query: "Apple pie recipe". Linking "Apple" to Apple Inc. injects an entity unrelated to the cooking intent, causing the system to prioritize tech articles over relevant recipe pages.'
+misconceptions:
+  - Entity linking automatically improves relevance for every query
+  - It only works when a massive knowledge graph is available
+  - Linking is equivalent to simple keyword matching
+self_test_question: If a query contains the phrase "Java performance", how does entity linking decide whether to map "Java" to the programming language or the Indonesian island, and what impact does that decision have on ranking?
+relations:
+  complements:
+    - semantic-search
+    - knowledge-graph
+  conflicts_with:
+    - semantic-overengineering
+  requires:
+    - knowledge-graph
+    - query-disambiguation
+  variant_of:
+    - semantic-search
+prerequisites:
+  - knowledge-graph
+  - query-disambiguation
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::entity linking'
+    - 'dropped unresolved references: distinction query expansion'
+    - 'pruned references: addresses -> relevance'

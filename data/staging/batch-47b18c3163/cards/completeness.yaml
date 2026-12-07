@@ -1,0 +1,72 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: completeness
+type: QualityAttribute
+label: Completeness
+aliases:
+  - Full coverage
+  - Coverage completeness
+definition: The extent to which a system's output includes all information that the user’s query or task requires, leaving no essential gap.
+classification_rationale: Completeness describes an intrinsic property of output quality, fitting the QualityAttribute meta‑class. It differs from performance metrics like latency and from functional concerns such as security.
+domains:
+  - quality
+  - search
+  - retrieval
+  - rag
+  - data-and-knowledge
+  - semantic-technologies
+  - llm
+  - applications
+lifecycle:
+  - design
+  - validate
+  - operate
+  - optimize
+context: In retrieval‑augmented generation or search systems, completeness ensures that the response does not omit critical facts, citations, or steps needed to satisfy the user’s intent.
+forces:
+  - Need for exhaustive answer vs latency constraints
+  - Coverage of rare concepts vs risk of hallucination
+when_not_to_use:
+  - strict-latency-budget
+  - rare-identifier-queries
+  - access-controlled-content
+failure_modes:
+  - Output is overly verbose and includes irrelevant filler
+  - Critical pieces of information are missing
+  - System truncates answer early to meet latency, reducing coverage
+worked_example: A legal assistant LLM receives the query “What are the GDPR compliance steps for a mid‑size tech company?” A complete answer lists all required steps (data mapping, DPIA, record‑keeping, breach reporting, etc.) with brief explanations, ensuring the user can act without needing to search elsewhere.
+counter_example: A weather‑chatbot replies to “Will it rain tomorrow in Paris?” with a simple “Yes” or “No”. Completeness is not a priority here; brevity and speed matter more than exhaustive meteorological detail.
+misconceptions:
+  - Completeness is the same as recall – recall counts retrieved relevant items, while completeness counts the presence of required concepts in the final answer.
+  - Higher completeness always means better performance – overly complete answers can violate latency budgets or overwhelm users.
+  - Completeness can be measured solely by token count – the relevance and correctness of each included piece matters.
+self_test_question: When would you prioritize completeness over latency in a RAG system, and which quality attribute would you compromise?
+relations:
+  conflicts_with:
+    - latency
+  requires:
+    - groundedness
+  complements:
+    - recall-at-k
+prerequisites:
+  - groundedness
+  - relevance
+  - dense-retrieval
+  - semantic-search
+distinguished_from:
+  - entity: recall-at-k
+    criterion: Recall@K measures how many relevant documents are retrieved, while completeness measures whether the final answer contains all required information pieces, regardless of how many documents were fetched.
+  - entity: latency
+    criterion: Latency quantifies response time, whereas completeness evaluates the thoroughness of the content; a system can be fast but incomplete, or complete but slower.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::completeness'
+    - 'pruned references: addresses -> relevance, motivates -> context-provenance'

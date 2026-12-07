@@ -1,0 +1,73 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: agent-overengineering
+type: AntiPattern
+label: Agent Overengineering
+aliases:
+  - Over‑engineered AI Agent
+  - Excessive Agent Complexity
+definition: Designing an AI agent with layered orchestration, multiple tool‑calls, and elaborate reasoning pipelines that far exceed the functional requirements of its intended task, resulting in unnecessary maintenance burden and degraded performance.
+classification_rationale: The pattern describes a harmful design practice rather than a constructive solution, fitting the AntiPattern meta‑class. A borderline alternative could be a sophisticated multi‑tool agent, but that is justified only when the task truly demands it.
+domains:
+  - agents
+  - performance
+  - quality
+  - governance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Appears in the inventory of anti‑patterns for AI agents when teams add layers of orchestration, redundant LLM calls, and unsupported tooling without clear evidence of need.
+forces:
+  - Desire to showcase the latest AI capabilities
+  - Stakeholder pressure to future‑proof the system
+when_not_to_use:
+  - Simple query‑answering or FAQ bots
+  - Scenarios with strict latency or cost constraints
+failure_modes:
+  - Excessive response latency
+  - Unstable behavior due to brittle tool integration
+  - Hard‑to‑trace bugs across many components
+worked_example: A customer‑support agent for a retail site adds a planning module, a tool‑routing layer, a context‑compression step, and three separate LLM calls to handle a single "order status" query. The chain frequently times out and developers spend weeks debugging hidden state mismatches.
+counter_example: A straightforward routing agent that classifies the intent, calls a single LLM to generate the answer, and falls back to a rule‑based response for failures. It meets latency SLAs and is easy to maintain.
+misconceptions:
+  - More modules automatically increase the agent's intelligence
+  - Complex architectures guarantee future extensibility
+self_test_question: What observable symptom—high latency, frequent tool failures, or steep onboarding time—most strongly indicates that an AI agent has been overengineered?
+apparent_benefit: Perceived flexibility and readiness for unknown future use‑cases.
+consequences:
+  - Higher compute cost per request
+  - Longer development cycles
+  - Reduced reliability and user satisfaction
+symptoms:
+  - Response times far above the SLA
+  - Frequent internal errors that are hard to reproduce
+  - New team members require extensive training to understand the pipeline
+refactored_solution: 'Adopt the Simplest Sufficient Solution: start with a single LLM call and minimal orchestration, add extra components only after measurable need is demonstrated, and continuously profile latency and cost.'
+relations:
+  alternative_to:
+    - simplest-sufficient-solution
+  conflicts_with:
+    - semantic-overengineering
+  depends_on:
+    - agentic-rag
+prerequisites:
+  - ground-before-generate
+  - plan-and-execute
+distinguished_from:
+  - entity: semantic-overengineering
+    criterion: Agent Overengineering focuses on unnecessary architectural complexity in autonomous agents, whereas Semantic Overengineering concerns excessive richness in ontology or schema design without functional benefit.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Anti-patterns::agent overengineering'
+    - 'pruned references: addresses -> reliability'

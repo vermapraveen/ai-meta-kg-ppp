@@ -1,0 +1,15 @@
+# Query templates (spec Phase 5). Parameters are entity ids (or kind/id paths such as condition/strict-latency-budget).
+templates:
+  - {id: problem-to-pattern, query: templates/problem-to-pattern.rq, params: [problem], description: "What addresses or may cause a problem?"}
+  - {id: principle-to-pattern, query: cq/cq13-principle-to-pattern-map.rq, params: [], description: "Which principles motivate which entities?"}
+  - {id: principles-for, query: cq/cq05-principles-motivating-entity.rq, params: [target], description: "Which principles motivate this entity?"}
+  - {id: pattern-to-test, query: cq/cq03-tests-validating-entity.rq, params: [target], description: "Which tests validate this entity, and what can they not detect?"}
+  - {id: alternatives, query: templates/alternatives.rq, params: [target], description: "Alternatives and their claimed effects"}
+  - {id: prerequisites, query: cq/cq08-learning-path.rq, params: [target], description: "Learning path (transitive prerequisites)"}
+  - {id: distinguish, query: cq/cq09-distinguished-from.rq, params: [target], description: "What is this confused with, and how to tell apart?"}
+  - {id: tradeoffs, query: cq/cq17-tradeoff-profile.rq, params: [target], description: "What does this possibly improve / degrade?"}
+  - {id: evidence-gaps, query: templates/evidence-gaps.rq, params: [], description: "Entities without (verified) evidence"}
+  - {id: contradictions, query: templates/contradictions.rq, params: [], description: "Opposite-effect assertion pairs"}
+  - {id: neighborhood, query: templates/neighborhood.rq, params: [target], description: "One-hop structural neighbourhood"}
+  - {id: metrics-for, query: cq/cq10-metrics-measuring-quality.rq, params: [quality], description: "Which metrics measure this quality attribute?"}
+  - {id: architectures-for, query: cq/cq07-architectures-meeting-constraints.rq, params: [conditions], description: "Architectures with no recorded contraindication"}

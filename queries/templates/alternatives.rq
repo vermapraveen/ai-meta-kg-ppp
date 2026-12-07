@@ -1,0 +1,12 @@
+# Alternatives to an entity, with what each may improve or degrade (trade-off context).
+SELECT ?id (GROUP_CONCAT(DISTINCT COALESCE(?effect, ""); separator=" | ") AS ?effects)
+WHERE {
+  { {{target}} mkg:alternativeTo ?x } UNION { ?x mkg:alternativeTo {{target}} }
+  ?x mkg:id ?id .
+  OPTIONAL {
+    ?a mkg:assertionSubject ?x ; mkg:assertionPredicate ?p ; mkg:assertionObject/mkg:id ?q .
+    BIND(CONCAT(STRAFTER(STR(?p), "#"), " ", ?q) AS ?effect)
+  }
+}
+GROUP BY ?id
+ORDER BY ?id

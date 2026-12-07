@@ -1,0 +1,68 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: sparse-retrieval
+type: Technique
+label: Sparse Retrieval
+aliases:
+  - Sparse Search
+  - Lexical Retrieval
+definition: A retrieval technique that relies on sparse, term‑based representations such as inverted indexes and classic bag‑of‑words weighting schemes instead of dense vector embeddings.
+classification_rationale: Fits the Technique meta‑class because it is a concrete method applied during the retrieve step of a pipeline. A borderline alternative would be Hybrid Search, which mixes sparse and dense signals, but pure sparse retrieval remains a distinct, well‑defined approach.
+domains:
+  - retrieval
+  - search
+  - semantic-technologies
+  - query-and-ranking
+  - rag
+  - performance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Sparse Retrieval is typically used when exact term overlap is crucial, resource constraints limit the use of dense models, or the corpus is highly dynamic and cannot be re‑embedded frequently.
+forces:
+  - need for low latency and CPU‑only inference
+  - need for high semantic recall on synonym‑rich queries
+when_not_to_use:
+  - queries that require deep semantic matching beyond exact term overlap
+  - domains where vocabulary mismatch is severe and synonyms dominate
+  - scenarios demanding vector‑based similarity for multilingual content
+failure_modes:
+  - low recall for synonymous or paraphrased queries
+  - over‑emphasis on frequent terms causing bias toward popular documents
+  - inability to capture contextual meaning, leading to missed relevant results
+worked_example: A user asks "global warming effects". Sparse Retrieval using BM25 finds documents that contain both terms "global" and "warming" with high term frequency, returning a precise list of articles discussing climate impacts.
+counter_example: A user asks "climate change impacts". A pure sparse index that only matches exact tokens may miss a document that uses only the phrase "global warming effects", resulting in zero hits despite relevance.
+misconceptions:
+  - Sparse retrieval cannot retrieve any semantically related documents.
+  - Sparse retrieval is always slower than dense retrieval because it scans term postings.
+self_test_question: In which situations would you prefer sparse retrieval over dense retrieval, and why?
+relations:
+  alternative_to:
+    - dense-retrieval
+  complements:
+    - hybrid-search
+  depends_on:
+    - lexical-search
+prerequisites:
+  - lexical-search
+  - bm25
+distinguished_from:
+  - entity: dense-retrieval
+    criterion: Sparse retrieval relies on exact term matches and inverted indexes, while dense retrieval uses continuous vector embeddings to capture semantic similarity.
+  - entity: lexical-search
+    criterion: Sparse retrieval adds weighting schemes (e.g., BM25) and relevance scoring to plain keyword lookup, whereas lexical search may only perform binary term presence checks.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::sparse'
+    - 'pruned references: addresses -> bm25'

@@ -1,0 +1,74 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: simplest-sufficient-solution
+type: Principle
+label: Simplest Sufficient Solution
+aliases:
+  - KISS Principle for Retrieval
+  - Minimal Adequate Design
+definition: A guideline that recommends choosing the least complex architecture or algorithm that still satisfies the functional and non‑functional requirements of a retrieval or generation task.
+classification_rationale: It is a high‑level design principle that guides decision‑making rather than describing a concrete technique; it contrasts with concrete methods like Hybrid Search, placing it in the Principle meta‑class. The borderline alternative would be a best‑practice checklist, but those enumerate actions, whereas this principle prescribes a mindset.
+domains:
+  - foundations
+  - quality
+  - performance
+  - governance
+  - testing
+  - observability
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Applied when selecting retrieval models, ranking pipelines, or augmentation steps for a RAG system. The principle helps avoid unnecessary engineering effort while keeping the system maintainable and cost‑effective.
+forces:
+  - Complexity vs. Maintainability
+  - Feature richness vs. Latency budget
+when_not_to_use:
+  - vocabulary-mismatch
+  - frequently-changing-corpus
+  - global-sensemaking-questions
+  - out-of-domain-zero-shot
+failure_modes:
+  - Under‑fitting the task leading to poor relevance
+  - Missing edge‑case handling that a richer model would cover
+  - Hidden performance bottlenecks because the simple solution was not profiled
+worked_example: A help‑desk FAQ bot receives short, well‑structured user questions. Using BM25 (lexical search) with basic keyword matching meets the answer‑retrieval accuracy required, so developers skip adding dense retrieval, cross‑encoder reranking, and LLM‑based query expansion, saving compute and latency.
+counter_example: An enterprise knowledge base contains multi‑turn, context‑dependent queries about legal policy. Deploying only BM25 ignores nuanced semantic relationships; a hybrid dense‑retrieval + cross‑encoder reranking pipeline is necessary. The simplest sufficient solution would have been to add a semantic layer rather than using a full‑blown LLM‑generated answer.
+misconceptions:
+  - Simplest always means cheapest; sometimes the simplest adequate technique costs more to operate than a slightly more complex but cheaper‑to‑run alternative.
+  - Choosing the simplest solution guarantees future scalability; in reality it may need refactoring when requirements expand.
+self_test_question: If a query workload consists of rare identifier lookups with strict latency constraints, should you default to the simplest sufficient solution or consider a more sophisticated approach?
+statement: Implement the least complex solution that still fulfills the required performance, accuracy, and safety criteria.
+rationale: Adding unnecessary complexity increases development time, maintenance burden, and operational cost while offering marginal gains. By first proving that a simple approach meets the objective, teams preserve resources for where they truly add value.
+tensions:
+  - Simplicity vs. Completeness
+  - Speed vs. Accuracy
+  - Maintainability vs. Feature Coverage
+relations:
+  motivates:
+    - cost-efficiency
+  conflicts_with:
+    - semantic-overengineering
+  depends_on:
+    - clarification
+prerequisites:
+  - clarification
+  - accuracy
+distinguished_from:
+  - entity: semantic-overengineering
+    criterion: While Simple Sufficient Solution stops at the minimal design that meets requirements, Semantic Overengineering deliberately adds layers of semantic processing beyond what is needed, increasing complexity without proportional benefit.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::simplest sufficient solution'
+    - 'pruned references: addresses -> latency'

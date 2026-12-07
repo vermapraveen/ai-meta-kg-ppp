@@ -1,0 +1,10 @@
+# CQ04: Which assertions lack supporting evidence from a verified source?
+SELECT ?id ?status
+WHERE {
+  ?a a mkg:Assertion ; mkg:id ?id ; mkg:reviewStatus ?status .
+  FILTER NOT EXISTS {
+    ?a mkg:hasEvidence ?ev .
+    ?ev mkg:stance "supports" ; mkg:evidenceSource/mkg:sourceStatus "verified" .
+  }
+}
+ORDER BY ?id

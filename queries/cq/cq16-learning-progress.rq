@@ -1,0 +1,8 @@
+# CQ16: Which knowledge entities has the learner not yet verified?
+SELECT ?id (COALESCE(?ls, "not-started") AS ?learningStatus)
+WHERE {
+  ?e a/rdfs:subClassOf* mkg:KnowledgeEntity ; mkg:id ?id .
+  OPTIONAL { ?e mkg:learningStatus ?ls }
+  FILTER (!BOUND(?ls) || ?ls != "verified")
+}
+ORDER BY ?id

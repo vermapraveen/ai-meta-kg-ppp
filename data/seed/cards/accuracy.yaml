@@ -1,0 +1,36 @@
+id: accuracy
+type: QualityAttribute
+label: Accuracy
+aliases: [Correctness, Effectiveness]
+definition: >
+  The degree to which a system's outputs match the correct output for the task, as judged by a reference
+  (labels, a gold answer, or an expert).
+classification_rationale: >
+  A property a system has to a greater or lesser degree; it is operationalized by task-specific metrics
+  (Recall@K, exact match, F1) rather than measured directly.
+domains: [quality]
+lifecycle: [design, validate, operate]
+context: Every AI system with a definable notion of a correct answer, document or action.
+forces:
+  - Higher accuracy usually costs latency, money or engineering effort.
+  - Accuracy must be defined per task and per stage (retrieval vs generation), or it means nothing.
+  - Reference labels are expensive and themselves imperfect.
+when_not_to_use:
+  - Open-ended generative tasks with no single correct output - use groundedness, preference or rubric-based quality instead.
+failure_modes:
+  - Reporting an aggregate that hides failure on an important slice of queries.
+  - Measuring retrieval accuracy and assuming answer accuracy follows.
+worked_example: >
+  For the slice experiment, retrieval accuracy is operationalized as Recall@10 against SciFact relevance labels.
+counter_example: >
+  Declaring a chatbot "95% accurate" from a demo of twenty hand-picked questions.
+misconceptions:
+  - Accuracy is one number for the whole system.
+  - Classification accuracy is meaningful on imbalanced data.
+self_test_question: >
+  Why can a retriever's Recall@10 go up while the chatbot's answer accuracy goes down?
+evidence_status: proposed
+implementation_maturity: documented
+drafted_by: agent
+created: 2026-11-30
+review: {status: proposed}

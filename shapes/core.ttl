@@ -1,0 +1,169 @@
+@prefix mkg:     <https://ai-mkg.example.org/ontology#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix shp:     <https://ai-mkg.example.org/shapes#> .
+
+# Core structural shapes. SHACL checks structure, never empirical truth.
+# Validation runs WITHOUT inference so that typos are reported rather than "explained away" by rdfs:range.
+
+shp:prefixes sh:declare [ sh:prefix "mkg" ; sh:namespace "https://ai-mkg.example.org/ontology#"^^xsd:anyURI ] .
+
+# ---------------------------------------------------------------------------
+# Knowledge entity contract
+# ---------------------------------------------------------------------------
+
+shp:KnowledgeEntityShape a sh:NodeShape ;
+    sh:targetClass mkg:KnowledgeEntity ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://ai-mkg\\.example\\.org/id/[a-z0-9]+(-[a-z0-9]+)*$" ;
+    sh:message "Knowledge entity IRIs must be https://ai-mkg.example.org/id/<kebab-id>" ;
+    sh:property
+        [ sh:path mkg:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+          sh:pattern "^[a-z0-9]+(-[a-z0-9]+)*$" ] ,
+        [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "en" ) ;
+          sh:message "Exactly one English preferred label is required" ] ,
+        [ sh:path skos:definition ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 20 ;
+          sh:message "Exactly one definition of at least 20 characters is required" ] ,
+        [ sh:path mkg:classificationRationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 20 ;
+          sh:message "Explain why this entity has its meta-class (ADR 0004)" ] ,
+        [ sh:path mkg:belongsToDomain ; sh:minCount 1 ; sh:class mkg:EngineeringDomain ] ,
+        [ sh:path mkg:lifecycleStage ; sh:minCount 1 ; sh:class mkg:LifecycleStage ] ,
+        [ sh:path mkg:reviewStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+          sh:in ( "proposed" "approved" "rejected" "needs-revision" ) ] ,
+        [ sh:path mkg:evidenceStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+          sh:in ( "unsupported" "proposed" "source-cited" "reviewed" "replicated" "contested" ) ] ,
+        [ sh:path mkg:implementationMaturity ; sh:minCount 1 ; sh:maxCount 1 ;
+          sh:in ( "discovered" "documented" "implemented" "tested" "benchmarked" "production-validated" ) ] ,
+        [ sh:path mkg:learningStatus ; sh:maxCount 1 ;
+          sh:in ( "read" "classified" "explained" "asserted" "predicted" "verified" ) ] ,
+        [ sh:path mkg:version ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ,
+        [ sh:path mkg:draftedBy ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path prov:wasAttributedTo ; sh:minCount 1 ;
+          sh:or ( [ sh:class prov:Person ] [ sh:class prov:SoftwareAgent ] ) ] ,
+        [ sh:path dcterms:created ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
+        [ sh:path dcterms:source ; sh:class mkg:Source ;
+          sh:message "dcterms:source must reference a registered source (sources/sources.yaml)" ] ;
+    # Relationship targets: every reference must resolve to a typed resource (no dangling references).
+    sh:property
+        [ sh:path mkg:motivates ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:specializes ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:variantOf ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:implements ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:complements ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:conflictsWith ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:alternativeTo ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:comparedWith ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:requires ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:dependsOn ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:addresses ; sh:or ( [ sh:class mkg:Problem ] [ sh:class mkg:Constraint ] [ sh:class mkg:Scenario ] ) ;
+          sh:message "addresses must target a Problem, Constraint or Scenario" ] ,
+        [ sh:path mkg:validatedBy ; sh:class mkg:TestPattern ] ,
+        [ sh:path mkg:prerequisiteOf ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:measures ; sh:class mkg:QualityAttribute ] ,
+        [ sh:path mkg:conformsTo ; sh:class mkg:Standard ] ,
+        [ sh:path mkg:applicableWhen ; sh:class mkg:ApplicabilityCondition ] ,
+        [ sh:path mkg:contraindicatedWhen ; sh:class mkg:ApplicabilityCondition ] ;
+    # Empirical relations may only appear inside Assertions.
+    sh:property
+        [ sh:path mkg:mayImprove ; sh:maxCount 0 ; sh:message "mayImprove must be expressed as a qualified Assertion" ] ,
+        [ sh:path mkg:mayDegrade ; sh:maxCount 0 ; sh:message "mayDegrade must be expressed as a qualified Assertion" ] ,
+        [ sh:path mkg:mayCause ; sh:maxCount 0 ; sh:message "mayCause must be expressed as a qualified Assertion" ] ;
+    sh:sparql [
+        sh:message "prerequisiteOf must be acyclic: {$this} is (transitively) a prerequisite of itself" ;
+        sh:prefixes shp:prefixes ;
+        sh:select "SELECT $this WHERE { $this mkg:prerequisiteOf+ $this . }" ;
+    ] ;
+    sh:sparql [
+        sh:message "An entity must not relate to itself" ;
+        sh:prefixes shp:prefixes ;
+        sh:select """SELECT $this ?path WHERE {
+            $this ?path $this .
+            FILTER (?path IN (mkg:motivates, mkg:specializes, mkg:variantOf, mkg:implements, mkg:complements,
+                              mkg:conflictsWith, mkg:alternativeTo, mkg:requires, mkg:dependsOn, mkg:prerequisiteOf)) }""" ;
+    ] .
+
+# ---------------------------------------------------------------------------
+# Assertions and evidence
+# ---------------------------------------------------------------------------
+
+shp:AssertionShape a sh:NodeShape ;
+    sh:targetClass mkg:Assertion ;
+    sh:property
+        [ sh:path mkg:id ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:assertionSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:assertionPredicate ; sh:minCount 1 ; sh:maxCount 1 ;
+          sh:in ( mkg:mayImprove mkg:mayDegrade mkg:mayCause ) ] ,
+        [ sh:path mkg:assertionObject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:measuredWith ; sh:maxCount 1 ; sh:class mkg:Metric ] ,
+        [ sh:path mkg:condition ; sh:class mkg:ApplicabilityCondition ] ,
+        [ sh:path mkg:hasEvidence ; sh:class mkg:Evidence ] ,
+        [ sh:path mkg:reviewStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+          sh:in ( "proposed" "approved" "rejected" "needs-revision" ) ] ,
+        [ sh:path mkg:draftedBy ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path dcterms:created ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:sparql [
+        sh:message "mayImprove/mayDegrade must target a QualityAttribute; mayCause must target a Problem" ;
+        sh:prefixes shp:prefixes ;
+        sh:select """SELECT $this ?value WHERE {
+            $this mkg:assertionPredicate ?p ; mkg:assertionObject ?value .
+            FILTER (
+              (?p IN (mkg:mayImprove, mkg:mayDegrade) && NOT EXISTS { ?value a mkg:QualityAttribute }) ||
+              (?p = mkg:mayCause && NOT EXISTS { ?value a mkg:Problem }) ) }""" ;
+    ] ;
+    sh:sparql [
+        sh:message "An approved assertion needs supporting evidence from a verified source" ;
+        sh:prefixes shp:prefixes ;
+        sh:select """SELECT $this WHERE {
+            $this mkg:reviewStatus "approved" .
+            FILTER NOT EXISTS { $this mkg:hasEvidence ?ev .
+                                ?ev mkg:stance "supports" ; mkg:evidenceSource/mkg:sourceStatus "verified" . } }""" ;
+    ] .
+
+# Warning only: an unconditioned, unexplained claim is suspect but not structurally invalid.
+shp:AssertionQualificationShape a sh:NodeShape ;
+    sh:targetClass mkg:Assertion ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "Assertion has neither a named applicability condition nor a rationale; universal claims are suspect" ;
+        sh:prefixes shp:prefixes ;
+        sh:select """SELECT $this WHERE {
+            FILTER NOT EXISTS { $this mkg:condition ?c }
+            FILTER NOT EXISTS { $this mkg:rationale ?r } }""" ;
+    ] .
+
+shp:EvidenceShape a sh:NodeShape ;
+    sh:targetClass mkg:Evidence ;
+    sh:property
+        [ sh:path mkg:evidenceSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class mkg:Source ] ,
+        [ sh:path mkg:stance ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "supports" "contradicts" ) ] .
+
+shp:SourceShape a sh:NodeShape ;
+    sh:targetClass mkg:Source ;
+    sh:property
+        [ sh:path mkg:id ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path dcterms:title ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:sourceStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "lead" "verified" ) ] ;
+    sh:sparql [
+        sh:message "A verified source needs a locator, verifier and verification date" ;
+        sh:prefixes shp:prefixes ;
+        sh:select """SELECT $this WHERE {
+            $this mkg:sourceStatus "verified" .
+            FILTER (NOT EXISTS { $this mkg:sourceLocator ?l } || NOT EXISTS { $this mkg:verifiedBy ?b }
+                    || NOT EXISTS { $this mkg:verifiedDate ?d }) }""" ;
+    ] .
+
+shp:DistinctionShape a sh:NodeShape ;
+    sh:targetClass mkg:Distinction ;
+    sh:property
+        [ sh:path mkg:between ; sh:minCount 2 ; sh:maxCount 2 ; sh:class mkg:KnowledgeEntity ] ,
+        [ sh:path mkg:criterion ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 20 ;
+          sh:message "A distinction needs a distinguishing criterion of at least 20 characters" ] .
+
+shp:ConditionShape a sh:NodeShape ;
+    sh:targetClass mkg:ApplicabilityCondition ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ] .

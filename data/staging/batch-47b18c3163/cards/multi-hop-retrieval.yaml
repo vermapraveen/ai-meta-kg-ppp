@@ -1,0 +1,75 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: multi-hop-retrieval
+type: Technique
+label: Multi‑Hop Retrieval
+aliases:
+  - MultiHop Retrieval
+  - Multi‑hop Retrieval
+definition: A retrieval technique that answers a query by successively fetching and linking information from multiple related documents or knowledge fragments, using the output of one hop to formulate the next retrieval request.
+classification_rationale: It is a concrete method applied during the retrieval stage, describing *how* to gather evidence. It is not a broader process or a system property, so it belongs in the Technique meta‑class rather than, for example, a Lifecycle or Governance class.
+domains:
+  - retrieval
+  - rag
+  - query-and-ranking
+  - semantic-technologies
+  - context
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used when a question requires piecing together facts that are not co‑located in a single document, such as cause‑effect chains, multi‑entity explanations, or step‑by‑step procedures.
+forces:
+  - Depth of reasoning vs. latency constraints
+  - Coverage of relevant evidence vs. computational cost
+when_not_to_use:
+  - Simple fact lookups that can be satisfied with a single document
+  - Scenarios with strict latency budgets or CPU‑only inference
+  - Static corpora where all needed information is already indexed in a single record
+failure_modes:
+  - Chain breaks because an intermediate retrieval returns no results
+  - Introduced hallucinations when intermediate hops are inferred rather than retrieved
+  - Exponential increase in latency as hop count grows
+  - Propagation of irrelevant context leading to drift from the original query
+worked_example: 'Query: "What are the causes and recommended treatments for hypertension in elderly patients?" – Hop 1 retrieves clinical articles describing risk factors for hypertension; Hop 2 uses the identified risk factors to fetch guideline documents on treatment options for seniors; the system then composes a response that cites both evidence sets.'
+counter_example: 'Query: "What is the capital of France?" – Using multi‑hop retrieval adds unnecessary complexity; a single‑hop lexical or dense search directly returns the answer.'
+misconceptions:
+  - More hops always produce a more accurate answer
+  - Multi‑hop retrieval can replace explicit reasoning modules
+self_test_question: In which situations is multi‑hop retrieval preferable to a single‑hop dense search, and what trade‑offs does it introduce?
+relations:
+  depends_on:
+    - dense-retrieval
+    - semantic-search
+  complements:
+    - query-decomposition
+    - semantic-query-planning
+  conflicts_with:
+    - latency
+  specializes:
+    - hierarchical-retrieval
+  alternative_to:
+    - iterative-retrieval
+prerequisites:
+  - dense-retrieval
+  - semantic-search
+  - query-decomposition
+distinguished_from:
+  - entity: hierarchical-retrieval
+    criterion: Multi‑hop retrieval focuses on dynamically chaining queries across documents, whereas hierarchical retrieval follows a fixed tree structure and retrieves at predetermined levels.
+  - entity: iterative-retrieval
+    criterion: Iterative retrieval repeats the same query on the corpus, while multi‑hop changes the query based on intermediate results to traverse linked facts.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::multi-hop'

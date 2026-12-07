@@ -1,0 +1,64 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: hyde-hypothetical-document-embedding
+type: Technique
+label: HyDE (Hypothetical Document Embedding)
+aliases:
+  - HyDE
+  - Hypothetical Document Embedding
+definition: HyDE constructs a synthetic document that approximates the answer, embeds it with a language model, and then uses that embedding to retrieve real documents that support the synthetic answer.
+classification_rationale: HyDE is a concrete procedural step that can be invoked during retrieval; it is not a high‑level design principle or an evaluation metric, so it fits the Technique meta‑class. A borderline alternative would be classifying it as a Retrieval Strategy, but its core operation is the generation‑then‑embed workflow.
+domains:
+  - retrieval
+  - query-and-ranking
+  - rag
+  - semantic-technologies
+  - llm
+lifecycle:
+  - design
+  - implement
+  - validate
+  - optimize
+context: Used in retrieval‑augmented generation pipelines to improve evidence grounding for answers to complex or out‑of‑domain queries.
+forces:
+  - Need for higher answer factuality versus strict latency constraints
+  - Desire for robust performance on vocabulary‑mismatch queries versus limited compute resources
+when_not_to_use:
+  - When strict latency budget prevents an extra generation step
+  - When only CPU‑only inference is available and LLM generation is too costly
+  - When formal citations are required and synthetic documents cannot be audited
+failure_modes:
+  - The hypothetical document steers retrieval toward irrelevant evidence, causing hallucination
+  - Embedding mismatch leads to retrieval of documents that do not actually support the answer
+  - Over‑reliance on the synthetic document can mask gaps in the underlying corpus
+worked_example: A user asks, “What are the health benefits of the Mediterranean diet?” HyDE first asks the LLM to draft a short paragraph summarizing the benefits, embeds that paragraph, and then retrieves scholarly articles whose embeddings are closest to the draft, presenting the articles as evidence.
+counter_example: For a query like “Show me the latest internal policy on data retention,” HyDE generates a generic policy draft; the embedding matches unrelated documents, leading to evidence that does not satisfy the compliance requirement.
+misconceptions:
+  - HyDE guarantees factual accuracy of the answer
+  - HyDE eliminates the need for any real document retrieval
+self_test_question: How does HyDE help mitigate vocabulary‑mismatch problems compared to a plain dense‑retrieval baseline?
+relations:
+  addresses:
+    - hallucination
+  conflicts_with:
+    - premature-vectorization
+  depends_on:
+    - dense-retrieval
+  requires:
+    - semantic-search
+prerequisites:
+  - dense-retrieval
+  - semantic-search
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::HyDE'
+    - 'dropped unresolved references: alternative_to -> naïve rag, distinction naïve rag'
+    - 'pruned references: addresses -> groundedness, motivates -> ground-before-generate'

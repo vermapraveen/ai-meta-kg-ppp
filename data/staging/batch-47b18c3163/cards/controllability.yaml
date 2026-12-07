@@ -1,0 +1,71 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: controllability
+type: QualityAttribute
+label: Controllability
+aliases:
+  - Supervisability
+  - Intervention capability
+definition: The degree to which operators can monitor, direct, modify, or halt an AI system’s actions while it is running.
+classification_rationale: Controllability is a quality attribute because it describes a non‑functional property of the system—its ability to be overseen and steered—rather than a functional capability. A borderline alternative could be a capability (e.g., "human‑in‑the‑loop"), but controllability focuses on the attribute of the system itself, not a specific function.
+domains:
+  - governance
+  - observability
+  - agents
+  - integration
+  - applications
+lifecycle:
+  - design
+  - implement
+  - operate
+  - optimize
+context: Applicable to any AI‑enhanced component where ongoing human oversight, safety, or policy compliance is required, such as retrieval pipelines, LLM assistants, or autonomous agents.
+forces:
+  - Need for rapid autonomous decision‑making
+  - Requirement for human safety oversight
+when_not_to_use:
+  - Fully automated batch jobs with no safety impact
+  - Strict latency budgets that preclude any human‑in‑the‑loop interaction
+failure_modes:
+  - Operator overload causing missed interventions
+  - Delay in applying supervisory commands leading to cascade errors
+  - System ignores or reverts manual overrides
+  - Unexpected state after a manual intervention
+worked_example: In a retrieval‑augmented generation system, a dashboard lets the operator pause a query, adjust the relevance weighting, and resume processing. The operator can thus prevent a misleading answer before it reaches the user.
+counter_example: A closed‑box LLM service that generates responses without any API to pause, edit, or veto its output, even when the content is flagged as risky.
+misconceptions:
+  - Controllability is the same as accuracy
+  - More control knobs always improve system performance
+self_test_question: Which quality attribute describes the ability to intervene in a running AI system?
+relations:
+  depends_on:
+    - observability-by-default
+  complements:
+    - explainability
+  conflicts_with:
+    - bounded-autonomy
+  applicable_when:
+    - frequently-changing-corpus
+    - global-sensemaking-questions
+  contraindicated_when:
+    - strict-latency-budget
+prerequisites:
+  - observability-by-default
+  - explainability
+distinguished_from:
+  - entity: determinism
+    criterion: Determinism guarantees the same output for identical inputs, while controllability concerns the ability to intervene or modify behavior during execution.
+  - entity: reliability
+    criterion: Reliability measures consistent performance over time; controllability adds the capacity for human operators to steer or halt the system when needed.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::controllability'
+    - 'pruned references: addresses -> reliability'

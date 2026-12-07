@@ -1,0 +1,73 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: intent-classification-for-query-and-ranking
+type: Technique
+label: Intent Classification for Query and Ranking
+aliases:
+  - Intent Classification
+  - Query Intent Detection
+definition: A technique that predicts the underlying user intent behind a search query, producing a categorical label (e.g., informational, transactional, navigational) that downstream ranking components can use to prioritize and boost relevant documents.
+classification_rationale: The activity involves applying a learned model or rule‑based system to map input text to a label, which is the hallmark of a Technique. An alternative meta‑class could be a Model, but the focus here is on the process of classification rather than the model artifact itself.
+domains:
+  - search
+  - retrieval
+  - query-and-ranking
+  - semantic-technologies
+  - context
+  - llm
+  - performance
+  - quality
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used in the query processing pipeline before retrieval or re‑ranking. The intent label informs document scoring, query expansion, and personalized ranking strategies.
+forces:
+  - Maximizing intent detection accuracy vs meeting strict latency budgets.
+  - Covering a wide variety of user intents vs keeping the model size and inference cost low.
+when_not_to_use:
+  - rare-identifier-queries
+  - vocabulary-mismatch
+  - cpu-only-inference
+  - strict-latency-budget
+failure_modes:
+  - Misclassifying the intent, causing irrelevant or low‑utility results.
+  - Over‑fitting to in‑domain training data, leading to poor out‑of‑domain performance.
+  - Bias toward frequent intents, suppressing rare but important queries.
+  - Silent failure when confidence is low, resulting in default ranking that ignores intent.
+worked_example: A user types "how to change my billing address". The intent classifier tags the query as *account‑management*. The ranking model then boosts documents from the help center that describe the account settings page, improving click‑through and satisfaction.
+counter_example: 'Query: "Apple". The classifier incorrectly selects the *fruit* intent instead of the *company* intent, causing the search engine to rank recipes over product pages, which frustrates users looking for the tech company.'
+misconceptions:
+  - 'Intent classification is the same as query disambiguation – they address different problems: intent concerns the user’s goal, disambiguation resolves lexical ambiguity.'
+  - A single intent label is always sufficient – many queries have compound intents that need multi‑label handling.
+  - Larger models automatically yield better intent predictions – data quality and domain relevance are often more critical.
+self_test_question: If a query is classified with the wrong intent, what downstream ranking effect is most likely to occur?
+relations:
+  alternative_to:
+    - query-disambiguation
+  complements:
+    - learning-to-rank
+prerequisites:
+  - semantic-search
+  - learning-to-rank
+  - dense-retrieval
+distinguished_from:
+  - entity: query-disambiguation
+    criterion: Intent classification predicts the user’s goal (informational, transactional, etc.), whereas query disambiguation resolves lexical ambiguity without assigning a goal label.
+  - entity: query-rewriting
+    criterion: Intent classification produces a categorical intent used for ranking decisions, while query rewriting transforms the query text itself to improve matching.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::intent classification'
+    - 'pruned references: addresses -> relevance'

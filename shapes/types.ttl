@@ -1,0 +1,69 @@
+@prefix mkg: <https://ai-mkg.example.org/ontology#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://ai-mkg.example.org/shapes#> .
+
+# Type-specific requirements (spec §3.5). Executable tests are NOT required for patterns.
+
+shp:PrincipleShape a sh:NodeShape ;
+    sh:targetClass mkg:Principle ;
+    sh:property
+        [ sh:path mkg:statement ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:rationale ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:motivates ; sh:minCount 1 ; sh:message "A principle must motivate at least one entity" ] .
+
+shp:PatternLanguageShape a sh:NodeShape ;
+    sh:targetClass mkg:DesignPattern, mkg:Architecture ;
+    sh:property
+        [ sh:path mkg:problem ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:solution ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:resultingContext ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:consequences ; sh:minCount 1 ] ,
+        [ sh:path mkg:tradeoffs ; sh:minCount 1 ] .
+
+shp:AntiPatternShape a sh:NodeShape ;
+    sh:targetClass mkg:AntiPattern ;
+    sh:property
+        [ sh:path mkg:apparentBenefit ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:consequences ; sh:minCount 1 ] ,
+        [ sh:path mkg:symptoms ; sh:minCount 1 ] ,
+        [ sh:path mkg:refactoredSolution ; sh:minCount 1 ; sh:maxCount 1 ;
+          sh:message "An anti-pattern must name its refactored solution" ] .
+
+shp:MetricShape a sh:NodeShape ;
+    sh:targetClass mkg:Metric ;
+    sh:property
+        [ sh:path mkg:unit ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:direction ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "higher-is-better" "lower-is-better" ) ] ,
+        [ sh:path mkg:calculation ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:measures ; sh:minCount 1 ] ,
+        [ sh:path mkg:pitfalls ; sh:minCount 1 ] .
+
+shp:TestPatternShape a sh:NodeShape ;
+    sh:targetClass mkg:TestPattern ;
+    sh:property
+        [ sh:path mkg:fixture ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:oracle ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:checks ; sh:minCount 1 ] ,
+        [ sh:path mkg:cannotDetect ; sh:minCount 1 ; sh:message "State what this test cannot detect" ] .
+
+shp:AlgorithmShape a sh:NodeShape ;
+    sh:targetClass mkg:Algorithm ;
+    sh:property
+        [ sh:path mkg:inputs ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:outputs ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:StandardShape a sh:NodeShape ;
+    sh:targetClass mkg:Standard ;
+    sh:property
+        [ sh:path mkg:publisher ; sh:minCount 1 ; sh:maxCount 1 ] ,
+        [ sh:path mkg:specVersion ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shp:ProblemShape a sh:NodeShape ;
+    sh:targetClass mkg:Problem ;
+    sh:property
+        [ sh:path mkg:symptoms ; sh:minCount 1 ] ,
+        [ sh:path mkg:causes ; sh:minCount 1 ] .
+
+shp:ApplicationTypeShape a sh:NodeShape ;
+    sh:targetClass mkg:ApplicationType ;
+    sh:property [ sh:path mkg:typicalComponents ; sh:minCount 1 ] .

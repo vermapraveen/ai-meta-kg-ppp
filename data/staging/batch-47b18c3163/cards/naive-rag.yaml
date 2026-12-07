@@ -1,0 +1,78 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: naive-rag
+type: Technique
+label: Naïve RAG
+aliases:
+  - Basic Retrieval‑Augmented Generation
+  - Single‑Step RAG
+definition: A Retrieval‑Augmented Generation pipeline that performs a single document retrieval based on the user query and immediately feeds the retrieved text to the language model for generation, without any re‑ranking, grounding, or post‑retrieval optimization.
+classification_rationale: Naïve RAG describes a concrete procedural way to combine retrieval and generation, fitting the Technique meta‑class. It is not a broader pattern (like Modular RAG) nor a principle (like Ground before generate), so the primary alternative classification would be a Pattern, but the emphasis on the step‑by‑step process makes Technique the best fit.
+domains:
+  - rag
+  - retrieval
+  - search
+  - query-and-ranking
+  - llm
+  - integration
+  - performance
+  - quality
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used as a baseline when building a retrieval‑augmented system, especially in prototypes or low‑risk applications where simplicity outweighs the need for sophisticated grounding or relevance tuning.
+forces:
+  - Speed of implementation vs. depth of answer quality
+  - Simplicity of architecture vs. robustness against hallucination
+when_not_to_use:
+  - When strict latency budgets coexist with a need for high factual accuracy
+  - When queries involve rare identifiers or vocabulary mismatch
+  - When citations or provenance tracking are mandatory
+  - When the underlying corpus changes frequently and stale context is unacceptable
+failure_modes:
+  - Hallucinated statements because the generation is ungrounded
+  - Low relevance due to missing re‑ranking or diversity steps
+  - Stale or outdated answers when the retrieval index is not refreshed
+  - Performance bottlenecks if the single retrieval step is slow
+worked_example: User asks, “What is the capital of France?”. The system issues a BM25 search, retrieves the top Wikipedia paragraph containing “Paris is the capital of France”, passes that paragraph to the LLM, which then generates the answer “Paris”. No additional re‑ranking or verification is performed.
+counter_example: User asks, “Explain how the Treaty of Versailles contributed to World War II”. The naive pipeline retrieves a single document that mentions only the treaty’s signing date, then the LLM generates a superficial answer that omits the economic and political impacts, resulting in incomplete and potentially misleading information.
+misconceptions:
+  - Naïve RAG is sufficient for any complex, multi‑step reasoning task.
+  - Because it is simple, it automatically yields the lowest latency possible.
+  - The lack of explicit grounding means the system never hallucinates.
+self_test_question: Why might a Naïve RAG pipeline produce a factually inaccurate answer even if the retrieved document contains the correct information?
+relations:
+  depends_on:
+    - bm25
+    - lexical-search
+    - dense-retrieval
+  alternative_to:
+    - advanced-rag
+  compared_with:
+    - advanced-rag
+    - agentic-rag
+    - modular-rag
+  conflicts_with:
+    - ground-before-generate
+prerequisites:
+  - rag
+  - semantic-search
+  - lexical-search
+distinguished_from:
+  - entity: advanced-rag
+    criterion: Naïve RAG lacks iterative retrieval, re‑ranking, and grounding steps, leading to lower relevance and higher hallucination risk compared with Advanced RAG.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: RAG::naive'

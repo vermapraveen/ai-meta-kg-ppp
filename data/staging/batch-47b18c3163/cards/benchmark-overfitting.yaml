@@ -1,0 +1,71 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: benchmark-overfitting
+type: AntiPattern
+label: Benchmark Overfitting
+aliases:
+  - Leaderboard Chasing
+  - Benchmark Tuning Pitfall
+definition: The practice of iteratively adjusting a model or system to achieve higher scores on a specific benchmark while neglecting its ability to generalize to unseen, real‑world data.
+classification_rationale: It is an AntiPattern because it systematically harms downstream performance despite short‑term metric gains; the borderline alternative would be a well‑managed evaluation loop that balances benchmark results with real‑world validation.
+domains:
+  - performance
+  - testing
+  - governance
+lifecycle:
+  - validate
+  - optimize
+  - research
+context: Often arises in teams that prioritize public leaderboard rankings or internal KPI dashboards, leading to models that look impressive on paper but falter when deployed.
+forces:
+  - Pressure to demonstrate superior benchmark scores to stakeholders
+  - Need to ensure the system works reliably on diverse, production data
+when_not_to_use:
+  - When the application must serve out‑of‑domain queries
+  - When latency constraints limit extensive evaluation
+  - When data privacy rules restrict access to the benchmark dataset
+failure_modes:
+  - Inflated accuracy that disappears in production
+  - Model brittleness to distribution shift
+  - Erosion of user trust due to unexpected errors
+worked_example: A team repeatedly tweaked a retrieval model, adding complex re‑ranking features, until the benchmark F1 rose noticeably. After deployment, the same model missed many user intents because the benchmark data did not reflect the live query distribution, causing a sharp drop in satisfaction.
+counter_example: Another team allocated a fixed portion of their sprint to real‑user A/B testing and diversified evaluation sets, accepting modest benchmark scores while achieving steady improvement in live relevance and user retention.
+misconceptions:
+  - Higher benchmark scores automatically translate to better user experience
+  - Benchmarks capture every nuance of the target domain
+self_test_question: If your model’s live relevance drops while its benchmark score climbs, which anti‑pattern might be at play?
+apparent_benefit: Achieving visibly higher reported accuracy on a well‑known benchmark.
+consequences:
+  - Misallocation of engineering effort toward marginal benchmark tricks
+  - Stakeholder disappointment when promised performance fails to materialize
+  - Lost opportunity to discover genuine robustness issues early
+symptoms:
+  - Large gap between benchmark metrics and production KPIs
+  - Team discussions dominated by leaderboard positions
+  - Complex model pipelines that add little real‑world value
+refactored_solution: Introduce a validation stage that combines benchmark evaluation with real‑world A/B tests, diverse held‑out datasets, and failure‑mode analysis to ensure improvements are broadly beneficial.
+relations:
+  conflicts_with:
+    - robustness
+    - reliability
+  compared_with:
+    - evaluation-by-intuition
+prerequisites:
+  - accuracy
+  - robustness
+  - reproducibility
+distinguished_from:
+  - entity: evaluation-by-intuition
+    criterion: Benchmark overfitting deliberately optimizes to a specific numeric test set, whereas evaluation by intuition relies on informal judgment without systematic metric focus.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Anti-patterns::benchmark overfitting'
+    - 'pruned references: addresses -> accuracy'

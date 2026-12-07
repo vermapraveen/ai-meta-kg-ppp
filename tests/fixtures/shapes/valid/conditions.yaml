@@ -1,0 +1,2 @@
+conditions:
+  - {id: cond-small-corpus, label: Small corpus}

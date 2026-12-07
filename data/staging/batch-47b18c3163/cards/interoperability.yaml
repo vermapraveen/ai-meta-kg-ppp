@@ -1,0 +1,71 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: interoperability
+type: QualityAttribute
+label: Interoperability
+aliases:
+  - Cross‑system compatibility
+  - Platform integration
+definition: The ability of AI components to exchange, interpret, and act upon information across diverse platforms, tools, and standards without loss of meaning or functionality.
+classification_rationale: Fits the QualityAttribute meta‑class because it describes a non‑functional property that influences system design, operation, and user experience. A borderline alternative could be a Capability, but interoperability does not denote a concrete feature; it constrains how features behave together.
+domains:
+  - quality
+  - integration
+  - semantic-technologies
+  - data-and-knowledge
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: In AI‑enabled retrieval and generation pipelines, components such as vector stores, LLM services, and ranking models often originate from different vendors or open‑source projects. Interoperability ensures they can be wired together reliably.
+forces:
+  - Need to combine heterogeneous tools and data sources to achieve richer functionality
+  - Performance and latency overhead introduced by format translation and protocol mediation
+when_not_to_use:
+  - When the system is confined to a single, tightly‑controlled runtime where no external integration is required
+  - When strict latency budgets forbid any additional translation or mediation layers
+failure_modes:
+  - Data loss or corruption during format conversion
+  - Silent incompatibility errors that surface only in edge cases
+  - Security gaps arising from unchecked interface contracts
+worked_example: A retail search system combines BM25 lexical search (lexical-search) and a dense‑retrieval engine (dense-retrieval) from two cloud providers. By adopting a shared semantic layer (semantic-layer) and a data contract (data-contract), queries and results flow seamlessly between the services, enabling real‑time hybrid search without manual adapters.
+counter_example: A chatbot pipeline stitches together a proprietary vector store and a closed‑source LLM. Each component uses its own JSON schema and authentication method, requiring custom scripts for every query. When the vector store schema changes, the pipeline breaks, and engineers must manually re‑export data.
+misconceptions:
+  - Interoperability is the same as simple compatibility; it also involves semantic alignment and protocol mediation.
+  - Higher interoperability automatically improves accuracy; it may introduce latency or subtle transformation errors.
+  - A system with good interoperability does not need explicit data contracts; contracts remain essential for consistent expectations.
+self_test_question: Which of the following scenarios most clearly demonstrates a failure of interoperability rather than a lack of accuracy?
+relations:
+  depends_on:
+    - semantic-layer
+    - data-contract
+    - provider-independence
+  complements:
+    - scalability
+    - reliability
+  conflicts_with:
+    - provider-independence
+prerequisites:
+  - semantic-layer
+  - data-contract
+  - provider-independence
+distinguished_from:
+  - entity: consistency
+    criterion: Interoperability focuses on exchanging data across system boundaries, whereas consistency ensures that data remains internally coherent within a single component.
+  - entity: reliability
+    criterion: Reliability measures the ability to operate without failure over time; interoperability measures the ability to connect and communicate across heterogeneous components.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::interoperability'
+    - 'dropped unresolved references: addresses -> vocabulary-mismatch, addresses -> shared-business-vocabulary-absent, relation contrindicated_when'

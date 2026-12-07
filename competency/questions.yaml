@@ -1,0 +1,201 @@
+# Competency questions (CQs) for AI-MKG.
+#
+# Each question has:
+#   query           SPARQL file under queries/
+#   compare         result variables compared against `expected`
+#   fixture         params + expected answer against the synthetic fixture (tests/fixtures/cq) - agent-maintained
+#   seed            params + expected answer against the seed graph - drafted by the agent from the cards; it checks
+#                   the graph says what the cards intend, NOT that the claims are true. Confirm or change it.
+#   learner_answer  YOUR answer, written BEFORE you run the query (learner-owned; agent must not fill)
+#   learner_answered_on  date you wrote it
+#   slice           true if part of the Phase 2 vertical-slice set
+#
+# After running the query, compare it with your answer and note the delta in `learner_reflection`.
+
+version: 1
+questions:
+  - id: CQ01
+    question: Which entities may improve a given quality attribute, under which conditions?
+    query: cq/cq01-may-improve-quality.rq
+    compare: [id]
+    slice: true
+    fixture: {params: {quality: qa-latency}, expected: [tech-cache]}
+    seed: {params: {quality: accuracy}, expected: [cross-encoder-reranking, dense-retrieval, graphrag, hybrid-search, plan-and-execute, query-rewriting, tool-routing]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ02
+    question: Which alternatives may trade accuracy for cost?
+    query: cq/cq02-alternatives-trading-accuracy-for-cost.rq
+    compare: [id, alternativeTo]
+    fixture: {params: {cost: qa-cost, accuracy: qa-accuracy}, expected: [[tech-small-model, tech-large-model]]}
+    seed: {params: {cost: cost-efficiency, accuracy: accuracy}, expected: [[context-compression, context-stuffing]]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ03
+    question: Which test patterns validate a given entity, and what can they not detect?
+    query: cq/cq03-tests-validating-entity.rq
+    compare: [id]
+    fixture: {params: {target: arch-rag}, expected: [test-ablation, test-metamorphic]}
+    seed: {params: {target: rag}, expected: [context-ablation-testing, metamorphic-testing]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ04
+    question: Which claims (assertions) lack supporting evidence from a verified source?
+    query: cq/cq04-assertions-lacking-verified-evidence.rq
+    compare: [id]
+    fixture: {expected: [a2, a3, a5, a6]}
+    seed: {}  # progress dashboard: answer changes as you review; no fixed expectation
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ05
+    question: Which principles motivate a given pattern (e.g. permission-aware retrieval)?
+    query: cq/cq05-principles-motivating-entity.rq
+    compare: [id]
+    fixture: {params: {target: pattern-acl-filter}, expected: [p-least-privilege]}
+    seed: {params: {target: permission-aware-retrieval}, expected: [least-privilege]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ06
+    question: Which patterns are compatible with (complement) permission-aware retrieval?
+    query: cq/cq06-complements-of-entity.rq
+    compare: [id]
+    fixture: {params: {target: pattern-acl-filter}, expected: [pattern-hybrid]}
+    seed: {params: {target: permission-aware-retrieval}, expected: [context-provenance, hybrid-search, rag]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ07
+    question: Which architectures have no recorded contraindication under the given conditions?
+    query: cq/cq07-architectures-meeting-constraints.rq
+    compare: [id]
+    fixture: {params: {conditions: [condition/cond-strict-latency]}, expected: [arch-llm-only, arch-rag]}
+    seed: {params: {conditions: [condition/strict-latency-budget]}, expected: [rag, semantic-layer]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ08
+    question: What must I understand before a given entity (e.g. GraphRAG)?
+    query: cq/cq08-learning-path.rq
+    compare: [id]
+    slice: true
+    fixture: {params: {target: arch-graphrag}, expected: [arch-rag, concept-kg, concept-rdf]}
+    seed: {params: {target: hybrid-search}, expected: [bm25, dense-retrieval, lexical-search]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ09
+    question: Which concepts is a given entity commonly confused with, and how are they told apart?
+    query: cq/cq09-distinguished-from.rq
+    compare: [id]
+    slice: true
+    fixture: {params: {target: tech-keyword}, expected: [pattern-hybrid, tech-search]}
+    seed: {params: {target: dense-retrieval}, expected: [cross-encoder-reranking, lexical-search, semantic-search]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ10
+    question: Which metrics measure a given quality attribute?
+    query: cq/cq10-metrics-measuring-quality.rq
+    compare: [id]
+    slice: true
+    fixture: {params: {quality: qa-latency}, expected: [metric-p95]}
+    seed: {params: {quality: latency}, expected: [p95-latency]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ11
+    question: Which anti-patterns may cause a given problem, and what is the refactored solution?
+    query: cq/cq11-antipatterns-causing-problem.rq
+    compare: [id]
+    fixture: {params: {problem: problem-hallucination}, expected: [anti-stuffing]}
+    seed: {params: {problem: hallucination}, expected: [context-stuffing]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ12
+    question: Which knowledge entities are still awaiting human review?
+    query: cq/cq12-awaiting-review.rq
+    compare: [id]
+    fixture: {expected: {count: 21}}
+    seed: {}  # progress dashboard: answer changes as you review; no fixed expectation
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ13
+    question: Which principles motivate which entities?
+    query: cq/cq13-principle-to-pattern-map.rq
+    compare: [id, motivates]
+    slice: true
+    fixture: {expected: [[p-least-privilege, pattern-acl-filter]]}
+    seed: {expected: [[bounded-autonomy, plan-and-execute], [bounded-autonomy, tool-routing], [ground-before-generate, context-provenance], [ground-before-generate, graphrag], [ground-before-generate, rag], [least-privilege, permission-aware-retrieval], [least-privilege, tool-routing], [measure-before-optimizing, context-ablation-testing], [measure-before-optimizing, p95-latency], [measure-before-optimizing, recall-at-k]]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ14
+    question: Which entities directly specialize, or are variants of, a given entity?
+    query: cq/cq14-specializations-and-variants.rq
+    compare: [id]
+    fixture: {params: {target: tech-search}, expected: [pattern-hybrid, tech-keyword]}
+    seed: {params: {target: semantic-search}, expected: [dense-retrieval]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ15
+    question: Which claims are contested (both supporting and contradicting evidence)?
+    query: cq/cq15-contested-assertions.rq
+    compare: [id]
+    fixture: {expected: [a4]}
+    seed: {}  # progress dashboard: answer changes as you review; no fixed expectation
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ16
+    question: Which knowledge entities has the learner not yet verified?
+    query: cq/cq16-learning-progress.rq
+    compare: [id]
+    fixture: {expected: {count: 21}}
+    seed: {}  # progress dashboard: answer changes as you review; no fixed expectation
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ17
+    question: What does a given entity possibly improve and possibly degrade (its trade-off profile)?
+    query: cq/cq17-tradeoff-profile.rq
+    compare: [effect, id]
+    slice: true
+    fixture: {params: {target: pattern-hybrid}, expected: [[mayDegrade, qa-latency], [mayImprove, qa-accuracy]]}
+    seed: {params: {target: hybrid-search}, expected: [[mayDegrade, latency], [mayImprove, accuracy]]}
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null
+
+  - id: CQ18
+    question: Which cited sources have not yet been verified by the learner?
+    query: cq/cq18-unverified-cited-sources.rq
+    compare: [id]
+    fixture: {expected: [src-b]}
+    seed: {}  # progress dashboard: answer changes as you review; no fixed expectation
+    learner_answer: null
+    learner_answered_on: null
+    learner_reflection: null

@@ -1,0 +1,68 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: privacy
+type: QualityAttribute
+label: Privacy
+aliases:
+  - Data Privacy
+  - Personal Data Protection
+definition: The practice of safeguarding personal or sensitive information processed by AI systems so that it is not disclosed or inferred without proper authorization.
+classification_rationale: Privacy is a quality attribute because it describes a non‑functional property of an AI system—how well it protects data—rather than a specific technique or component. It borders the Security attribute, which covers broader system protections, but Privacy zeroes in on personal data exposure.
+domains:
+  - foundations
+  - quality
+  - governance
+  - data-and-knowledge
+lifecycle:
+  - discover
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+  - research
+context: Privacy considerations are essential whenever AI models ingest, store, or output user‑derived content, especially in domains like healthcare, finance, or personalized assistants.
+forces:
+  - Regulatory compliance demands strict data handling, while high‑quality model performance often requires rich user data.
+  - User trust and brand reputation push for maximal privacy, whereas system latency and cost pressure encourage data sharing for optimization.
+when_not_to_use:
+  - The data set is fully public and contains no personal identifiers.
+  - The system operates in a sandbox environment where no real user data ever flows.
+failure_modes:
+  - Model responses inadvertently reveal personally identifiable information through memorization.
+  - Adversarial inference attacks reconstruct private attributes from aggregated outputs.
+worked_example: A chatbot logs user queries but applies differential privacy to the logged dataset before training downstream models, ensuring that any single user's query cannot be singled out from the learned parameters.
+counter_example: An analytics pipeline stores raw chat transcripts in an unencrypted bucket accessible to all internal services, leading to accidental exposure of user health details.
+misconceptions:
+  - Privacy can be achieved solely by removing names from the data; contextual clues can still re‑identify individuals.
+  - Applying encryption at rest is enough; privacy also requires controlling inference from model outputs.
+  - If a system is secure against external attacks, it automatically guarantees user privacy.
+self_test_question: How does differential privacy differ from simple anonymization in protecting user data during model training?
+relations:
+  requires:
+    - least-privilege
+    - data-contract
+  complements:
+    - defense-in-depth
+  conflicts_with:
+    - blind-llm-trust
+prerequisites:
+  - data-contract
+  - least-privilege
+  - security
+distinguished_from:
+  - entity: security
+    criterion: Privacy specifically targets the protection of personal or sensitive information from unwanted exposure, whereas Security covers a broader range of safeguards including integrity, availability, and protection against malicious attacks.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::privacy'
+    - 'pruned references: addresses -> security'

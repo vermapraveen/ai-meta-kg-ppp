@@ -1,0 +1,13 @@
+# One-hop structural neighbourhood of an entity (both directions), for the explorer.
+SELECT ?direction ?relation ?id ?label
+WHERE {
+  {
+    {{target}} ?p ?x . BIND("out" AS ?direction)
+  } UNION {
+    ?x ?p {{target}} . BIND("in" AS ?direction)
+  }
+  ?x mkg:id ?id ; skos:prefLabel ?label .
+  FILTER (STRSTARTS(STR(?p), STR(mkg:)) && ?p NOT IN (mkg:assertionSubject, mkg:assertionObject, mkg:between, mkg:declaredBy, mkg:measuredWith))
+  BIND(STRAFTER(STR(?p), "#") AS ?relation)
+}
+ORDER BY ?direction ?relation ?id

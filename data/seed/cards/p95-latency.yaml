@@ -1,0 +1,48 @@
+id: p95-latency
+type: Metric
+label: P95 latency
+aliases: [95th percentile latency, Tail latency]
+definition: >
+  The latency value below which 95% of observed requests complete; a tail-latency metric that exposes slow
+  requests hidden by the mean.
+classification_rationale: >
+  An operationalized measurement with unit, direction and calculation that measures the latency quality attribute.
+domains: [performance, observability, testing]
+lifecycle: [validate, operate, optimize]
+sources: [dean-barroso-2013]
+unit: milliseconds
+direction: lower-is-better
+calculation: >
+  Sort per-request latencies; take the value at the 95th percentile (state the interpolation method, e.g. numpy 'linear').
+pitfalls:
+  - Unstable with few samples - with 100 requests p95 is decided by about 5 of them.
+  - Percentiles cannot be averaged across hosts or time windows; merge raw samples or histograms instead.
+  - Warm-up effects (model loading, caches) distort the tail if not excluded consistently.
+context: Interactive systems with service-level objectives; comparing pipeline variants that add model calls.
+forces:
+  - Tail latency matters most to user experience but needs many samples to estimate.
+  - Reducing tail latency (hedging, timeouts) costs extra compute or partial results.
+when_not_to_use:
+  - Throughput-bound batch processing, where total wall-clock time or cost per item is the target.
+failure_modes:
+  - Measuring p95 over 20 requests and treating it as stable.
+  - Comparing p95 measured on different hardware or under different load.
+worked_example: >
+  Over 300 SciFact queries, record per-query retrieval time for each method and report p50 and p95 side by side.
+counter_example: >
+  Reporting p95 of averages-per-minute, which hides the slow individual requests.
+misconceptions:
+  - P95 latency is "the slowest 5% of requests" - it is the threshold, not the average of the slowest 5%.
+  - Halving the mean halves p95.
+self_test_question: >
+  You have p95 from two servers (200 ms and 400 ms). Why can you not report 300 ms as the fleet p95?
+relations:
+  measures: [latency]
+distinguished_from:
+  - entity: latency
+    criterion: P95 latency is one specific percentile statistic of the latency distribution; latency is the quality attribute itself.
+evidence_status: proposed
+implementation_maturity: tested
+drafted_by: agent
+created: 2026-11-30
+review: {status: proposed}

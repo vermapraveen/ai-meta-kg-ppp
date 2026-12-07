@@ -1,0 +1,4 @@
+sources:
+  - {id: src-a, type: ResearchPaper, title: Synthetic verified paper, authors: [Fixture A], year: 2020,
+     status: verified, locator: "fixture:src-a", verified_by: fixture-learner, verified_date: 2026-01-01}
+  - {id: src-b, type: ResearchPaper, title: Synthetic lead paper, authors: [Fixture B], year: 2021, status: lead}

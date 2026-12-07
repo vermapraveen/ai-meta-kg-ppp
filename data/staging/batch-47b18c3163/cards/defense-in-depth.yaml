@@ -1,0 +1,70 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: defense-in-depth
+type: Principle
+label: Defense in Depth
+aliases:
+  - Layered Security
+  - Multi‑Layered Defense
+definition: A security principle that applies multiple, independent defensive mechanisms at different layers of a system so that a breach of one layer does not compromise the whole system.
+classification_rationale: Fits the Principle meta‑class because it prescribes a high‑level design philosophy rather than a concrete technique; an alternative could be a concrete security control, but the term describes an overarching strategy.
+domains:
+  - governance
+  - quality
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Used when designing any system that must resist attacks, data leaks, or misuse, especially in environments with valuable assets or regulatory requirements.
+forces:
+  - Need for strong protection against sophisticated threats
+  - Requirement to keep latency and resource usage within acceptable limits
+when_not_to_use:
+  - When a strict latency budget (strict-latency-budget) makes additional layers infeasible
+  - In ultra‑simple, low‑risk prototypes where a single control suffices
+failure_modes:
+  - Excessive overlapping controls that create performance bottlenecks
+  - Complex configuration that hides gaps, leading to a false sense of security
+worked_example: A web service first filters traffic at the network firewall, then applies a WAF, enforces strict input validation in the application, encrypts data at rest, and finally monitors logs for anomalous activity, each layer operating independently.
+counter_example: Relying solely on a single password check at the login screen without any network, application, or data‑level safeguards.
+misconceptions:
+  - More layers automatically make a system secure
+  - Defense in Depth removes the need for secure coding practices
+self_test_question: "Which scenario best demonstrates Defense in Depth?\nA) Adding a firewall, an application‑level input validator, and encrypted storage to a service.\nB) Using only a strong password policy."
+statement: Layered defenses reduce the risk that a single compromised component leads to total system failure.
+rationale: By diversifying protection mechanisms, an attacker must succeed against multiple, independent barriers, dramatically lowering overall exploit probability.
+tensions:
+  - Security vs. performance overhead
+  - Complexity vs. operational manageability
+relations:
+  motivates:
+    - security
+  requires:
+    - least-privilege
+  depends_on:
+    - separation-of-policy-and-mechanism
+  alternative_to:
+    - simplest-sufficient-solution
+  conflicts_with:
+    - simplest-sufficient-solution
+prerequisites:
+  - least-privilege
+  - separation-of-policy-and-mechanism
+distinguished_from:
+  - entity: simplest-sufficient-solution
+    criterion: Defense in Depth emphasizes multiple, redundant controls across layers, whereas Simplest Sufficient Solution prefers the minimal set of controls needed to meet a requirement.
+  - entity: fail-closed
+    criterion: Fail Closed describes a system's default safe state after failure, while Defense in Depth focuses on preventing failure by layering defenses.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Principles::defense in depth'

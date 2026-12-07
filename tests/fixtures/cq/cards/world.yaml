@@ -1,0 +1,84 @@
+# Synthetic competency-question fixture. Not real knowledge; field values are placeholders.
+cards:
+  - {id: p-least-privilege, type: Principle, label: Least privilege (fixture), definition: Synthetic principle definition.,
+     statement: Grant the minimum access needed., relations: {motivates: [pattern-acl-filter]}}
+  - {id: pattern-acl-filter, type: DesignPattern, label: ACL-filtered retrieval, definition: Synthetic pattern.,
+     relations: {complements: [pattern-hybrid], addresses: [problem-leak]}}
+  - {id: tech-search, type: Technique, label: Search, definition: Synthetic technique.}
+  - id: tech-keyword
+    type: Technique
+    label: Keyword search
+    definition: Synthetic technique.
+    relations: {specializes: [tech-search]}
+    distinguished_from:
+      - {entity: tech-search, criterion: Keyword search matches exact terms; search is the general task.}
+      - {entity: pattern-hybrid, criterion: Hybrid fuses keyword and vector rankings.}
+  - id: pattern-hybrid
+    type: DesignPattern
+    label: Hybrid search (fixture)
+    definition: Synthetic pattern.
+    relations: {specializes: [tech-search], alternative_to: [tech-keyword]}
+    learning: {status: verified}
+    assertions:
+      - {id: a5, predicate: mayImprove, object: qa-accuracy, metric: metric-recall, conditions: [cond-rare-identifiers]}
+      - {id: a6, predicate: mayDegrade, object: qa-latency, metric: metric-p95}
+  - id: tech-cache
+    type: DesignPattern
+    label: Cache (fixture)
+    definition: Synthetic pattern.
+    review: {status: approved, reviewer: fixture-learner, date: 2026-01-02}
+    assertions:
+      - id: a1
+        predicate: mayImprove
+        object: qa-latency
+        conditions: [cond-strict-latency]
+        evidence: [{source: src-a, locator: "p. 1", stance: supports}]
+        review: {status: approved, reviewer: fixture-learner, date: 2026-01-02}
+  - id: tech-small-model
+    type: Technique
+    label: Small model (fixture)
+    definition: Synthetic technique.
+    relations: {alternative_to: [tech-large-model]}
+    assertions:
+      - {id: a2, predicate: mayImprove, object: qa-cost, evidence: [{source: src-b, stance: supports}]}
+      - {id: a3, predicate: mayDegrade, object: qa-accuracy}
+  - {id: tech-large-model, type: Technique, label: Large model (fixture), definition: Synthetic technique.}
+  - id: qa-latency
+    type: QualityAttribute
+    label: Latency (fixture)
+    definition: Synthetic quality attribute.
+    review: {status: approved, reviewer: fixture-learner, date: 2026-01-02}
+    learning: {status: verified}
+  - {id: qa-cost, type: QualityAttribute, label: Cost (fixture), definition: Synthetic quality attribute.}
+  - {id: qa-accuracy, type: QualityAttribute, label: Accuracy (fixture), definition: Synthetic quality attribute.}
+  - {id: metric-p95, type: Metric, label: P95 (fixture), definition: Synthetic metric., unit: ms,
+     direction: lower-is-better, relations: {measures: [qa-latency]}}
+  - {id: metric-recall, type: Metric, label: Recall (fixture), definition: Synthetic metric., unit: ratio,
+     direction: higher-is-better, relations: {measures: [qa-accuracy]}}
+  - {id: problem-leak, type: Problem, label: Leak (fixture), definition: Synthetic problem.}
+  - {id: problem-hallucination, type: Problem, label: Hallucination (fixture), definition: Synthetic problem.}
+  - id: anti-stuffing
+    type: AntiPattern
+    label: Stuffing (fixture)
+    definition: Synthetic anti-pattern.
+    refactored_solution: Select and rank context.
+    sources: [src-b]
+    assertions:
+      - id: a4
+        predicate: mayCause
+        object: problem-hallucination
+        evidence:
+          - {source: src-a, stance: supports}
+          - {source: src-b, stance: contradicts}
+  - {id: arch-rag, type: Architecture, label: RAG (fixture), definition: Synthetic architecture.,
+     relations: {validated_by: [test-ablation, test-metamorphic]}}
+  - {id: arch-graphrag, type: Architecture, label: GraphRAG (fixture), definition: Synthetic architecture.,
+     prerequisites: [arch-rag, concept-kg],
+     relations: {variant_of: [arch-rag], contraindicated_when: [cond-strict-latency, cond-frequent-updates]}}
+  - {id: arch-llm-only, type: Architecture, label: LLM only (fixture), definition: Synthetic architecture.,
+     relations: {contraindicated_when: [cond-needs-citations]}}
+  - {id: concept-kg, type: Concept, label: Knowledge graph (fixture), definition: Synthetic concept., prerequisites: [concept-rdf]}
+  - {id: concept-rdf, type: Concept, label: RDF (fixture), definition: Synthetic concept.}
+  - {id: test-ablation, type: TestPattern, label: Ablation (fixture), definition: Synthetic test.,
+     cannot_detect: [Errors present in every configuration]}
+  - {id: test-metamorphic, type: TestPattern, label: Metamorphic (fixture), definition: Synthetic test.}

@@ -1,0 +1,66 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: reproducibility
+type: QualityAttribute
+label: Reproducibility
+aliases:
+  - Result reproducibility
+  - Experimental reproducibility
+definition: The degree to which an AI system produces the same outputs when the same inputs and computational environment are used across repeated runs.
+classification_rationale: Reproducibility is a quality attribute because it describes a non‑functional property—consistent behavior across executions—rather than a specific capability. It is closely related to Determinism, but extends beyond algorithmic predictability to include stable data, hardware, and configuration management.
+domains:
+  - quality
+  - testing
+  - observability
+  - governance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+  - research
+context: In retrieval‑augmented generation pipelines, developers need to ensure that repeated queries against the same indexed corpus and model yield identical ranked lists, enabling reliable evaluation and debugging.
+forces:
+  - Need for rapid experimentation versus maintaining strict environment control
+  - Budget pressure to reuse shared compute resources versus isolating runs for deterministic behavior
+when_not_to_use:
+  - When the primary goal is to explore stochastic generation for creative output
+  - When the system intentionally incorporates nondeterministic sampling to diversify user experience
+failure_modes:
+  - Random seed not fixed, causing variation in scores across runs
+  - Dependency on external services that change responses over time
+  - Data drift in the underlying knowledge base leading to different retrieval results
+worked_example: A developer runs a benchmark on a dense‑retrieval model using the same query set, seed, and Docker image on two different days; the top‑10 results for each query are identical, confirming reproducibility.
+counter_example: After updating the vector index without re‑creating the embedding pipeline, the same query returns a different ordering of documents, breaking reproducibility.
+misconceptions:
+  - Reproducibility only concerns code correctness, ignoring data versioning
+  - If a model is deterministic, the whole system is automatically reproducible
+  - Reproducibility is irrelevant once a model is deployed in production
+self_test_question: If you run the same query against a RAG system twice with identical inputs and the results differ, which quality attribute has likely been violated?
+relations:
+  requires:
+    - determinism
+  applicable_when:
+    - repeated-similar-queries
+prerequisites:
+  - determinism
+  - observability-by-default
+distinguished_from:
+  - entity: consistency
+    criterion: Consistency describes logical agreement among system components, while reproducibility measures the ability to obtain identical overall outputs across separate executions with the same inputs and environment.
+  - entity: determinism
+    criterion: Determinism refers to an algorithm producing a single predictable output for a given input, whereas reproducibility also requires stable external factors such as data version, hardware, and configuration.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::reproducibility'
+    - 'pruned references: addresses -> consistency'
+    - dropped prerequisite idempotency-by-design (would create a cycle)

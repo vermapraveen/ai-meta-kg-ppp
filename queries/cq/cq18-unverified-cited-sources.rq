@@ -1,0 +1,7 @@
+# CQ18: Which cited sources have not been verified by the learner yet?
+SELECT DISTINCT ?id ?title
+WHERE {
+  { ?ev mkg:evidenceSource ?s } UNION { ?e dcterms:source ?s }
+  ?s mkg:id ?id ; dcterms:title ?title ; mkg:sourceStatus "lead" .
+}
+ORDER BY ?id

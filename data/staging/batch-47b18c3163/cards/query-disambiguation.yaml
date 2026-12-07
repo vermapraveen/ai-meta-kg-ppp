@@ -1,0 +1,72 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: query-disambiguation
+type: Technique
+label: Query disambiguation
+aliases:
+  - Query sense disambiguation
+  - Intent clarification
+definition: A technique that resolves ambiguous terms or entities in a user's query to a single intended meaning before retrieval, often by using context, intent signals, or external knowledge.
+classification_rationale: It is a concrete processing step applied to the query, fitting the Technique meta‑class. Unlike higher‑level strategies (e.g., Agentic RAG) it does not prescribe system architecture, and unlike evaluation metrics it does not measure outcomes.
+domains:
+  - search
+  - retrieval
+  - query-and-ranking
+  - semantic-technologies
+  - context
+  - llm
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used in the Query and Ranking inventory when a query contains terms that can map to multiple entities (e.g., "Apple" could be a fruit or a company). The technique narrows the query to the most plausible sense for downstream retrieval.
+forces:
+  - User intent clarity vs. system latency
+  - Recall preservation vs. precision gain
+when_not_to_use:
+  - Strict latency budget where extra processing would break SLA
+  - Queries that are already unambiguous (e.g., numeric IDs)
+  - When the corpus is extremely small and ambiguity has negligible impact
+failure_modes:
+  - Choosing the wrong sense leads to irrelevant results
+  - Over‑disambiguation removes useful synonyms, hurting recall
+  - Reliance on stale or inaccurate knowledge bases produces systematic errors
+worked_example: A user asks "How to install Java?" The system detects the ambiguous term "Java" and, using recent session context about programming, selects the software meaning. The disambiguated query becomes "install Java programming language" and retrieves documentation about the JDK.
+counter_example: 'A query "order #12345" is sent to a system that first runs query disambiguation. The extra step adds unnecessary latency without any benefit because the identifier is already unique.'
+misconceptions:
+  - Disambiguation always improves relevance, even when the original term is unambiguous
+  - Adding more entity candidates makes the technique safer
+self_test_question: If a user in a travel chatbot asks "Show me flights to Paris", how would query disambiguation handle the term "Paris" when the user has previously searched for hotels in Texas?
+relations:
+  addresses:
+    - ambiguous-business-terminology
+  alternative_to:
+    - clarification
+  complements:
+    - entity-linking-for-query-and-ranking
+  compared_with:
+    - query-expansion
+  depends_on:
+    - entity-linking-for-query-and-ranking
+    - intent-classification-for-query-and-ranking
+distinguished_from:
+  - entity: query-expansion
+    criterion: Query disambiguation selects a single, most likely sense of an ambiguous term, whereas query expansion adds additional terms to broaden recall without committing to a specific sense.
+  - entity: clarification
+    criterion: Clarification is an interactive dialog step that asks the user for clarification, while query disambiguation resolves ambiguity automatically using context and knowledge.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::disambiguation'
+    - dropped prerequisite entity-linking-for-query-and-ranking (would create a cycle)
+    - dropped prerequisite intent-classification-for-query-and-ranking (would create a cycle)

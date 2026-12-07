@@ -1,0 +1,19 @@
+@prefix mkg: <https://ai-mkg.example.org/ontology#> .
+@prefix ent: <https://ai-mkg.example.org/id/> .
+# Consistent fixture used for entailment and non-entailment tests.
+
+ent:mcp a mkg:Protocol .
+ent:least-privilege a mkg:Principle ; mkg:motivates ent:acl-filter .
+ent:acl-filter a mkg:DesignPattern ; mkg:alternativeTo ent:post-filter .
+ent:post-filter a mkg:DesignPattern .
+ent:recall a mkg:Metric ; mkg:measures ent:accuracy .
+ent:accuracy a mkg:QualityAttribute .
+ent:hybrid a mkg:DesignPattern ; mkg:specializes ent:search .
+ent:search a mkg:Technique ; mkg:specializes ent:retrieval .
+ent:retrieval a mkg:Concept .
+ent:graphrag a mkg:Architecture ; mkg:variantOf ent:rag .
+ent:rag a mkg:Architecture .
+ent:rdf a mkg:Concept ; mkg:prerequisiteOf ent:kg .
+ent:kg a mkg:Concept ; mkg:prerequisiteOf ent:graphrag .
+ent:a1 a mkg:Assertion ; mkg:assertionSubject ent:hybrid ; mkg:assertionPredicate mkg:mayImprove ;
+    mkg:assertionObject ent:accuracy .

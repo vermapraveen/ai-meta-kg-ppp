@@ -1,0 +1,7 @@
+# CQ06: Which entities are declared compatible with (complement) a given entity?
+SELECT DISTINCT ?id
+WHERE {
+  { {{target}} mkg:complements ?x } UNION { ?x mkg:complements {{target}} }
+  ?x mkg:id ?id .
+}
+ORDER BY ?id

@@ -1,0 +1,365 @@
+# Synthetic, fully valid SHACL fixture (generated once; edit freely).
+cards:
+- id: fx-principle
+  type: Principle
+  label: Fx Principle
+  definition: Synthetic Principle definition used by the SHACL positive fixture.
+  classification_rationale: Classified as Principle for fixture coverage of type-specific shapes.
+  domains:
+  - retrieval
+  lifecycle:
+  - design
+  evidence_status: proposed
+  implementation_maturity: documented
+  created: '2026-01-01'
+  context: Synthetic context used only to exercise the shapes.
+  forces:
+  - Synthetic force one
+  - Synthetic force two
+  when_not_to_use:
+  - Synthetic contraindication
+  failure_modes:
+  - Synthetic failure mode
+  worked_example: Synthetic worked example.
+  counter_example: Synthetic counter-example.
+  misconceptions:
+  - Synthetic misconception
+  self_test_question: What does this synthetic entity test?
+  statement: Prefer the simplest sufficient solution.
+  rationale: Synthetic rationale.
+  relations:
+    motivates:
+    - fx-pattern
+  review:
+    status: approved
+    reviewer: fixture-learner
+    date: '2026-01-02'
+- id: fx-pattern
+  type: DesignPattern
+  label: Fx Pattern
+  definition: Synthetic DesignPattern definition used by the SHACL positive fixture.
+  classification_rationale: Classified as DesignPattern for fixture coverage of type-specific shapes.
+  domains:
+  - retrieval
+  lifecycle:
+  - design
+  evidence_status: proposed
+  implementation_maturity: documented
+  created: '2026-01-01'
+  context: Synthetic context used only to exercise the shapes.
+  forces:
+  - Synthetic force one
+  - Synthetic force two
+  when_not_to_use:
+  - Synthetic contraindication
+  failure_modes:
+  - Synthetic failure mode
+  worked_example: Synthetic worked example.
+  counter_example: Synthetic counter-example.
+  misconceptions:
+  - Synthetic misconception
+  self_test_question: What does this synthetic entity test?
+  problem: p
+  solution: s
+  resulting_context: r
+  consequences:
+  - c
+  tradeoffs:
+  - t
+  relations:
+    addresses:
+    - fx-problem
+    validated_by:
+    - fx-test
+  prerequisites:
+  - fx-algorithm
+  distinguished_from:
+  - entity: fx-anti
+    criterion: The pattern selects context; the anti-pattern includes everything.
+  assertions:
+  - id: fx-assertion
+    predicate: mayImprove
+    object: fx-quality
+    metric: fx-metric
+    conditions:
+    - cond-small-corpus
+    rationale: Synthetic.
+    evidence:
+    - source: src-verified
+      locator: p. 1
+      stance: supports
+    review:
+      status: approved
+      reviewer: fixture-learner
+      date: '2026-01-02'
+  review:
+    status: approved
+    reviewer: fixture-learner
+    date: '2026-01-02'
+- id: fx-anti
+  type: AntiPattern
+  label: Fx Anti
+  definition: Synthetic AntiPattern definition used by the SHACL positive fixture.
+  classification_rationale: Classified as AntiPattern for fixture coverage of type-specific shapes.
+  domains:
+  - retrieval
+  lifecycle:
+  - design
+  evidence_status: proposed
+  implementation_maturity: documented
+  created: '2026-01-01'
+  context: Synthetic context used only to exercise the shapes.
+  forces:
+  - Synthetic force one
+  - Synthetic force two
+  when_not_to_use:
+  - Synthetic contraindication
+  failure_modes:
+  - Synthetic failure mode
+  worked_example: Synthetic worked example.
+  counter_example: Synthetic counter-example.
+  misconceptions:
+  - Synthetic misconception
+  self_test_question: What does this synthetic entity test?
+  apparent_benefit: a
+  consequences:
+  - c
+  symptoms:
+  - s
+  refactored_solution: Use fx-pattern.
+  review:
+    status: approved
+    reviewer: fixture-learner
+    date: '2026-01-02'
+- id: fx-quality
+  type: QualityAttribute
+  label: Fx Quality
+  definition: Synthetic QualityAttribute definition used by the SHACL positive fixture.
+  classification_rationale: Classified as QualityAttribute for fixture coverage of type-specific shapes.
+  domains:
+  - retrieval
+  lifecycle:
+  - design
+  evidence_status: proposed
+  implementation_maturity: documented
+  created: '2026-01-01'
+  context: Synthetic context used only to exercise the shapes.
+  forces:
+  - Synthetic force one
+  - Synthetic force two
+  when_not_to_use:
+  - Synthetic contraindication
+  failure_modes:
+  - Synthetic failure mode
+  worked_example: Synthetic worked example.
+  counter_example: Synthetic counter-example.
+  misconceptions:
+  - Synthetic misconception
+  self_test_question: What does this synthetic entity test?
+  review:
+    status: approved
+    reviewer: fixture-learner
+    date: '2026-01-02'
+- id: fx-metric
+  type: Metric
+  label: Fx Metric
+  definition: Synthetic Metric definition used by the SHACL positive fixture.
+  classification_rationale: Classified as Metric for fixture coverage of type-specific shapes.
+  domains:
+  - retrieval
+  lifecycle:
+  - design
+  evidence_status: proposed
+  implementation_maturity: documented
+  created: '2026-01-01'
+  context: Synthetic context used only to exercise the shapes.
+  forces:
+  - Synthetic force one
+  - Synthetic force two
+  when_not_to_use:
+  - Synthetic contraindication
+  failure_modes:
+  - Synthetic failure mode
+  worked_example: Synthetic worked example.
+  counter_example: Synthetic counter-example.
+  misconceptions:
+  - Synthetic misconception
+  self_test_question: What does this synthetic entity test?
+  unit: ratio
+  direction: higher-is-better
+  calculation: hits / relevant
+  pitfalls:
+  - p
+  relations:
+    measures:
+    - fx-quality
+  review:
+    status: approved
+    reviewer: fixture-learner
+    date: '2026-01-02'
+- id: fx-test
+  type: TestPattern
+  label: Fx Test
+  definition: Synthetic TestPattern definition used by the SHACL positive fixture.
+  classification_rationale: Classified as TestPattern for fixture coverage of type-specific shapes.
+  domains:
+  - retrieval
+  lifecycle:
+  - design
+  evidence_status: proposed
+  implementation_maturity: documented
+  created: '2026-01-01'
+  context: Synthetic context used only to exercise the shapes.
+  forces:
+  - Synthetic force one
+  - Synthetic force two
+  when_not_to_use:
+  - Synthetic contraindication
+  failure_modes:
+  - Synthetic failure mode
+  worked_example: Synthetic worked example.
+  counter_example: Synthetic counter-example.
+  misconceptions:
+  - Synthetic misconception
+  self_test_question: What does this synthetic entity test?
+  fixture: f
+  oracle: o
+  checks:
+  - c
+  cannot_detect:
+  - d
+  review:
+    status: approved
+    reviewer: fixture-learner
+    date: '2026-01-02'
+- id: fx-problem
+  type: Problem
+  label: Fx Problem
+  definition: Synthetic Problem definition used by the SHACL positive fixture.
+  classification_rationale: Classified as Problem for fixture coverage of type-specific shapes.
+  domains:
+  - retrieval
+  lifecycle:
+  - design
+  evidence_status: proposed
+  implementation_maturity: documented
+  created: '2026-01-01'
+  context: Synthetic context used only to exercise the shapes.
+  forces:
+  - Synthetic force one
+  - Synthetic force two
+  when_not_to_use:
+  - Synthetic contraindication
+  failure_modes:
+  - Synthetic failure mode
+  worked_example: Synthetic worked example.
+  counter_example: Synthetic counter-example.
+  misconceptions:
+  - Synthetic misconception
+  self_test_question: What does this synthetic entity test?
+  symptoms:
+  - s
+  causes:
+  - c
+  review:
+    status: approved
+    reviewer: fixture-learner
+    date: '2026-01-02'
+- id: fx-algorithm
+  type: Algorithm
+  label: Fx Algorithm
+  definition: Synthetic Algorithm definition used by the SHACL positive fixture.
+  classification_rationale: Classified as Algorithm for fixture coverage of type-specific shapes.
+  domains:
+  - retrieval
+  lifecycle:
+  - design
+  evidence_status: proposed
+  implementation_maturity: documented
+  created: '2026-01-01'
+  context: Synthetic context used only to exercise the shapes.
+  forces:
+  - Synthetic force one
+  - Synthetic force two
+  when_not_to_use:
+  - Synthetic contraindication
+  failure_modes:
+  - Synthetic failure mode
+  worked_example: Synthetic worked example.
+  counter_example: Synthetic counter-example.
+  misconceptions:
+  - Synthetic misconception
+  self_test_question: What does this synthetic entity test?
+  inputs: i
+  outputs: o
+  parameters:
+  - k
+  sources:
+  - src-verified
+  review:
+    status: approved
+    reviewer: fixture-learner
+    date: '2026-01-02'
+- id: fx-standard
+  type: Standard
+  label: Fx Standard
+  definition: Synthetic Standard definition used by the SHACL positive fixture.
+  classification_rationale: Classified as Standard for fixture coverage of type-specific shapes.
+  domains:
+  - retrieval
+  lifecycle:
+  - design
+  evidence_status: proposed
+  implementation_maturity: documented
+  created: '2026-01-01'
+  context: Synthetic context used only to exercise the shapes.
+  forces:
+  - Synthetic force one
+  - Synthetic force two
+  when_not_to_use:
+  - Synthetic contraindication
+  failure_modes:
+  - Synthetic failure mode
+  worked_example: Synthetic worked example.
+  counter_example: Synthetic counter-example.
+  misconceptions:
+  - Synthetic misconception
+  self_test_question: What does this synthetic entity test?
+  publisher: Fixture Consortium
+  spec_version: '1.0'
+  review:
+    status: approved
+    reviewer: fixture-learner
+    date: '2026-01-02'
+- id: fx-app
+  type: ApplicationType
+  label: Fx App
+  definition: Synthetic ApplicationType definition used by the SHACL positive fixture.
+  classification_rationale: Classified as ApplicationType for fixture coverage of type-specific shapes.
+  domains:
+  - retrieval
+  lifecycle:
+  - design
+  evidence_status: proposed
+  implementation_maturity: documented
+  created: '2026-01-01'
+  context: Synthetic context used only to exercise the shapes.
+  forces:
+  - Synthetic force one
+  - Synthetic force two
+  when_not_to_use:
+  - Synthetic contraindication
+  failure_modes:
+  - Synthetic failure mode
+  worked_example: Synthetic worked example.
+  counter_example: Synthetic counter-example.
+  misconceptions:
+  - Synthetic misconception
+  self_test_question: What does this synthetic entity test?
+  typical_components:
+  - retriever
+  - generator
+  review:
+    status: approved
+    reviewer: fixture-learner
+    date: '2026-01-02'

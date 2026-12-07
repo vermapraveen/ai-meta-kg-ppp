@@ -1,0 +1,63 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: consistency
+type: QualityAttribute
+label: Consistency
+aliases:
+  - Result Uniformity
+  - Stable Output
+definition: The degree to which a system delivers the same answer or behavior when presented with equivalent inputs under comparable conditions.
+classification_rationale: Placed in the QualityAttribute meta‑class because it describes a non‑functional property of system behavior. A borderline alternative could be Reliability, but consistency focuses specifically on uniformity across repetitions rather than overall uptime or fault tolerance.
+domains:
+  - quality
+  - retrieval
+  - query-and-ranking
+  - rag
+  - semantic-technologies
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: In retrieval‑augmented generation and LLM‑driven pipelines, users often issue repeated or near‑duplicate queries. Consistency ensures that the system returns comparable documents and generated responses, reducing user confusion and downstream processing variance.
+forces:
+  - Uniform answers improve user trust, but strict consistency can limit creative or context‑aware adaptations.
+  - Higher consistency may require caching or deterministic sampling, which can increase latency or resource usage.
+when_not_to_use:
+  - When the task explicitly calls for diverse perspectives (e.g., brainstorming).
+  - When the underlying data changes rapidly and frequent updates are required.
+failure_modes:
+  - Cache‑stale results cause outdated answers to be repeated unchanged.
+  - Deterministic sampling masks model bugs that only appear under stochastic settings.
+worked_example: A FAQ bot receives the same question "What is the refund policy?" from multiple users. The system always retrieves the same policy document and generates the identical response, satisfying consistency.
+counter_example: A creative writing assistant is prompted repeatedly with "Suggest a plot twist." The system returns a vastly different twist each time, demonstrating low consistency by design.
+misconceptions:
+  - Consistency is the same as correctness; a system can be consistently wrong.
+  - Higher consistency always means better performance, ignoring the need for novelty in certain use‑cases.
+self_test_question: Why might an overly consistent generation model be detrimental for a brainstorming application?
+relations:
+  complements:
+    - determinism
+  conflicts_with:
+    - diversity-aware-retrieval
+  requires:
+    - reproducibility
+prerequisites:
+  - determinism
+  - reproducibility
+distinguished_from:
+  - entity: accuracy
+    criterion: Consistency measures repeatability of results across identical inputs, whereas accuracy measures closeness of those results to the ground truth.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::consistency'
+    - 'pruned references: addresses -> reproducibility'

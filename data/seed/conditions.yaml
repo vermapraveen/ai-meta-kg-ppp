@@ -1,0 +1,48 @@
+# Reusable applicability conditions. Assertions and entities reference these by id so that
+# "under which conditions?" is queryable rather than buried in prose.
+conditions:
+  - id: rare-identifier-queries
+    label: Queries contain rare identifiers
+    description: Queries include product codes, error codes, names or other rare tokens that embeddings represent poorly.
+  - id: vocabulary-mismatch
+    label: Vocabulary mismatch between queries and documents
+    description: Users describe the need in different words than the documents use (paraphrase, synonyms, lay vs expert terms).
+  - id: in-domain-training-data
+    label: Retriever trained on in-domain data
+    description: The dense encoder was trained or fine-tuned on queries and documents from the target domain.
+  - id: out-of-domain-zero-shot
+    label: Retriever used zero-shot out of domain
+    description: The encoder is applied to a domain it was not trained on, without fine-tuning.
+  - id: cpu-only-inference
+    label: CPU-only inference
+    description: Neural encoders and rerankers run without GPU acceleration.
+  - id: rerank-depth-exceeds-k
+    label: Rerank depth exceeds the evaluation cutoff
+    description: The reranker reorders a candidate pool larger than K (e.g. top-100 reranked, Recall@10 measured).
+  - id: strict-latency-budget
+    label: Strict latency budget
+    description: An end-to-end latency ceiling (e.g. p95 under one second) is a hard requirement.
+  - id: frequently-changing-corpus
+    label: Corpus changes frequently
+    description: Source documents are added, edited or deleted faster than indexes or caches are rebuilt.
+  - id: access-controlled-content
+    label: Access-controlled content
+    description: Different users may see different subsets of the corpus (ACLs, tenants, classifications).
+  - id: citations-required
+    label: Answers must cite sources
+    description: Users or regulators require each answer to point at the source passages that support it.
+  - id: global-sensemaking-questions
+    label: Global sense-making questions
+    description: Questions about themes across a whole corpus rather than facts in a few passages.
+  - id: long-context-window
+    label: Long context window available
+    description: The model accepts far more tokens than the relevant evidence requires.
+  - id: repeated-similar-queries
+    label: Many repeated or near-duplicate queries
+    description: A significant share of traffic consists of the same or paraphrased questions.
+  - id: shared-business-vocabulary-absent
+    label: No shared business vocabulary
+    description: Teams use the same terms with different meanings, or different terms for the same metric.
+  - id: autonomous-multi-step-tasks
+    label: Autonomous multi-step tasks
+    description: The system decides and executes several dependent steps without a human approving each one.

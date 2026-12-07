@@ -1,0 +1,72 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: query-decomposition
+type: Technique
+label: Query decomposition
+aliases:
+  - Query decomposition
+  - Decomposed query processing
+definition: The practice of breaking a complex or multi‑intent user query into a set of simpler sub‑queries that can be answered independently, then merging the partial results into a final answer.
+classification_rationale: It is a concrete procedural method applied during query handling, fitting the Technique meta‑class. Unlike a Strategy (e.g., overall retrieval architecture) it describes a specific operation on the query itself, and unlike a Pattern it is not a reusable design structure but an actionable step.
+domains:
+  - search
+  - retrieval
+  - query-and-ranking
+  - rag
+  - semantic-technologies
+  - llm
+  - agents
+lifecycle:
+  - design
+  - implement
+  - validate
+  - optimize
+context: Used in search and retrieval pipelines where users often ask multi‑part or ambiguous questions. Decomposition lets each part be processed by the most appropriate retriever or ranker before recombining, improving recall and relevance for complex intents.
+forces:
+  - Higher recall for ambiguous or multi‑intent queries
+  - Strict latency constraints that penalize additional processing steps
+  - System complexity versus maintainability
+when_not_to_use:
+  - When the latency budget is sub‑second and extra sub‑queries would breach the constraint
+  - When the query is a simple single‑entity lookup that does not benefit from splitting
+  - When the corpus is static and a single retrieval pass already yields optimal results
+failure_modes:
+  - Sub‑queries generate overlapping result sets, causing duplicate answers
+  - Independent sub‑queries lose contextual dependencies, leading to incoherent final output
+  - Latency spikes because each sub‑query triggers a full retrieval‑ranking cycle
+worked_example: 'User asks: "How do I renew my passport and schedule a visa interview?". The system decomposes into two sub‑queries: (1) "how to renew a passport" and (2) "how to schedule a visa interview". Each sub‑query is sent to the retrieval pipeline, results are ranked, and the answers are merged into a single response that lists both procedures in order.'
+counter_example: 'User asks: "What is the capital of France?". Decomposition would create unnecessary sub‑queries such as "what is the capital" and "of France", which adds latency without improving answer quality.'
+misconceptions:
+  - Decomposition always improves relevance, regardless of the query type
+  - Sub‑queries can be processed completely independently without any shared context
+self_test_question: If a user asks for "pricing and technical specs of the X200 GPU", should the system decompose the query, and what would be the two likely sub‑queries?
+relations:
+  alternative_to:
+    - query-rewriting
+  complements:
+    - query-expansion
+  depends_on:
+    - intent-classification-for-query-and-ranking
+  specializes:
+    - multi-stage-retrieval
+prerequisites:
+  - intent-classification-for-query-and-ranking
+  - query-disambiguation
+  - query-routing
+distinguished_from:
+  - entity: query-rewriting
+    criterion: Query rewriting transforms a single input query into a new formulation, while decomposition creates multiple distinct sub‑queries that are answered separately before aggregation.
+  - entity: query-expansion
+    criterion: Query expansion adds terms to the original query to broaden retrieval, whereas decomposition splits the original intent into separate queries that may target different information needs.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::decomposition'
+    - 'pruned references: addresses -> query-disambiguation'

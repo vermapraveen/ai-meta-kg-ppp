@@ -1,0 +1,85 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: modular-rag
+type: Architecture
+label: Modular RAG
+aliases:
+  - Modular Retrieval‑Augmented Generation
+  - Plug‑and‑Play RAG
+definition: An architecture that separates retrieval, knowledge storage, and generation into independent, interchangeable modules, allowing each piece to be swapped or upgraded without redesigning the whole system.
+classification_rationale: The concept describes the structural organization of a system rather than a concrete algorithm, metric, or policy, which places it squarely in the Architecture meta‑class. The borderline alternative would be a design pattern, but architecture better captures the system‑wide decoupling intent.
+domains:
+  - rag
+  - retrieval
+  - semantic-technologies
+  - integration
+  - performance
+  - governance
+  - observability
+  - testing
+lifecycle:
+  - discover
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Large enterprises often need to experiment with different vector stores, rerankers, or LLM providers while keeping a stable production pipeline. Modular RAG provides a plug‑and‑play scaffold that lets data engineers replace the retrieval back‑end or the generator without rewriting orchestration code.
+forces:
+  - Rapid experimentation with new models vs strict latency budgets
+  - Vendor lock‑in avoidance vs operational simplicity
+when_not_to_use:
+  - Environments with an extremely strict latency budget where module indirection adds unacceptable overhead
+  - Use cases that require a tightly coupled, highly optimized end‑to‑end pipeline (e.g., on‑device inference with minimal resources)
+failure_modes:
+  - Incompatible module interfaces lead to runtime errors
+  - Latency spikes when a newly swapped retrieval component does not meet performance expectations
+  - Loss of end‑to‑end reproducibility because different modules produce divergent outputs
+worked_example: A knowledge‑base team swaps a BM25 lexical retriever for a dense vector retriever while keeping the same LLM generator. Because the retrieval API is standardized, the switch requires only a configuration change; the system instantly improves relevance on synonym queries without code changes.
+counter_example: A team replaces the generator with a larger LLM that exceeds the memory limits of the deployment container. The modular interface does not guard against resource constraints, causing the service to crash on every request.
+misconceptions:
+  - Modular RAG automatically improves accuracy – it only provides flexibility, not inherent performance gains
+  - All components can be swapped at run‑time – most swaps still require a redeployment to re‑initialize models or indexes
+self_test_question: Which two competing pressures does Modular RAG try to balance, and how does the architecture address each?
+problem: Monolithic RAG pipelines bind retrieval, storage, and generation into a single code base, making it costly and risky to experiment with alternative retrievers or LLMs.
+solution: Define thin, well‑documented interfaces for each stage (retrieval, knowledge store, generation). Implement each stage as an independent service or library that conforms to the interface, allowing plug‑and‑play substitution and independent versioning.
+resulting_context: After adopting Modular RAG, the organization can iterate on retrieval strategies weekly, roll out new LLMs with a single CI/CD pipeline change, and maintain a catalog of interchangeable components that are independently audited for security and compliance.
+consequences:
+  - Higher agility in experimentation
+  - Reduced vendor lock‑in
+  - Potential increase in orchestration complexity
+  - Need for rigorous interface contract testing
+tradeoffs:
+  - Flexibility vs added latency from service boundaries
+  - Ease of swapping components vs the overhead of maintaining compatibility layers
+relations:
+  complements:
+    - interoperability
+    - provider-independence
+  conflicts_with:
+    - agent-overengineering
+  depends_on:
+    - dense-retrieval
+    - semantic-search
+    - llm-everywhere
+  requires:
+    - interoperability
+  variant_of:
+    - rag
+prerequisites:
+  - dense-retrieval
+  - semantic-search
+  - llm-everywhere
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: RAG::modular'
+    - 'dropped unresolved references: addresses -> naïve-rag, alternative_to -> naïve-rag, distinction naïve-rag'

@@ -1,0 +1,22 @@
+# YOUR pre-registered predictions for experiments/configs/slice-retrieval.yaml (learner-owned; the agent must not fill).
+#
+# For each hypothesis:
+#   direction:  ">" (first method's value is larger), "<" (smaller) or "=" (no change)
+#   min, max:   predicted range of the comparison value
+#               difference: value(first) - value(second), e.g. Recall@10 delta in [0.02, 0.08]
+#               ratio:      value(first) / value(second), e.g. p95 ratio in [1.5, 4.0]
+#   confidence: low | medium | high
+#   reasoning:  one or two sentences - WHY you expect this (cite the card/source that informed you)
+#
+# Then: git add + commit this file, and run `uv run aimkg experiment run slice-retrieval`.
+experiment: slice-retrieval
+predicted_by: null
+predicted_on: null
+predictions:
+  H1: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  H2: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  H3: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  H4: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  H5: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  H6: {direction: null, min: null, max: null, confidence: null, reasoning: null}
+  H7: {direction: null, min: null, max: null, confidence: null, reasoning: null}

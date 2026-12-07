@@ -1,0 +1,60 @@
+id: dense-retrieval
+type: Technique
+label: Dense retrieval
+aliases: [Bi-encoder retrieval, Embedding retrieval, Vector search (retrieval sense)]
+definition: >
+  Retrieval in which queries and documents are encoded independently into dense vectors by a neural encoder,
+  and documents are ranked by vector similarity (dot product or cosine) to the query vector.
+classification_rationale: >
+  A concrete method used within search and RAG; specific encoders and ANN indexes (HNSW) implement it.
+domains: [search, retrieval]
+lifecycle: [design, implement]
+sources: [karpukhin-2020-dpr, reimers-gurevych-2019-sbert]
+prerequisites: [lexical-search]
+context: Corpora where users paraphrase and the vocabulary of queries differs from the vocabulary of documents.
+forces:
+  - Learned embeddings capture paraphrase, but compress a whole passage into one vector, losing rare-term detail.
+  - Documents are encoded once offline, so query-time cost is one encoder pass plus a nearest-neighbour search.
+  - Quality depends heavily on whether the encoder was trained on similar data.
+  - Every encoder upgrade requires re-embedding the whole corpus.
+when_not_to_use:
+  - Identifier- or code-heavy queries without a lexical companion.
+  - Domains far from the encoder's training data when no in-domain fine-tuning is possible and lexical baselines have not been compared.
+failure_modes:
+  - Embedding model changed for queries but not for documents (version skew).
+  - Similar-but-wrong documents (same topic, opposite claim) ranked highly.
+  - Approximate nearest-neighbour index silently drops recall at high compression settings.
+worked_example: >
+  The slice experiment encodes SciFact abstracts with all-MiniLM-L6-v2 and ranks by cosine similarity (exact search, no ANN).
+counter_example: >
+  Replacing a well-tuned BM25 with an off-the-shelf embedding model on a legal-codes corpus without measuring Recall@K first.
+misconceptions:
+  - Dense retrieval understands meaning, so it always beats lexical search.
+  - Semantic search and dense retrieval are synonyms.
+self_test_question: >
+  Why is dense retrieval cheap at query time even though it uses a neural network, and what does that design give up compared with a cross-encoder?
+relations:
+  alternative_to: [lexical-search]
+  specializes: [semantic-search]
+assertions:
+  - id: dense-retrieval-improves-accuracy-in-domain
+    predicate: mayImprove
+    object: accuracy
+    metric: recall-at-k
+    conditions: [vocabulary-mismatch, in-domain-training-data]
+    rationale: Trained encoders match paraphrases that share no terms with the query.
+    evidence:
+      - {source: karpukhin-2020-dpr, locator: "to locate: retrieval accuracy comparison with BM25", stance: supports}
+  - id: dense-retrieval-degrades-accuracy-out-of-domain
+    predicate: mayDegrade
+    object: accuracy
+    metric: recall-at-k
+    conditions: [out-of-domain-zero-shot]
+    rationale: Zero-shot dense models can underperform BM25 on domains unlike their training data.
+    evidence:
+      - {source: thakur-2021-beir, locator: "to locate: zero-shot results table vs BM25", stance: supports}
+evidence_status: source-cited
+implementation_maturity: tested
+drafted_by: agent
+created: 2026-11-30
+review: {status: proposed}

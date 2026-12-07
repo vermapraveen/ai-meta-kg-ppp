@@ -1,0 +1,180 @@
+@prefix mkg:     <https://ai-mkg.example.org/ontology#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# AI-MKG core meta-ontology.
+# Profile: OWL 2 RL (see docs/adr/0003-owl-profile-and-reasoner.md).
+# Modeling: knowledge entities are individuals of meta-classes (see docs/adr/0002-classes-vs-individuals.md).
+
+<https://ai-mkg.example.org/ontology>
+    a owl:Ontology ;
+    rdfs:label "AI Engineering Meta Knowledge Graph - core"@en ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:comment "Meta-classes for knowledge entities and the supporting resources that qualify claims about them."@en .
+
+# ---------------------------------------------------------------------------
+# Top-level partition
+# ---------------------------------------------------------------------------
+
+mkg:KnowledgeEntity a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Knowledge entity"@en ;
+    skos:definition "A curated unit of AI engineering knowledge that carries the full entity contract (definition, learning fields, provenance)."@en .
+
+mkg:SupportingResource a owl:Class ;
+    rdfs:label "Supporting resource"@en ;
+    skos:definition "A resource that qualifies, evidences, organizes or records claims about knowledge entities. Not counted as a seed entry."@en .
+
+mkg:KnowledgeEntity owl:disjointWith mkg:SupportingResource .
+
+# ---------------------------------------------------------------------------
+# Knowledge-entity meta-classes (criteria: docs/adr/0004-classification-criteria.md)
+# ---------------------------------------------------------------------------
+
+mkg:Concept a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Concept"@en ;
+    skos:definition "A general idea that does not fit a more specific meta-class."@en .
+mkg:Principle a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Principle"@en ;
+    skos:definition "Normative, technology-agnostic guidance that motivates patterns and practices but cannot be implemented directly."@en .
+mkg:Practice a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Practice"@en ;
+    skos:definition "A recurring human or process activity performed by a team."@en .
+mkg:DesignPattern a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Design pattern"@en ;
+    skos:definition "A named, reusable, implementation-agnostic solution to a recurring problem in a context, resolving identifiable forces."@en .
+mkg:AntiPattern a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Anti-pattern"@en ;
+    skos:definition "A commonly chosen solution that appears attractive but whose consequences are net negative."@en .
+mkg:Algorithm a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Algorithm"@en ;
+    skos:definition "A precisely specified procedure with defined inputs, outputs and parameters."@en .
+mkg:Technique a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Technique"@en ;
+    skos:definition "A concrete method applied within a solution; narrower than a pattern, less precisely specified than an algorithm."@en .
+mkg:Technology a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Technology"@en ;
+    skos:definition "A specific product, library, engine or service."@en .
+mkg:Standard a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Standard"@en ;
+    skos:definition "A published specification."@en .
+mkg:Protocol a owl:Class ; rdfs:subClassOf mkg:Standard ; rdfs:label "Protocol"@en ;
+    skos:definition "A standard that specifies the messages and interaction rules between communicating parties."@en .
+mkg:Architecture a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Architecture"@en ;
+    skos:definition "A composition of components and their interactions."@en .
+mkg:ApplicationType a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Application type"@en ;
+    skos:definition "A category of end-user system."@en .
+mkg:Problem a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Problem"@en ;
+    skos:definition "An observable undesirable condition."@en .
+mkg:Scenario a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Scenario"@en ;
+    skos:definition "A concrete, situated story that instantiates one or more problems."@en .
+mkg:QualityAttribute a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Quality attribute"@en ;
+    skos:definition "A property a system can have to a greater or lesser degree."@en .
+mkg:Constraint a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Constraint"@en ;
+    skos:definition "A limit a solution must respect (budget, regulation, latency ceiling)."@en .
+mkg:Tradeoff a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Trade-off"@en ;
+    skos:definition "A named tension between two or more quality attributes."@en .
+mkg:Metric a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Metric"@en ;
+    skos:definition "An operationalized measurement of a quality attribute, with unit, direction and calculation."@en .
+mkg:TestPattern a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Test pattern"@en ;
+    skos:definition "A reusable strategy for testing a class of system behaviour."@en .
+mkg:TestOracle a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Test oracle"@en ;
+    skos:definition "A mechanism that decides whether an observed output is correct."@en .
+mkg:Dataset a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Dataset"@en ;
+    skos:definition "A curated collection of data used for building or evaluating systems."@en .
+mkg:Benchmark a owl:Class ; rdfs:subClassOf mkg:KnowledgeEntity ; rdfs:label "Benchmark"@en ;
+    skos:definition "A dataset together with tasks, metrics and protocol for comparing systems."@en .
+
+# Each knowledge entity has exactly one primary meta-class (ADR 0004).
+# Protocol is omitted because it is a subclass of Standard and inherits Standard's disjointness.
+[] a owl:AllDisjointClasses ;
+    owl:members ( mkg:Concept mkg:Principle mkg:Practice mkg:DesignPattern mkg:AntiPattern mkg:Algorithm
+                  mkg:Technique mkg:Technology mkg:Standard mkg:Architecture mkg:ApplicationType mkg:Problem
+                  mkg:Scenario mkg:QualityAttribute mkg:Constraint mkg:Tradeoff mkg:Metric mkg:TestPattern
+                  mkg:TestOracle mkg:Dataset mkg:Benchmark ) .
+
+# ---------------------------------------------------------------------------
+# Supporting resources
+# ---------------------------------------------------------------------------
+
+mkg:Assertion a owl:Class ; rdfs:subClassOf mkg:SupportingResource ; rdfs:label "Assertion"@en ;
+    skos:definition "A qualified, reviewable empirical claim: subject, predicate, object, conditions, evidence, provenance and review status."@en .
+mkg:Evidence a owl:Class ; rdfs:subClassOf mkg:SupportingResource ; rdfs:label "Evidence"@en ;
+    skos:definition "A pointer from an assertion to a located passage in a source, with a stance (supports or contradicts)."@en .
+mkg:ApplicabilityCondition a owl:Class ; rdfs:subClassOf mkg:SupportingResource ; rdfs:label "Applicability condition"@en ;
+    skos:definition "A reusable, named condition under which a claim or entity applies or is contraindicated."@en .
+mkg:Distinction a owl:Class ; rdfs:subClassOf mkg:SupportingResource ; rdfs:label "Distinction"@en ;
+    skos:definition "A record that two commonly confused entities differ, with the criterion that tells them apart."@en .
+mkg:EngineeringDomain a owl:Class ; rdfs:subClassOf mkg:SupportingResource, skos:Concept ; rdfs:label "Engineering domain"@en .
+mkg:LifecycleStage a owl:Class ; rdfs:subClassOf mkg:SupportingResource, skos:Concept ; rdfs:label "Lifecycle stage"@en .
+mkg:Hypothesis a owl:Class ; rdfs:subClassOf mkg:SupportingResource ; rdfs:label "Hypothesis"@en .
+mkg:Prediction a owl:Class ; rdfs:subClassOf mkg:SupportingResource ; rdfs:label "Prediction"@en .
+mkg:Experiment a owl:Class ; rdfs:subClassOf mkg:SupportingResource, prov:Activity ; rdfs:label "Experiment"@en .
+mkg:TestCase a owl:Class ; rdfs:subClassOf mkg:SupportingResource ; rdfs:label "Test case"@en .
+mkg:Implementation a owl:Class ; rdfs:subClassOf mkg:SupportingResource ; rdfs:label "Implementation"@en .
+
+mkg:Source a owl:Class ; rdfs:subClassOf mkg:SupportingResource, prov:Entity ; rdfs:label "Source"@en ;
+    skos:definition "A citable document. Status 'lead' until the learner has located and read it."@en .
+mkg:ResearchPaper a owl:Class ; rdfs:subClassOf mkg:Source ; rdfs:label "Research paper"@en .
+mkg:Book a owl:Class ; rdfs:subClassOf mkg:Source ; rdfs:label "Book"@en .
+mkg:SpecificationDocument a owl:Class ; rdfs:subClassOf mkg:Source ; rdfs:label "Specification document"@en .
+mkg:Documentation a owl:Class ; rdfs:subClassOf mkg:Source ; rdfs:label "Documentation"@en .
+
+# ---------------------------------------------------------------------------
+# Annotation-like datatype properties of the entity contract
+# ---------------------------------------------------------------------------
+
+mkg:id a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:range xsd:string ; rdfs:label "stable id"@en .
+mkg:version a owl:DatatypeProperty ; rdfs:range xsd:integer .
+mkg:reviewStatus a owl:DatatypeProperty ; rdfs:comment "proposed | approved | rejected | needs-revision"@en .
+mkg:reviewedBy a owl:DatatypeProperty .
+mkg:reviewDate a owl:DatatypeProperty ; rdfs:range xsd:date .
+mkg:reviewNotes a owl:DatatypeProperty .
+mkg:draftedBy a owl:DatatypeProperty .
+mkg:evidenceStatus a owl:DatatypeProperty ; rdfs:comment "unsupported | proposed | source-cited | reviewed | replicated | contested"@en .
+mkg:implementationMaturity a owl:DatatypeProperty ; rdfs:comment "discovered | documented | implemented | tested | benchmarked | production-validated"@en .
+mkg:learningStatus a owl:DatatypeProperty ; rdfs:comment "read | classified | explained | asserted | predicted | verified (set by the learner only)"@en .
+mkg:learningNotes a owl:DatatypeProperty .
+mkg:classificationRationale a owl:DatatypeProperty .
+
+mkg:context a owl:DatatypeProperty .
+mkg:forces a owl:DatatypeProperty .
+mkg:whenNotToUse a owl:DatatypeProperty .
+mkg:failureModes a owl:DatatypeProperty .
+mkg:workedExample a owl:DatatypeProperty .
+mkg:counterExample a owl:DatatypeProperty .
+mkg:misconceptions a owl:DatatypeProperty .
+mkg:selfTestQuestion a owl:DatatypeProperty .
+
+mkg:statement a owl:DatatypeProperty .
+mkg:rationale a owl:DatatypeProperty .
+mkg:tensions a owl:DatatypeProperty .
+mkg:problem a owl:DatatypeProperty .
+mkg:solution a owl:DatatypeProperty .
+mkg:resultingContext a owl:DatatypeProperty .
+mkg:consequences a owl:DatatypeProperty .
+mkg:tradeoffs a owl:DatatypeProperty .
+mkg:knownUses a owl:DatatypeProperty .
+mkg:apparentBenefit a owl:DatatypeProperty .
+mkg:refactoredSolution a owl:DatatypeProperty .
+mkg:symptoms a owl:DatatypeProperty .
+mkg:causes a owl:DatatypeProperty .
+mkg:unit a owl:DatatypeProperty .
+mkg:direction a owl:DatatypeProperty ; rdfs:comment "higher-is-better | lower-is-better"@en .
+mkg:calculation a owl:DatatypeProperty .
+mkg:pitfalls a owl:DatatypeProperty .
+mkg:fixture a owl:DatatypeProperty .
+mkg:oracle a owl:DatatypeProperty .
+mkg:checks a owl:DatatypeProperty .
+mkg:cannotDetect a owl:DatatypeProperty .
+mkg:inputs a owl:DatatypeProperty .
+mkg:outputs a owl:DatatypeProperty .
+mkg:parameters a owl:DatatypeProperty .
+mkg:publisher a owl:DatatypeProperty .
+mkg:specVersion a owl:DatatypeProperty .
+mkg:typicalComponents a owl:DatatypeProperty .
+
+mkg:sourceStatus a owl:DatatypeProperty ; rdfs:comment "lead | verified"@en .
+mkg:sourceLocator a owl:DatatypeProperty .
+mkg:venue a owl:DatatypeProperty .
+mkg:verifiedBy a owl:DatatypeProperty .
+mkg:verifiedDate a owl:DatatypeProperty ; rdfs:range xsd:date .
+mkg:stance a owl:DatatypeProperty ; rdfs:comment "supports | contradicts"@en .
+mkg:criterion a owl:DatatypeProperty .
+mkg:confidence a owl:DatatypeProperty .

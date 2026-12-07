@@ -1,0 +1,148 @@
+# Phase 3 seed: principles (agent drafts, review: proposed).
+cards:
+  - id: ground-before-generate
+    type: Principle
+    label: Ground before generate
+    aliases: [Retrieve then generate, Evidence first]
+    definition: >
+      Before a model produces a factual answer, supply it with the specific, attributable evidence the answer must
+      rest on, and make the answer traceable to that evidence.
+    classification_rationale: >
+      Normative guidance ("prefer evidence-conditioned generation over parametric recall") that motivates
+      architectures (RAG, GraphRAG) and patterns (context provenance) without prescribing one.
+    domains: [rag, llm, context]
+    lifecycle: [design]
+    sources: [lewis-2020-rag, rashkin-2021-attribution]
+    statement: Generate factual claims only from evidence placed in context, and keep each claim traceable to it.
+    rationale: >
+      Parametric knowledge is stale, unattributable and cannot be access-controlled; supplied evidence can be
+      updated, cited, audited and filtered per user.
+    tensions:
+      - Measure before optimizing - grounding adds retrieval cost that must be justified by measured groundedness gains.
+      - Creative or exploratory tasks where no evidence base exists.
+    context: Question answering, assistants and agents whose outputs are taken as statements of fact.
+    forces:
+      - Users want fluent, complete answers; evidence is partial and fragmented.
+      - Retrieval adds latency and failure modes of its own.
+      - Grounding only helps if the model actually uses the evidence it is given.
+    when_not_to_use:
+      - Purely generative tasks (brainstorming, style transfer) where factual attribution is not expected.
+    failure_modes:
+      - Retrieved evidence is irrelevant or stale, and the model grounds faithfully on the wrong thing.
+      - The answer cites a passage that does not support it (citation without attribution).
+    worked_example: >
+      A policy assistant answers "how many leave days carry over?" by quoting the current HR policy paragraph and
+      linking to it, instead of relying on what the model learned during pre-training.
+    counter_example: >
+      Asking a model about last quarter's revenue with no data in context and trusting the confident number it produces.
+    misconceptions:
+      - Grounding eliminates hallucination.
+      - Adding citations is the same as being grounded.
+    self_test_question: >
+      Name two ways an answer can be fully grounded in its context and still be wrong.
+    distinguished_from:
+      - entity: rag
+        criterion: Ground before generate is the principle; RAG is one architecture that realizes it (GraphRAG and tool-based lookup are others).
+    relations:
+      motivates: [rag, graphrag, context-provenance]
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: least-privilege
+    type: Principle
+    label: Least privilege
+    aliases: [Principle of least privilege, Least authority, Need to know]
+    definition: >
+      Every component, user and agent should operate with the minimum access rights and data needed to perform its
+      task, for no longer than needed.
+    classification_rationale: >
+      Classic security design principle; technology-agnostic and normative. It motivates permission-aware retrieval
+      and scoped tool access but is not itself implementable.
+    domains: [governance]
+    lifecycle: [design, operate]
+    sources: [saltzer-schroeder-1975]
+    statement: Grant each actor only the access its current task requires.
+    rationale: >
+      Limits the blast radius of mistakes, prompt injection and compromised components; an assistant cannot leak what
+      it was never allowed to read.
+    tensions:
+      - Usability and answer completeness - narrower access means more "I can't see that" answers.
+      - Bounded autonomy - fine-grained grants add friction to multi-step agent tasks.
+    context: Retrieval over access-controlled content and agents that call tools with side effects.
+    forces:
+      - Broad service accounts are simpler to build and debug.
+      - Users expect the assistant to know everything they know.
+      - Permissions change over time and must be re-evaluated, not cached forever.
+    when_not_to_use:
+      - Public, non-sensitive corpora where every user may see everything (the principle holds trivially).
+    failure_modes:
+      - The retrieval service uses one privileged identity for all users.
+      - Permissions are checked at index time and never refreshed.
+    worked_example: >
+      An HR assistant queries the index with the requesting employee's group claims so salary documents never enter
+      the context for unauthorized users.
+    counter_example: >
+      An agent is given an admin API key "to avoid permission errors" during a demo, and the key stays in production.
+    misconceptions:
+      - Filtering the model's answer is equivalent to restricting what it can read.
+    self_test_question: >
+      Why is post-generation filtering of an answer a weaker control than filtering retrieval results?
+    distinguished_from:
+      - entity: permission-aware-retrieval
+        criterion: Least privilege is the general security principle; permission-aware retrieval applies it to what enters a model's context.
+    relations:
+      motivates: [permission-aware-retrieval, tool-routing]
+    evidence_status: source-cited
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}
+
+  - id: bounded-autonomy
+    type: Principle
+    label: Bounded autonomy
+    aliases: [Bounded agency, Autonomy with guardrails]
+    definition: >
+      An automated agent may act without human approval only within explicit, enforced limits on steps, time, cost,
+      scope of actions and reversibility, and must stop or escalate when a limit is reached.
+    classification_rationale: >
+      Normative guidance for agent design; motivates patterns such as plan-and-execute and tool routing with budgets.
+      No canonical source identified yet (marked source needed in spec §5).
+    domains: [agents, governance]
+    lifecycle: [design, operate]
+    statement: Give agents explicit, enforced budgets and action scopes, and escalate rather than exceed them.
+    rationale: >
+      Agents compound errors across steps; explicit limits turn unbounded failures (loops, runaway cost,
+      irreversible actions) into bounded, observable ones.
+    tensions:
+      - Task completion - tight budgets abort tasks that would have succeeded.
+      - Least privilege - both restrict agents but along different axes (what they may touch vs how far they may go).
+    context: LLM agents that plan and execute multi-step tasks with tools.
+    forces:
+      - More autonomy reduces human effort and latency.
+      - Every additional step adds error probability and cost.
+      - Some actions are irreversible (payments, deletions, emails).
+    when_not_to_use:
+      - Single-step, read-only assistants where the bound is trivially one call.
+    failure_modes:
+      - Limits exist in the prompt but are not enforced by the runtime.
+      - Budget exhaustion is reported as success with partial results.
+    worked_example: >
+      A research agent has max 8 tool calls, a 60-second timeout and read-only tools; on hitting a limit it returns
+      partial findings flagged as incomplete.
+    counter_example: >
+      An agent retries a failing API in a loop until the monthly budget is spent.
+    misconceptions:
+      - Telling the model to be careful in the system prompt is a bound.
+    self_test_question: >
+      Which three limits would you enforce in code (not in the prompt) for an agent that can send emails?
+    relations:
+      motivates: [plan-and-execute, tool-routing]
+    evidence_status: unsupported
+    implementation_maturity: documented
+    drafted_by: agent
+    created: 2026-11-30
+    review: {status: proposed}

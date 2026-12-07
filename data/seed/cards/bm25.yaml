@@ -1,0 +1,48 @@
+id: bm25
+type: Algorithm
+label: BM25
+aliases: [Okapi BM25, Best Matching 25]
+definition: >
+  A probabilistic term-weighting ranking function that scores a document by summing, over query terms, an IDF weight
+  times a saturating function of term frequency normalized by document length.
+classification_rationale: >
+  Precisely specified procedure with defined inputs (query terms, inverted index statistics), outputs (scores)
+  and parameters (k1, b); it implements lexical search.
+domains: [search, retrieval]
+lifecycle: [implement, optimize]
+sources: [robertson-zaragoza-2009]
+prerequisites: [lexical-search]
+inputs: Tokenized query; per-document term frequencies; document lengths; corpus document frequencies.
+outputs: A real-valued relevance score per document; documents are ranked by descending score.
+parameters:
+  - "k1 (term-frequency saturation; commonly 1.2-2.0)"
+  - "b (length normalization strength, 0-1; commonly 0.75)"
+context: First-stage retrieval, hybrid-search lexical component, and the default baseline for any retrieval experiment.
+forces:
+  - Term frequency should increase relevance, but with diminishing returns (saturation via k1).
+  - Long documents contain more terms by chance; normalization (b) corrects this but can penalize genuinely comprehensive documents.
+  - Defaults work well broadly; tuning k1 and b per corpus helps but risks overfitting a small query set.
+when_not_to_use:
+  - Cross-lingual retrieval or queries dominated by paraphrase.
+failure_modes:
+  - Different tokenization or stopword lists between implementations produce different scores for the "same" BM25.
+  - Very short documents (titles) make length normalization noisy.
+worked_example: >
+  The slice experiment implements BM25 in src/aimkg/retrieval/bm25.py (k1=1.2, b=0.75, Lucene-style IDF) as the baseline every other method is compared against.
+counter_example: >
+  Reporting a new retriever as "better than BM25" while using an untuned BM25 with a broken tokenizer.
+misconceptions:
+  - BM25 is a single fixed formula - several IDF variants and parameter defaults exist across libraries.
+  - BM25 ignores document length.
+self_test_question: >
+  What happens to a document's score as the query term's frequency in it grows from 1 to 100, and which parameter controls that?
+distinguished_from:
+  - entity: lexical-search
+    criterion: BM25 is one specific scoring algorithm; lexical search is the broader technique of term-based retrieval that BM25, TF-IDF and boolean retrieval all implement.
+relations:
+  implements: [lexical-search]
+evidence_status: source-cited
+implementation_maturity: tested
+drafted_by: agent
+created: 2026-11-30
+review: {status: proposed}

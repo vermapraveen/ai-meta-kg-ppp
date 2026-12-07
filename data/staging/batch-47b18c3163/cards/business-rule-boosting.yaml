@@ -1,0 +1,78 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: business-rule-boosting
+type: Technique
+label: Business rule boosting
+aliases:
+  - Policy-based score boosting
+  - Rule-driven relevance boosting
+definition: A technique that adjusts the relevance scores of retrieved documents by applying domain‑specific business rules or policy constraints, promoting items that satisfy those rules and demoting those that violate them.
+classification_rationale: The concept describes an operational method applied during ranking, fitting the Technique meta‑class. It is not a policy itself (which would be a governance artifact) but the mechanism that enforces policy in the scoring function.
+domains:
+  - search
+  - retrieval
+  - query-and-ranking
+  - governance
+  - quality
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used in the ranking stage of a search or retrieval pipeline to align results with corporate policies, compliance requirements, or commercial priorities.
+forces:
+  - Need for user‑oriented relevance versus need to enforce compliance or business objectives
+  - Desire for simple scoring models versus complexity of evaluating rule logic at query time
+when_not_to_use:
+  - When strict latency budgets leave no room for extra rule evaluation
+  - When the corpus changes rapidly and rules become quickly outdated
+  - When query intent is ambiguous and business rules depend on precise intent classification
+failure_modes:
+  - Over‑boosting low‑quality documents that merely satisfy a rule
+  - Introducing hidden bias that favors certain products or content types
+  - Significant latency increase leading to time‑outs or degraded user experience
+worked_example: In an e‑commerce catalog, items tagged with the attribute *eco‑friendly* are boosted by a factor of 1.5 in the final score. A user searching for "reusable water bottle" sees eco‑friendly products near the top, while non‑eco items remain lower despite similar textual relevance.
+counter_example: A financial news portal applies a rule that always boosts articles from partner firms. Users searching for "market outlook" receive partner content first, even when independent analysis is more pertinent, resulting in poor relevance and user trust erosion.
+misconceptions:
+  - Business rule boosting automatically improves relevance for all queries
+  - Rules can replace learning‑to‑rank models entirely
+  - Business rules are static and never need review
+self_test_question: How would you combine business rule boosting with a learning‑to‑rank model to prioritize verified news sources while avoiding excessive latency?
+relations:
+  applicable_when:
+    - access-controlled-content
+    - shared-business-vocabulary-absent
+  contraindicated_when:
+    - strict-latency-budget
+    - frequently-changing-corpus
+  depends_on:
+    - metadata-filtered-retrieval
+    - separation-of-policy-and-mechanism
+  complements:
+    - learning-to-rank
+  conflicts_with:
+    - ambiguous-business-terminology
+  measures:
+    - relevance
+  alternative_to:
+    - learning-to-rank
+prerequisites:
+  - metadata-filtered-retrieval
+  - separation-of-policy-and-mechanism
+  - intent-classification-for-query-and-ranking
+distinguished_from:
+  - entity: learning-to-rank
+    criterion: Business rule boosting relies on explicit policy logic rather than data‑driven model weights, making it deterministic and easier to audit, whereas learning‑to‑rank learns weights from relevance judgments.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::business rule boosting'

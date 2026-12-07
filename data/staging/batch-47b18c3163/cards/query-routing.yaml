@@ -1,0 +1,78 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: query-routing
+type: Technique
+label: Query routing
+aliases:
+  - Query engine selection
+  - Retrieval path routing
+definition: A technique that examines a user query’s attributes—such as domain, intent, latency tolerance, or security level—and forwards it to the most appropriate retrieval or inference engine to satisfy those constraints.
+classification_rationale: The concept describes a repeatable method applied during query processing, matching the definition of a Technique. It is not a policy (no prescriptive rule) nor a metric, and its primary focus is operational rather than architectural, distinguishing it from broader strategies like Retrieval Architecture.
+domains:
+  - search
+  - retrieval
+  - query-and-ranking
+  - performance
+  - integration
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used in systems that expose multiple back‑ends (e.g., lexical BM25, dense vector search, external APIs) and must choose among them at request time.
+forces:
+  - Strict latency budget vs depth of relevance
+  - Cost efficiency vs coverage of specialized knowledge bases
+when_not_to_use:
+  - When the system has only one reliable engine, adding routing adds unnecessary complexity.
+  - When query intent cannot be reliably classified, routing decisions become noisy.
+failure_modes:
+  - Routing to a low‑quality engine reduces relevance and user satisfaction.
+  - Incorrect routing may expose restricted data to unauthorized engines.
+  - Latency spikes when the chosen engine is overloaded.
+worked_example: A user asks "What is the real‑time price of AAPL?" The system classifies the intent as 'financial‑ticker‑lookup' and routes the query to a low‑latency market‑data API instead of the generic document retriever, returning an up‑to‑the‑second price.
+counter_example: Routing based solely on query length sends the complex question "Explain quantum error correction in detail" to a simple keyword search engine, resulting in a set of irrelevant short snippets.
+misconceptions:
+  - Routing is the same as query expansion; it actually selects the backend, not modifies the query.
+  - If latency is important, routing should always pick the fastest engine, ignoring relevance.
+  - Routing replaces the need for a good intent classifier.
+self_test_question: How does query routing differ from query disambiguation, and why might you still need both in a multi‑engine retrieval system?
+relations:
+  depends_on:
+    - intent-classification-for-query-and-ranking
+    - query-disambiguation
+  complements:
+    - hybrid-search
+  conflicts_with:
+    - naive-rag
+  alternative_to:
+    - semantic-query-planning
+  applicable_when:
+    - in-domain-training-data
+    - strict-latency-budget
+    - frequently-changing-corpus
+  contraindicated_when:
+    - vocabulary-mismatch
+    - out-of-domain-zero-shot
+prerequisites:
+  - intent-classification-for-query-and-ranking
+  - query-disambiguation
+  - hybrid-search
+distinguished_from:
+  - entity: tool-routing
+    criterion: Query routing decides which retrieval or inference engine processes the user's request, whereas tool routing selects an external tool or service to invoke after retrieval, addressing different layers of the pipeline.
+  - entity: intent-classification-for-query-and-ranking
+    criterion: Intent classification assigns a label to the query, while routing uses that label (and other signals) to choose the execution path; the former does not dictate which backend is used.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Query and ranking::routing'

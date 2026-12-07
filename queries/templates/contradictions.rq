@@ -1,0 +1,12 @@
+# Pairs of assertions with the same subject and object but opposite effects (mayImprove vs mayDegrade).
+# "same-conditions" pairs are potential contradictions; "different-conditions" pairs are a trade-off map, not a conflict.
+SELECT ?a1id ?a2id ?subject ?object ?kind
+WHERE {
+  ?a1 mkg:assertionPredicate mkg:mayImprove ; mkg:assertionSubject ?s ; mkg:assertionObject ?o ; mkg:id ?a1id .
+  ?a2 mkg:assertionPredicate mkg:mayDegrade ; mkg:assertionSubject ?s ; mkg:assertionObject ?o ; mkg:id ?a2id .
+  ?s mkg:id ?subject . ?o mkg:id ?object .
+  BIND(IF(NOT EXISTS { ?a1 mkg:condition ?c1 . FILTER NOT EXISTS { ?a2 mkg:condition ?c1 } } &&
+          NOT EXISTS { ?a2 mkg:condition ?c2 . FILTER NOT EXISTS { ?a1 mkg:condition ?c2 } },
+          "same-conditions", "different-conditions") AS ?kind)
+}
+ORDER BY ?kind ?subject

@@ -1,0 +1,72 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: metadata-filtered-retrieval
+type: Technique
+label: Metadata‑Filtered Retrieval
+aliases:
+  - metadata filtering
+  - metadata‑based retrieval
+definition: A retrieval technique that first applies Boolean or range constraints on document metadata (e.g., author, creation date, department, confidentiality level) before executing the primary search, thereby narrowing the result set to items that satisfy the specified metadata criteria.
+classification_rationale: The primary purpose of this entity is to describe a concrete method applied during the retrieval phase; it does not prescribe policy or evaluation, making the Technique meta‑class the most fitting. An alternative could be a Governance pattern if the focus were on compliance, but the emphasis here is on the algorithmic step.
+domains:
+  - search
+  - retrieval
+  - query-and-ranking
+  - data-and-knowledge
+  - semantic-technologies
+  - governance
+  - performance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Used when a corpus is enriched with structured attributes—such as legal contracts tagged by jurisdiction, research papers annotated with study type, or internal tickets labeled by priority—and the user query can be expressed partly in terms of those attributes.
+forces:
+  - Precision vs. latency – applying metadata filters improves precision but adds an extra lookup step that can increase response time.
+  - Relevance vs. privacy – exposing metadata may aid relevance but can conflict with privacy or security constraints.
+when_not_to_use:
+  - The corpus lacks reliable or up‑to‑date metadata.
+  - Strict latency budgets where any additional filter step is unacceptable.
+  - Queries that require deep semantic matching on content rather than on attributes.
+failure_modes:
+  - Stale or incorrect metadata causing relevant documents to be excluded.
+  - Over‑filtering that yields zero results despite matching content.
+  - Metadata leakage leading to unintended exposure of sensitive attributes.
+worked_example: 'A user asks for "All GDPR‑compliant data‑processing agreements from the EU created after 2021". The system first filters the document index on metadata fields {region: EU, policy: GDPR, type: agreement, date > 2021} and then runs a semantic search on the remaining subset to rank the most relevant contracts.'
+counter_example: A researcher searches for "novel approaches to quantum error correction". Applying metadata filters (e.g., limiting to papers from 2020) would discard recent breakthrough papers published in 2022, reducing recall; a pure semantic search is more appropriate.
+misconceptions:
+  - Metadata filters guarantee that every returned document is relevant to the user's intent.
+  - All documents in a well‑curated repository have accurate and complete metadata.
+self_test_question: In a corporate knowledge base where each document is tagged with department and confidentiality level, would you choose metadata‑filtered retrieval over dense retrieval for a query that specifies a department? Explain why.
+relations:
+  requires:
+    - semantic-search
+  alternative_to:
+    - semantic-search
+  conflicts_with:
+    - latency
+  complements:
+    - security
+  validated_by:
+    - context-ablation-testing
+prerequisites:
+  - semantic-search
+distinguished_from:
+  - entity: semantic-search
+    criterion: Metadata‑Filtered Retrieval narrows the candidate set using structured attributes before any content‑based ranking, whereas semantic search relies solely on vector similarity of the full text without pre‑filtering.
+  - entity: lexical-search
+    criterion: Lexical search matches exact token patterns in the document body, while metadata filtering applies constraints on separate, non‑textual fields such as timestamps or authorship.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::metadata-filtered'
+    - 'pruned references: motivates -> privacy'

@@ -1,0 +1,63 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: security
+type: QualityAttribute
+label: Security
+aliases:
+  - System security
+  - AI security
+definition: Measures that protect AI systems from unauthorized access, tampering, and malicious exploitation throughout the model lifecycle.
+classification_rationale: Security is a non‑functional attribute that describes how well a system defends against threats, distinguishing it from performance‑oriented attributes like latency or scalability. A borderline alternative could be Privacy, which focuses on data‑subject rights rather than system‑wide threat mitigation.
+domains:
+  - governance
+  - observability
+  - integration
+  - performance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Security considerations apply to any AI‑enabled retrieval or generation pipeline that handles sensitive or proprietary information, especially when the service is exposed across network boundaries or shared among multiple users.
+forces:
+  - Risk of data breach vs. system performance overhead
+  - Regulatory compliance vs. development speed and cost
+when_not_to_use:
+  - In ultra‑low‑latency prototypes where security checks would violate strict latency budgets
+  - When the entire system runs in an isolated, air‑gapped environment with no external exposure
+failure_modes:
+  - Unauthorized read or write of model parameters or retrieved documents
+  - Privilege escalation allowing a user to bypass retrieval filters
+  - Silent tampering of prompts leading to malicious output
+worked_example: A corporate RAG service encrypts vectors at rest, enforces role‑based access control on each query, and runs all retrieval calls inside a sandbox that denies network egress, thereby preventing an attacker from extracting confidential reports.
+counter_example: Disabling role checks to reduce latency, allowing any authenticated user to issue unrestricted queries, which leads to leakage of confidential legal briefs from the vector store.
+misconceptions:
+  - Security is only about encrypting data at rest.
+  - Adding more security mechanisms always improves overall system quality.
+self_test_question: Which combination of controls best mitigates unauthorized retrieval of sensitive documents in a multi‑tenant RAG system?
+relations:
+  conflicts_with:
+    - latency
+  depends_on:
+    - privacy
+    - reliability
+  implements:
+    - defense-in-depth
+  requires:
+    - least-privilege
+prerequisites:
+  - reliability
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::security'
+    - 'pruned references: addresses -> defense-in-depth, addresses -> fail-closed, addresses -> least-privilege'
+    - dropped prerequisite privacy (would create a cycle)

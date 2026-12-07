@@ -1,0 +1,304 @@
+PREFIX mkg: <https://ai-mkg.example.org/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+<https://ai-mkg.example.org/id/agent/agent>
+    a prov:SoftwareAgent ;
+    rdfs:label "agent" ;
+.
+
+<https://ai-mkg.example.org/id/condition/access-controlled-content>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Different users may see different subsets of the corpus (ACLs, tenants, classifications)." ;
+    skos:prefLabel "Access-controlled content" ;
+    mkg:id "access-controlled-content" ;
+.
+
+<https://ai-mkg.example.org/id/condition/autonomous-multi-step-tasks>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "The system decides and executes several dependent steps without a human approving each one." ;
+    skos:prefLabel "Autonomous multi-step tasks" ;
+    mkg:id "autonomous-multi-step-tasks" ;
+.
+
+<https://ai-mkg.example.org/id/condition/citations-required>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Users or regulators require each answer to point at the source passages that support it." ;
+    skos:prefLabel "Answers must cite sources" ;
+    mkg:id "citations-required" ;
+.
+
+<https://ai-mkg.example.org/id/condition/cpu-only-inference>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Neural encoders and rerankers run without GPU acceleration." ;
+    skos:prefLabel "CPU-only inference" ;
+    mkg:id "cpu-only-inference" ;
+.
+
+<https://ai-mkg.example.org/id/condition/frequently-changing-corpus>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Source documents are added, edited or deleted faster than indexes or caches are rebuilt." ;
+    skos:prefLabel "Corpus changes frequently" ;
+    mkg:id "frequently-changing-corpus" ;
+.
+
+<https://ai-mkg.example.org/id/condition/global-sensemaking-questions>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Questions about themes across a whole corpus rather than facts in a few passages." ;
+    skos:prefLabel "Global sense-making questions" ;
+    mkg:id "global-sensemaking-questions" ;
+.
+
+<https://ai-mkg.example.org/id/condition/in-domain-training-data>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "The dense encoder was trained or fine-tuned on queries and documents from the target domain." ;
+    skos:prefLabel "Retriever trained on in-domain data" ;
+    mkg:id "in-domain-training-data" ;
+.
+
+<https://ai-mkg.example.org/id/condition/long-context-window>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "The model accepts far more tokens than the relevant evidence requires." ;
+    skos:prefLabel "Long context window available" ;
+    mkg:id "long-context-window" ;
+.
+
+<https://ai-mkg.example.org/id/condition/out-of-domain-zero-shot>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "The encoder is applied to a domain it was not trained on, without fine-tuning." ;
+    skos:prefLabel "Retriever used zero-shot out of domain" ;
+    mkg:id "out-of-domain-zero-shot" ;
+.
+
+<https://ai-mkg.example.org/id/condition/rare-identifier-queries>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Queries include product codes, error codes, names or other rare tokens that embeddings represent poorly." ;
+    skos:prefLabel "Queries contain rare identifiers" ;
+    mkg:id "rare-identifier-queries" ;
+.
+
+<https://ai-mkg.example.org/id/condition/repeated-similar-queries>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "A significant share of traffic consists of the same or paraphrased questions." ;
+    skos:prefLabel "Many repeated or near-duplicate queries" ;
+    mkg:id "repeated-similar-queries" ;
+.
+
+<https://ai-mkg.example.org/id/condition/rerank-depth-exceeds-k>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "The reranker reorders a candidate pool larger than K (e.g. top-100 reranked, Recall@10 measured)." ;
+    skos:prefLabel "Rerank depth exceeds the evaluation cutoff" ;
+    mkg:id "rerank-depth-exceeds-k" ;
+.
+
+<https://ai-mkg.example.org/id/condition/shared-business-vocabulary-absent>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Teams use the same terms with different meanings, or different terms for the same metric." ;
+    skos:prefLabel "No shared business vocabulary" ;
+    mkg:id "shared-business-vocabulary-absent" ;
+.
+
+<https://ai-mkg.example.org/id/condition/strict-latency-budget>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "An end-to-end latency ceiling (e.g. p95 under one second) is a hard requirement." ;
+    skos:prefLabel "Strict latency budget" ;
+    mkg:id "strict-latency-budget" ;
+.
+
+<https://ai-mkg.example.org/id/condition/vocabulary-mismatch>
+    a mkg:ApplicabilityCondition ;
+    skos:definition "Users describe the need in different words than the documents use (paraphrase, synonyms, lay vs expert terms)." ;
+    skos:prefLabel "Vocabulary mismatch between queries and documents" ;
+    mkg:id "vocabulary-mismatch" ;
+.
+
+<https://ai-mkg.example.org/id/domain/agents>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Agents" ;
+    mkg:id "agents" ;
+.
+
+<https://ai-mkg.example.org/id/domain/applications>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Applications" ;
+    mkg:id "applications" ;
+.
+
+<https://ai-mkg.example.org/id/domain/context>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Context engineering" ;
+    mkg:id "context" ;
+.
+
+<https://ai-mkg.example.org/id/domain/data-and-knowledge>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Data and knowledge" ;
+    mkg:id "data-and-knowledge" ;
+.
+
+<https://ai-mkg.example.org/id/domain/foundations>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Scientific foundations" ;
+    mkg:id "foundations" ;
+.
+
+<https://ai-mkg.example.org/id/domain/governance>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Governance and security" ;
+    mkg:id "governance" ;
+.
+
+<https://ai-mkg.example.org/id/domain/integration>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Integration and tools" ;
+    mkg:id "integration" ;
+.
+
+<https://ai-mkg.example.org/id/domain/llm>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "LLM engineering" ;
+    mkg:id "llm" ;
+.
+
+<https://ai-mkg.example.org/id/domain/observability>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Observability and lifecycle" ;
+    mkg:id "observability" ;
+.
+
+<https://ai-mkg.example.org/id/domain/performance>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Performance" ;
+    mkg:id "performance" ;
+.
+
+<https://ai-mkg.example.org/id/domain/quality>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Quality attributes" ;
+    mkg:id "quality" ;
+.
+
+<https://ai-mkg.example.org/id/domain/query-and-ranking>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Query understanding and ranking" ;
+    mkg:id "query-and-ranking" ;
+.
+
+<https://ai-mkg.example.org/id/domain/rag>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Retrieval-augmented generation" ;
+    mkg:id "rag" ;
+.
+
+<https://ai-mkg.example.org/id/domain/research>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Research method" ;
+    mkg:id "research" ;
+.
+
+<https://ai-mkg.example.org/id/domain/retrieval>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Retrieval" ;
+    mkg:id "retrieval" ;
+.
+
+<https://ai-mkg.example.org/id/domain/search>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Search" ;
+    mkg:id "search" ;
+.
+
+<https://ai-mkg.example.org/id/domain/semantic-technologies>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Semantic technologies" ;
+    mkg:id "semantic-technologies" ;
+.
+
+<https://ai-mkg.example.org/id/domain/testing>
+    a mkg:EngineeringDomain ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/domains> ;
+    skos:prefLabel "Testing and evaluation" ;
+    mkg:id "testing" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/deploy>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Deploy" ;
+    mkg:id "deploy" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/design>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Design" ;
+    mkg:id "design" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/discover>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Discover" ;
+    mkg:id "discover" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/implement>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Implement" ;
+    mkg:id "implement" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/operate>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Operate" ;
+    mkg:id "operate" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/optimize>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Optimize" ;
+    mkg:id "optimize" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/research>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Research" ;
+    mkg:id "research" ;
+.
+
+<https://ai-mkg.example.org/id/lifecycle/validate>
+    a mkg:LifecycleStage ;
+    skos:inScheme <https://ai-mkg.example.org/id/scheme/lifecycle> ;
+    skos:prefLabel "Validate" ;
+    mkg:id "validate" ;
+.
+
+<https://ai-mkg.example.org/id/scheme/lifecycle>
+    a skos:ConceptScheme ;
+.
+
+<https://ai-mkg.example.org/id/scheme/domains>
+    a skos:ConceptScheme ;
+.

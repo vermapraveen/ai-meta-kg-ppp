@@ -1,0 +1,3 @@
+# ID redirects (Phase 8 merges). Old ids stay resolvable forever; references are rewritten at compile time.
+# old-id: {replaced_by: new-id, reason: "...", by: <learner>, date: YYYY-MM-DD}
+redirects: {}

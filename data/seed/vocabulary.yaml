@@ -1,0 +1,29 @@
+# Controlled vocabularies (SKOS concept schemes). Domains follow spec §6 headings; lifecycle follows spec §3.
+domains:
+  - {id: foundations, label: Scientific foundations}
+  - {id: quality, label: Quality attributes}
+  - {id: search, label: Search}
+  - {id: retrieval, label: Retrieval}
+  - {id: query-and-ranking, label: Query understanding and ranking}
+  - {id: rag, label: Retrieval-augmented generation}
+  - {id: data-and-knowledge, label: Data and knowledge}
+  - {id: semantic-technologies, label: Semantic technologies}
+  - {id: context, label: Context engineering}
+  - {id: llm, label: LLM engineering}
+  - {id: agents, label: Agents}
+  - {id: integration, label: Integration and tools}
+  - {id: applications, label: Applications}
+  - {id: performance, label: Performance}
+  - {id: governance, label: Governance and security}
+  - {id: observability, label: Observability and lifecycle}
+  - {id: testing, label: Testing and evaluation}
+  - {id: research, label: Research method}
+lifecycle:
+  - {id: discover, label: Discover}
+  - {id: design, label: Design}
+  - {id: implement, label: Implement}
+  - {id: validate, label: Validate}
+  - {id: deploy, label: Deploy}
+  - {id: operate, label: Operate}
+  - {id: optimize, label: Optimize}
+  - {id: research, label: Research}

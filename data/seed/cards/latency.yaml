@@ -1,0 +1,40 @@
+id: latency
+type: QualityAttribute
+label: Latency
+aliases: [Response time]
+definition: >
+  The elapsed time between a request entering a system (or stage) and the corresponding response becoming
+  available, observed as a distribution over requests rather than a single value.
+classification_rationale: >
+  A property a system has to a greater or lesser degree; operationalized by percentile metrics such as p95 latency.
+domains: [quality, performance]
+lifecycle: [design, operate, optimize]
+sources: [iso-iec-25010]
+context: Interactive AI systems (search, chat, copilots) and any pipeline stage with a time budget.
+forces:
+  - Better ranking and grounding usually add model calls and therefore time.
+  - Users perceive the slowest responses more than the average ones.
+  - Parallelism reduces latency but increases cost and complexity.
+when_not_to_use:
+  - Offline batch jobs where throughput or total cost is the real constraint.
+failure_modes:
+  - Optimizing the mean while the tail grows.
+  - Measuring a warm cache in development and a cold cache in production.
+  - Excluding queueing and network time from the measurement.
+worked_example: >
+  In the slice experiment, per-query retrieval latency is recorded for each method; indexing time is reported separately.
+counter_example: >
+  Reporting "average response 300 ms" for a chatbot where one request in twenty takes eight seconds.
+misconceptions:
+  - Latency is a single number.
+  - Adding a fast component cannot increase end-to-end latency (it can, via fan-out and tail amplification).
+self_test_question: >
+  A request fans out to 10 services, each with a 1% chance of being slow. Roughly what share of requests is slow, and which metric shows it?
+distinguished_from:
+  - entity: accuracy
+    criterion: Latency is how long an answer takes; accuracy is whether it is right - they are frequently traded against each other.
+evidence_status: proposed
+implementation_maturity: documented
+drafted_by: agent
+created: 2026-11-30
+review: {status: proposed}

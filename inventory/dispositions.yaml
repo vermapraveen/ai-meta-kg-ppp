@@ -1,0 +1,25 @@
+# Manual inventory dispositions, keyed "<section>::<term>" exactly as in inventory/inventory.csv.
+#   canonical_id: maps the term to a seed/graph entity
+#   disposition: mapped | excluded | pending  (excluded needs a note explaining why)
+# Auto-mapping by label/alias runs first; entries here override it.
+
+# Seed terms whose inventory wording differs from the entity label
+"Search::lexical": {canonical_id: lexical-search, note: "seed entity"}
+"Search::semantic": {canonical_id: semantic-search, note: "seed entity"}
+"Search::hybrid": {canonical_id: hybrid-search, note: "seed entity"}
+"Search::permission-aware search": {canonical_id: permission-aware-retrieval, note: "same pattern applied to search"}
+"Retrieval::dense": {canonical_id: dense-retrieval, note: "seed entity"}
+"Retrieval::hybrid": {canonical_id: hybrid-search, note: "hybrid retrieval and hybrid search are one pattern"}
+"Query and ranking::rewriting": {canonical_id: query-rewriting, note: "seed entity"}
+"Context::provenance": {canonical_id: context-provenance, note: "seed entity"}
+"Context::permission-aware context": {canonical_id: permission-aware-retrieval, note: "context-level view of the same pattern; revisit if it diverges"}
+"Testing::metamorphic": {canonical_id: metamorphic-testing, note: "seed entity"}
+"Scenarios::hallucinations": {canonical_id: hallucination, note: "problem entity; a concrete incident would be a separate Scenario"}
+"Data and knowledge::data contracts": {canonical_id: data-contract, note: "seed entity (plural form)"}
+"Data and knowledge::ontology-based inference": {disposition: pending, note: "removed from seed (spec Phase 3); see ADR 0005"}
+
+# Auto-mappings rejected because the term names a different kind of thing than the matched entity
+"Metrics::faithfulness": {disposition: pending, note: "a metric that operationalizes groundedness; needs its own Metric entity"}
+"Testing::tool selection": {disposition: pending, note: "a test pattern (tool-selection testing), distinct from the tool-routing design pattern"}
+"Testing::determinism testing": {disposition: pending, note: "removed from seed (spec Phase 3); test pattern for the determinism quality attribute"}
+"Testing::ablation": {disposition: pending, note: "broader than context-ablation-testing (component and feature ablation); decide whether to generalize"}

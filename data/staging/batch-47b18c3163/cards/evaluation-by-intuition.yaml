@@ -1,0 +1,83 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: evaluation-by-intuition
+type: AntiPattern
+label: Evaluation by Intuition
+aliases:
+  - Intuitive Evaluation
+  - Gut‑Feel Assessment
+definition: Choosing a model or system based on a feeling of adequacy rather than collecting systematic metrics, benchmark results, or repeatable tests.
+classification_rationale: The pattern is an AntiPattern because it bypasses objective evidence, making outcomes unpredictable and hard to reproduce. A borderline alternative is a heuristic‐driven review that is still grounded in documented data; pure intuition lacks that grounding.
+domains:
+  - quality
+  - testing
+  - governance
+  - performance
+  - observability
+  - llm
+  - retrieval
+lifecycle:
+  - design
+  - validate
+  - operate
+  - optimize
+context: Teams often rush to ship a new LLM‑powered feature and rely on senior engineers’ confidence that the model behaves well, skipping systematic A/B tests, metric tracking, or reproducibility checks.
+forces:
+  - Speed of delivery versus thoroughness of evaluation
+  - Budget constraints versus need for reliable quality metrics
+when_not_to_use:
+  - Regulated domains where compliance evidence is mandatory
+  - High‑stakes decision support (e.g., medical or financial advice)
+  - When stakeholders demand traceable performance guarantees
+failure_modes:
+  - Systematic over‑estimation of model capabilities
+  - Undetected regressions after minor code changes
+  - Hidden bias or safety issues that surface in production
+worked_example: A product team launched a chatbot after the lead engineer felt the model "readily answered questions" during a quick demo. No benchmark or user study was run. Two weeks later, users reported nonsensical answers on rare queries, causing a spike in support tickets.
+counter_example: Before release, the same team defined relevance and factuality metrics, ran a blind A/B test against a baseline, and used statistical significance testing. The test revealed the new model performed worse on factuality, prompting a rollback before users were impacted.
+misconceptions:
+  - Intuition is a substitute for data when the team is experienced.
+  - A brief manual check is enough to prove model safety.
+self_test_question: If a senior engineer claims a model is ready after a 5‑minute interactive session, what objective evidence should you require before deployment?
+apparent_benefit: Fast feedback and reduced upfront effort, giving the illusion of progress.
+consequences:
+  - Erosion of stakeholder trust when failures appear later
+  - Increased cost of remediation after production incidents
+  - Difficulty reproducing results in audits or future upgrades
+symptoms:
+  - No documented metric collection plan for a new model
+  - Decisions recorded only as meeting notes with personal opinions
+  - Absence of automated regression tests for model outputs
+refactored_solution: 'Adopt a systematic evaluation pipeline: define quantitative metrics, run reproducible test suites, collect baseline data, and require statistical validation before any release decision.'
+relations:
+  conflicts_with:
+    - evidence-over-intuition
+    - measure-before-optimizing
+    - blind-llm-trust
+  alternative_to:
+    - evidence-over-intuition
+    - measure-before-optimizing
+  depends_on:
+    - accuracy
+    - reproducibility
+  contraindicated_when:
+    - citations-required
+    - global-sensemaking-questions
+    - strict-latency-budget
+prerequisites:
+  - measure-before-optimizing
+  - reproducibility
+distinguished_from:
+  - entity: evidence-over-intuition
+    criterion: Evidence over Intuition explicitly promotes data‑driven validation; Evaluation by Intuition does the opposite by ignoring such evidence.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Anti-patterns::evaluation by intuition'

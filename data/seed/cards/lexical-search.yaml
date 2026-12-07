@@ -1,0 +1,49 @@
+id: lexical-search
+type: Technique
+label: Lexical search
+aliases: [Keyword search, Term-based retrieval, Sparse retrieval (classic)]
+definition: >
+  Retrieval that scores documents by the overlap of surface terms (tokens) between query and document,
+  typically through an inverted index and a term-weighting function.
+classification_rationale: >
+  A concrete method used inside search systems; less precisely specified than an algorithm (BM25 and TF-IDF
+  are algorithms that implement it) and narrower than a pattern.
+domains: [search, retrieval]
+lifecycle: [design, implement]
+sources: [manning-2008-iir]
+context: Corpora where exact terms (identifiers, names, codes, jargon) carry most of the relevance signal.
+forces:
+  - Exact-term matching is precise and explainable but misses paraphrases.
+  - Inverted indexes are cheap, fast and mature, but tokenization and stemming choices change results.
+  - No training data is needed, but there is no notion of meaning beyond terms.
+when_not_to_use:
+  - As the only retriever when users paraphrase heavily or ask in a different language than the documents.
+failure_modes:
+  - Vocabulary mismatch - "car" does not match "automobile".
+  - Tokenizer splits identifiers (e.g. "ISO-25010") differently at index and query time.
+worked_example: >
+  A support search for error code "E1234" returns the one runbook containing that exact code, which an embedding model ranks 40th.
+counter_example: >
+  A user asks "why is my laptop so hot" and the relevant article says "thermal throttling"; lexical search finds nothing.
+misconceptions:
+  - Lexical search is obsolete since embeddings - it remains a strong zero-shot baseline on many benchmarks.
+  - Lexical means no ranking - term weighting (IDF, length normalization) is a ranking model.
+self_test_question: >
+  Give one query type where lexical search beats dense retrieval and one where it loses, and explain why in terms of what each represents.
+distinguished_from:
+  - entity: dense-retrieval
+    criterion: Lexical search matches surface terms through an inverted index; dense retrieval compares learned vector embeddings, so it can match meaning without shared words.
+assertions:
+  - id: lexical-search-degrades-accuracy-under-vocabulary-mismatch
+    predicate: mayDegrade
+    object: accuracy
+    metric: recall-at-k
+    conditions: [vocabulary-mismatch]
+    rationale: Relevant documents that share no terms with the query receive a zero score.
+    evidence:
+      - {source: manning-2008-iir, locator: "to locate: chapter on relevance feedback and query expansion", stance: supports}
+evidence_status: source-cited
+implementation_maturity: tested
+drafted_by: agent
+created: 2026-11-30
+review: {status: proposed}

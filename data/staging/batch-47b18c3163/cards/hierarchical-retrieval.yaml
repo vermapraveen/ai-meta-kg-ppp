@@ -1,0 +1,72 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: hierarchical-retrieval
+type: Technique
+label: Hierarchical Retrieval
+aliases:
+  - Hierarchical Retrieval
+  - Multi-level Retrieval
+definition: A technique that organizes the retrieval process into multiple layers of granularity or abstraction, allowing a system to first fetch broad candidate groups and then drill down to finer‑grained documents within each group.
+classification_rationale: The concept describes a procedural approach to fetching information, making it a Technique. It differs from a strategy or principle because it prescribes concrete architectural steps rather than high‑level goals.
+domains:
+  - retrieval
+  - search
+  - semantic-technologies
+  - query-and-ranking
+  - rag
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Useful when a corpus exhibits natural hierarchical structure (e.g., category → subcategory → document) or when queries benefit from coarse‑to‑fine filtering to reduce latency while preserving relevance.
+forces:
+  - accuracy vs latency
+  - granularity vs system complexity
+when_not_to_use:
+  - strict latency budget that cannot tolerate additional routing overhead
+  - corpora without any meaningful hierarchical organization
+failure_modes:
+  - excessive branching causing combinatorial explosion and timeouts
+  - over‑filtering at higher levels leading to missed relevant documents
+worked_example: A product‑support chatbot first retrieves the relevant product line (e.g., "Smartphones"), then the specific model ("Pixel 8"), and finally the exact troubleshooting article. Each step narrows the candidate set, keeping latency low while delivering precise answers.
+counter_example: Applying hierarchical retrieval to a flat news feed where articles have no category hierarchy results in unnecessary hops and poorer recall than a single‑stage dense retrieval.
+misconceptions:
+  - Hierarchical retrieval always improves accuracy—sometimes the extra hops introduce loss if the top‑level classifier is noisy.
+  - It replaces the need for query expansion—both can be combined for better coverage.
+self_test_question: When would you prefer hierarchical retrieval over a flat dense retrieval approach, and what trade‑off does it introduce?
+relations:
+  complements:
+    - metadata-filtered-retrieval
+    - semantic-layer
+  conflicts_with:
+    - least-context
+  depends_on:
+    - knowledge-graph
+    - semantic-search
+  specializes:
+    - parent-child-retrieval
+  variant_of:
+    - multi-stage-retrieval
+prerequisites:
+  - dense-retrieval
+  - semantic-search
+distinguished_from:
+  - entity: multi-stage-retrieval
+    criterion: Hierarchical retrieval explicitly groups results by abstraction level, while multi‑stage retrieval merely pipelines independent stages without a shared hierarchy.
+  - entity: parent-child-retrieval
+    criterion: Parent‑child retrieval is a specific two‑level case of hierarchical retrieval; the latter supports arbitrary depth and mixed abstraction types.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::hierarchical'
+    - 'pruned references: addresses -> accuracy, addresses -> recall-at-k'

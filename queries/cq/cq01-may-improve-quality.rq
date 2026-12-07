@@ -1,0 +1,10 @@
+# CQ01: Which entities may improve a given quality attribute, under which conditions, at what review status?
+SELECT ?id ?assertion ?status (GROUP_CONCAT(DISTINCT COALESCE(?condLabel, ""); separator=" | ") AS ?conditions)
+WHERE {
+  ?a a mkg:Assertion ; mkg:id ?assertion ; mkg:assertionPredicate mkg:mayImprove ;
+     mkg:assertionObject {{quality}} ; mkg:assertionSubject ?s ; mkg:reviewStatus ?status .
+  ?s mkg:id ?id .
+  OPTIONAL { ?a mkg:condition/skos:prefLabel ?condLabel }
+}
+GROUP BY ?id ?assertion ?status
+ORDER BY ?id

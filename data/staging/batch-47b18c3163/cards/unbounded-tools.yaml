@@ -1,0 +1,84 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: unbounded-tools
+type: AntiPattern
+label: Unbounded Tools
+aliases:
+  - Unbounded tool usage
+  - Unlimited external tool integration
+definition: Incorporating external tools or services into a system without defining explicit usage limits, quotas, or fallback mechanisms, which opens the system to unpredictable resource consumption, latency spikes, and erratic behavior.
+classification_rationale: The pattern is classified as an AntiPattern because it deliberately abandons safeguards that enforce bounded autonomy and controllability, leading to uncontrolled side‑effects. A borderline alternative is the "Tool Routing" pattern, which adds limits and routing logic.
+domains:
+  - integration
+  - agents
+  - retrieval
+  - rag
+  - llm
+  - performance
+  - governance
+  - testing
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+context: Teams often reach for off‑the‑shelf APIs or plugins to extend capability quickly. When they embed these calls without limits, the system inherits the external service's latency, cost, and availability characteristics, which may contradict internal SLAs and budget constraints.
+forces:
+  - Pressure to deliver new features fast by reusing existing tools
+  - Requirement to keep latency, cost, and security predictable
+when_not_to_use:
+  - When a strict latency budget is enforced
+  - When cost‑efficiency is a primary concern
+  - When the external tool handles sensitive or regulated data
+  - When the deployment environment has limited resources (e.g., cpu‑only inference)
+failure_modes:
+  - Resource exhaustion leading to out‑of‑memory or rate‑limit errors
+  - Cascading timeouts that degrade the end‑user experience
+  - Silent failure where the tool returns no data but the system proceeds
+  - Unexpected data leakage from uncontrolled tool output
+worked_example: A RAG chatbot calls a third‑party search API for every user query without a rate limit. During a promotional event the query volume spikes, the API throttles, and the chatbot starts returning empty results, causing a sudden drop in relevance and user satisfaction.
+counter_example: A similar chatbot uses a tool‑routing layer that caps calls to the search API at 10 per minute, backs off on throttling, and falls back to a local index when the external service is unavailable.
+misconceptions:
+  - More external tool calls automatically improve answer quality
+  - External services are always reliable and cost‑free
+  - Limited testing is sufficient because the tool is a black box
+self_test_question: What are the primary risks of integrating an external tool without defining usage limits or fallback behavior?
+apparent_benefit: Rapidly adds new capabilities without building them from scratch, giving the illusion of immediate feature completeness.
+consequences:
+  - Unpredictable latency and cost overruns
+  - Reduced system reliability and user trust
+  - Difficulty diagnosing failures due to lack of observability
+  - Potential violation of security and privacy policies
+symptoms:
+  - Intermittent timeouts despite unchanged internal code
+  - Sudden spikes in cloud bill after a new tool integration
+  - Degraded relevance scores across unrelated queries
+  - Missing data provenance for tool‑generated content
+refactored_solution: Introduce a Tool Routing component that enforces per‑tool quotas, implements exponential back‑off, logs each call for observability, and defines a deterministic fallback strategy such as a local cache or simplified retrieval path.
+relations:
+  alternative_to:
+    - tool-routing
+  conflicts_with:
+    - bounded-autonomy
+    - silent-failure
+  depends_on:
+    - interoperability
+prerequisites:
+  - interoperability
+  - tool-routing
+distinguished_from:
+  - entity: tool-routing
+    criterion: Tool Routing defines explicit limits, routing policies, and fallback mechanisms, whereas Unbounded Tools omits these safeguards, leading to uncontrolled behavior.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Anti-patterns::unbounded tools'
+    - 'pruned references: addresses -> cost-efficiency, addresses -> reliability, validated_by -> observability-by-default'

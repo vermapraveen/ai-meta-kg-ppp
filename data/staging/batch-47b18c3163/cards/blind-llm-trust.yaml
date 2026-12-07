@@ -1,0 +1,78 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: blind-llm-trust
+type: AntiPattern
+label: Blind LLM Trust
+aliases:
+  - unverified LLM output reliance
+  - LLM output blind trust
+definition: A pattern where developers or operators accept large language model responses as authoritative without any verification, leading to hidden errors, hallucinations, or bias that go unnoticed in production.
+classification_rationale: The practice fits the AntiPattern meta‑class because it systematically encourages a harmful shortcut—skipping validation—while seeming beneficial for speed. A borderline alternative would be a Risky Shortcut, but the repeated hidden failures and lack of corrective feedback place it squarely in AntiPattern.
+domains:
+  - llm
+  - governance
+  - quality
+  - testing
+  - observability
+lifecycle:
+  - design
+  - implement
+  - validate
+  - operate
+  - optimize
+context: Common in early RAG or chatbot projects where developers expose a raw LLM endpoint directly to users to accelerate delivery, trusting the model's internal knowledge without grounding or citation mechanisms.
+forces:
+  - Speed of delivery vs. reliability of answers
+  - User convenience vs. regulatory compliance
+when_not_to_use:
+  - Regulated domains where factual accuracy is legally required
+  - Applications that provide medical, legal, or financial advice
+failure_modes:
+  - Silent hallucination that appears confident
+  - Propagation of stale or biased information
+  - Undetected factual errors causing downstream decisions to fail
+worked_example: A customer‑support bot answers a pricing query with "Our premium plan costs $199 per month" based purely on LLM knowledge. The actual price was updated to $179, but the bot never checks the pricing database, leading to overcharging complaints.
+counter_example: A support bot first retrieves the latest pricing page, extracts the price, and then prompts the LLM to formulate a response. If the retrieval fails, the system falls back to a safe error message instead of guessing.
+misconceptions:
+  - LLMs are always up‑to‑date with the latest facts
+  - Adding a verification step always makes the system too slow
+self_test_question: Why can accepting LLM output without verification be more harmful than a slightly slower, retrieval‑augmented response?
+apparent_benefit: Reduces latency and development effort by removing the need for external data sources or post‑processing.
+consequences:
+  - Erosion of user trust when errors surface
+  - Potential regulatory penalties for providing inaccurate information
+  - Damage to brand reputation from repeated misinformation
+symptoms:
+  - Responses contain confident but incorrect statements
+  - No citations or source references appear in output
+  - Repeated factual inconsistencies across similar queries
+refactored_solution: 'Introduce a grounding step: retrieve relevant documents, verify extracted facts, and only then generate the final answer. Log provenance and surface citations to the user.'
+relations:
+  addresses:
+    - hallucination
+  conflicts_with:
+    - ground-before-generate
+    - evidence-over-intuition
+  alternative_to:
+    - evaluation-by-intuition
+  applicable_when:
+    - out-of-domain-zero-shot
+    - citations-required
+prerequisites:
+  - ground-before-generate
+  - evidence-over-intuition
+  - observability-by-default
+distinguished_from:
+  - entity: evaluation-by-intuition
+    criterion: Blind LLM Trust is the practice of accepting model output without any external check, whereas Evaluation by Intuition refers to judging model quality subjectively without systematic testing.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Anti-patterns::blind LLM trust'

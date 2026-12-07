@@ -1,0 +1,5 @@
+@prefix mkg: <https://ai-mkg.example.org/ontology#> .
+@prefix ent: <https://ai-mkg.example.org/id/> .
+# Inconsistent: motivates has domain Principle, so a Metric that "motivates" is inferred to be a
+# Principle, which is disjoint with Metric. rdfs:domain is an inference axiom, not a constraint.
+ent:recall a mkg:Metric ; mkg:motivates ent:accuracy .

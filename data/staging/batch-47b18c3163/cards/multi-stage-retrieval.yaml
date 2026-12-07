@@ -1,0 +1,67 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: multi-stage-retrieval
+type: Technique
+label: Multi‑Stage Retrieval
+aliases:
+  - Multi-Stage Retrieval Pipeline
+  - Staged Retrieval
+definition: A retrieval pipeline that first performs a broad, inexpensive fetch (often lexical) and then refines the candidate set with increasingly precise, higher‑cost components such as dense vectors or cross‑encoders.
+classification_rationale: It prescribes a concrete, step‑by‑step process for fetching and re‑ranking, matching the Technique meta‑class; the borderline alternative would be a Strategy like "Hybrid Search", which describes a high‑level approach rather than a staged workflow.
+domains:
+  - retrieval
+  - search
+  - rag
+  - query-and-ranking
+  - semantic-technologies
+  - performance
+lifecycle:
+  - discover
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used when a single retrieval method cannot simultaneously satisfy recall, relevance, and latency constraints, such as in enterprise Q&A or open‑domain chat systems.
+forces:
+  - Recall vs. latency – early stages favor speed, later stages favor precision.
+  - Cost vs. quality – adding expensive rerankers improves relevance but raises compute expense.
+when_not_to_use:
+  - Strict latency budget that disallows any sequential passes.
+  - CPU‑only inference where high‑cost cross‑encoders cannot run.
+  - Rare identifier queries where a single focused lookup suffices.
+failure_modes:
+  - 'Cascading latency: later stages become bottlenecks, violating SLAs.'
+  - 'Recall loss: aggressive early pruning discards relevant documents before reranking.'
+  - Over‑fitting to training data in later stages, causing poor out‑of‑domain performance.
+worked_example: 'Stage 1: BM25 lexical search returns 1,000 candidates. Stage 2: Dense retrieval re‑scores those 1,000 and keeps the top 200. Stage 3: Cross‑encoder reranking scores the 200 and selects the top 10 to feed the generator.'
+counter_example: A system that always uses a single cross‑encoder reranker on the entire corpus, incurring excessive latency without the cheap filtering benefit of earlier stages.
+misconceptions:
+  - More stages automatically increase answer quality.
+  - All stages must be different model families; duplicate techniques add no value.
+self_test_question: When would adding a second re‑ranking stage likely hurt overall system performance?
+relations:
+  depends_on:
+    - bm25
+    - dense-retrieval
+    - cross-encoder-reranking
+  complements:
+    - hybrid-search
+    - metadata-filtered-retrieval
+prerequisites:
+  - bm25
+  - dense-retrieval
+  - cross-encoder-reranking
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::multi-stage'
+    - 'dropped unresolved references: conflicts_with -> strict-latency-budget'

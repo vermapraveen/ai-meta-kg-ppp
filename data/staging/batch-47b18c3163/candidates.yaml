@@ -1,0 +1,447 @@
+candidates:
+  adaptive-retrieval:
+    definition: Dynamically adjusting the retrieval strategy based on query characteristics or feedback.
+    flags:
+    - 'inventory term: Retrieval::adaptive'
+    label: Adaptive Retrieval
+    type: Technique
+  advanced-rag:
+    definition: "A sophisticated Retrieval\u2011Augmented Generation design that incorporates multi\u2011hop retrieval,\
+      \ re\u2011ranking, grounding checks, and prompt engineering."
+    flags:
+    - 'inventory term: RAG::advanced'
+    label: Advanced RAG
+    type: Technique
+  agent-overengineering:
+    definition: Designing AI agents with excessive complexity beyond task requirements, leading to maintenance and
+      performance issues.
+    flags:
+    - 'inventory term: Anti-patterns::agent overengineering'
+    label: Agent Overengineering
+    type: AntiPattern
+  agentic-rag:
+    definition: "A Retrieval\u2011Augmented Generation system that employs autonomous agents to orchestrate retrieval,\
+      \ tool use, and generation decisions."
+    flags:
+    - 'inventory term: RAG::agentic'
+    label: Agentic RAG
+    type: Architecture
+  benchmark-overfitting:
+    definition: Tuning models to excel on specific benchmarks at the expense of generalization.
+    flags:
+    - 'inventory term: Anti-patterns::benchmark overfitting'
+    label: Benchmark Overfitting
+    type: AntiPattern
+  blind-llm-trust:
+    definition: Relying on large language model outputs without verification, causing unnoticed errors.
+    flags:
+    - 'inventory term: Anti-patterns::blind LLM trust'
+    label: Blind LLM Trust
+    type: AntiPattern
+  business-rule-boosting:
+    definition: "Adjustment of document scores based on domain\u2011specific business rules or policy constraints,\
+      \ boosting items that satisfy those rules."
+    flags:
+    - 'inventory term: Query and ranking::business rule boosting'
+    label: Business rule boosting
+    type: Technique
+  clarification:
+    definition: "Interactive step that asks the user follow\u2011up questions to resolve ambiguity before final\
+      \ ranking."
+    flags:
+    - 'inventory term: Query and ranking::clarification'
+    label: Clarification
+    type: Technique
+  completeness:
+    definition: A measure of how fully a system's output covers the required information space.
+    flags:
+    - 'inventory term: Quality::completeness'
+    label: Completeness
+    type: QualityAttribute
+  consistency:
+    definition: The degree to which a system produces uniform results under similar conditions.
+    flags:
+    - 'inventory term: Quality::consistency'
+    label: Consistency
+    type: QualityAttribute
+  controllability:
+    definition: The extent to which users can supervise, influence, and intervene in AI system behavior during operation.
+    flags:
+    - 'inventory term: Quality::controllability'
+    label: Controllability
+    type: QualityAttribute
+  corrective-retrieval:
+    definition: "A retrieval method that detects and mitigates known biases or errors in the initial result list,\
+      \ often by re\u2011ranking or augmenting documents."
+    flags:
+    - 'inventory term: Retrieval::corrective retrieval'
+    label: Corrective retrieval
+    type: Technique
+  cross-domain-retrieval:
+    definition: Fetching relevant data across distinct knowledge domains or modalities.
+    flags:
+    - 'inventory term: Retrieval::cross-domain'
+    label: "Cross\u2011Domain Retrieval"
+    type: Technique
+  defense-in-depth:
+    definition: A security strategy that layers multiple defensive mechanisms to protect a system.
+    flags:
+    - 'inventory term: Principles::defense in depth'
+    label: Defense in Depth
+    type: Principle
+  diversity-aware-retrieval:
+    definition: "A retrieval technique that deliberately promotes result\u2011set diversity to cover multiple sub\u2011\
+      topics or aspects of a user\u2019s information need."
+    flags:
+    - 'inventory term: Retrieval::diversity-aware'
+    label: "Diversity\u2011aware retrieval"
+    type: Technique
+  entity-linking-for-query-and-ranking:
+    definition: Mapping mentions in a query to canonical entities in a knowledge graph to enrich retrieval and ranking
+      signals.
+    flags:
+    - 'inventory term: Query and ranking::entity linking'
+    label: Entity linking for query and ranking
+    type: Technique
+  evaluation-by-intuition:
+    definition: Assessing AI models based on gut feeling rather than systematic metrics or testing.
+    flags:
+    - 'inventory term: Anti-patterns::evaluation by intuition'
+    label: Evaluation by Intuition
+    type: AntiPattern
+  evidence-over-intuition:
+    definition: The practice of basing design and operational choices on empirical data rather than gut feeling.
+    flags:
+    - 'inventory term: Principles::evidence over intuition'
+    label: Evidence over Intuition
+    type: Principle
+  explainability:
+    definition: The ability of a system to provide understandable reasons for its decisions or outputs.
+    flags:
+    - 'inventory term: Quality::explainability'
+    label: Explainability
+    type: QualityAttribute
+  explicit-over-implicit-context:
+    definition: Prefer providing context explicitly rather than relying on hidden or assumed information.
+    flags:
+    - 'inventory term: Principles::explicit over implicit context'
+    label: Explicit over Implicit Context
+    type: Principle
+  fail-closed:
+    definition: A safety principle where a system defaults to a secure or restricted state when a failure occurs.
+    flags:
+    - 'inventory term: Principles::fail closed'
+    label: Fail Closed
+    type: Principle
+  freshness:
+    definition: The degree to which data or information reflects the most recent state of the underlying source.
+    flags:
+    - 'inventory term: Quality::freshness'
+    label: Freshness
+    type: QualityAttribute
+  graceful-degradation:
+    definition: The practice of designing systems to maintain limited functionality when parts of the system fail
+      or are degraded.
+    flags:
+    - 'inventory term: Principles::graceful degradation'
+    label: Graceful Degradation
+    type: Principle
+  hierarchical-retrieval:
+    definition: Organizing retrieval across multiple levels of granularity or abstraction.
+    flags:
+    - 'inventory term: Retrieval::hierarchical'
+    label: Hierarchical Retrieval
+    type: Technique
+  human-accountability-for-consequential-decisions:
+    definition: A governance principle stating that humans must retain responsibility for decisions that have significant
+      impact.
+    flags:
+    - 'inventory term: Principles::human accountability for consequential decisions'
+    label: Human Accountability for Consequential Decisions
+    type: Principle
+  hyde-hypothetical-document-embedding:
+    definition: A technique that generates a hypothetical document representing the answer, embeds it, and uses
+      that embedding to retrieve supporting evidence.
+    flags:
+    - 'inventory term: Query and ranking::HyDE'
+    label: HyDE (Hypothetical Document Embedding)
+    type: Technique
+  idempotency-by-design:
+    definition: Designing operations to produce the same result regardless of how many times they are executed.
+    flags:
+    - 'inventory term: Principles::idempotency by design'
+    label: Idempotency by Design
+    type: Principle
+  infinite-loops:
+    definition: "Implementations where AI-driven processes can enter non\u2011terminating cycles, consuming resources\
+      \ indefinitely."
+    flags:
+    - 'inventory term: Anti-patterns::infinite loops'
+    label: Infinite Loops
+    type: AntiPattern
+  intent-classification-for-query-and-ranking:
+    definition: "Classification of a user\u2019s underlying intent from the query to inform downstream ranking and\
+      \ retrieval decisions."
+    flags:
+    - 'inventory term: Query and ranking::intent classification'
+    label: Intent classification for query and ranking
+    type: Technique
+  interoperability:
+    definition: The ability of AI components to exchange and make use of information across diverse platforms, tools,
+      and standards.
+    flags:
+    - 'inventory term: Quality::interoperability'
+    label: Interoperability
+    type: QualityAttribute
+  iterative-retrieval:
+    definition: Repeating retrieval cycles, each informed by previous results, to converge on better answers.
+    flags:
+    - 'inventory term: Retrieval::iterative'
+    label: Iterative Retrieval
+    type: Technique
+  learning-to-rank:
+    definition: "Machine\u2011learning based models that assign relevance scores to documents, optimizing ranking\
+      \ performance on labeled data."
+    flags:
+    - 'inventory term: Query and ranking::learning to rank'
+    label: "Learning\u2011to\u2011rank"
+    type: Technique
+  least-context:
+    definition: A design principle that encourages minimizing the amount of contextual information required for
+      a component to operate correctly.
+    flags:
+    - 'inventory term: Principles::least context'
+    label: Least Context
+    type: Principle
+  llm-everywhere:
+    definition: Deploying large language models as a default solution for all problems, disregarding suitability.
+    flags:
+    - 'inventory term: Anti-patterns::LLM everywhere'
+    label: LLM Everywhere
+    type: AntiPattern
+  metadata-filtered-retrieval:
+    definition: Using document metadata criteria to filter search results.
+    flags:
+    - 'inventory term: Retrieval::metadata-filtered'
+    label: "Metadata\u2011Filtered Retrieval"
+    type: Technique
+  modular-rag:
+    definition: "An architecture where retrieval, knowledge storage, and generation components are decoupled and\
+      \ interchangeable, enabling plug\u2011and\u2011play experimentation."
+    flags:
+    - 'inventory term: RAG::modular'
+    label: Modular RAG
+    type: Architecture
+  multi-hop-retrieval:
+    definition: Gathering information by traversing multiple linked pieces of data to answer a query.
+    flags:
+    - 'inventory term: Retrieval::multi-hop'
+    label: "Multi\u2011Hop Retrieval"
+    type: Technique
+  multi-signal-contextual-ranking:
+    definition: Ranking approach that jointly considers signals such as freshness, diversity, confidence, and contextual
+      relevance to produce a composite score.
+    flags:
+    - 'inventory term: Query and ranking::signal/context/freshness/diversity/confidence ranking'
+    label: "Multi\u2011signal contextual ranking"
+    type: Technique
+  multi-stage-retrieval:
+    definition: A pipeline where an initial broad retrieval is refined through subsequent, more precise stages.
+    flags:
+    - 'inventory term: Retrieval::multi-stage'
+    label: "Multi\u2011Stage Retrieval"
+    type: Technique
+  naive-rag:
+    definition: "A basic Retrieval\u2011Augmented Generation pipeline that performs a single retrieval step followed\
+      \ by generation without extra optimization or grounding."
+    flags:
+    - 'inventory term: RAG::naive'
+    label: "Na\xEFve RAG"
+    type: Technique
+  observability-by-default:
+    definition: "The practice of building systems with built\u2011in metrics, logging, and tracing so they are observable\
+      \ without additional effort."
+    flags:
+    - 'inventory term: Principles::observability by default'
+    label: Observability by Default
+    type: Principle
+  parent-child-retrieval:
+    definition: "Structuring documents in parent\u2011child relationships to enable scoped retrieval."
+    flags:
+    - 'inventory term: Retrieval::parent-child'
+    label: "Parent\u2011Child Retrieval"
+    type: Technique
+  premature-vectorization:
+    definition: Converting raw data into vector embeddings before sufficient validation, hindering downstream flexibility.
+    flags:
+    - 'inventory term: Anti-patterns::premature vectorization'
+    label: Premature Vectorization
+    type: AntiPattern
+  privacy:
+    definition: Protection of personal or sensitive data processed by AI systems from unwarranted exposure.
+    flags:
+    - 'inventory term: Quality::privacy'
+    label: Privacy
+    type: QualityAttribute
+  provider-independence:
+    definition: "Designing systems to avoid lock\u2011in to a specific cloud or service provider."
+    flags:
+    - 'inventory term: Principles::provider independence'
+    label: Provider Independence
+    type: Principle
+  query-decomposition:
+    definition: "Breaking a complex or multi\u2011intent query into simpler sub\u2011queries that can be processed\
+      \ independently before recombining results."
+    flags:
+    - 'inventory term: Query and ranking::decomposition'
+    label: Query decomposition
+    type: Technique
+  query-disambiguation:
+    definition: Resolving ambiguous terms or entities in a query to a single intended meaning prior to retrieval.
+    flags:
+    - 'inventory term: Query and ranking::disambiguation'
+    label: Query disambiguation
+    type: Technique
+  query-expansion:
+    definition: The process of adding semantically related terms or paraphrases to the original query to improve
+      recall and relevance.
+    flags:
+    - 'inventory term: Query and ranking::expansion'
+    label: Query expansion
+    type: Technique
+  query-routing:
+    definition: Directing a query to the most suitable retrieval or inference engine based on its characteristics,
+      such as domain or latency requirements.
+    flags:
+    - 'inventory term: Query and ranking::routing'
+    label: Query routing
+    type: Technique
+  reciprocal-rank-fusion:
+    definition: "A rank\u2011fusion algorithm that combines multiple ranked lists by summing the reciprocal of each\
+      \ document\u2019s rank, improving overall retrieval effectiveness."
+    flags:
+    - 'inventory term: Query and ranking::reciprocal rank fusion'
+    label: Reciprocal Rank Fusion
+    type: Algorithm
+  relevance:
+    definition: The extent to which system outputs are pertinent to the user's query or task.
+    flags:
+    - 'inventory term: Quality::relevance'
+    label: Relevance
+    type: QualityAttribute
+  reliability:
+    definition: The probability that a system will perform its intended functions without failure over a specified
+      period.
+    flags:
+    - 'inventory term: Quality::reliability'
+    label: Reliability
+    type: QualityAttribute
+  reproducibility:
+    definition: The degree to which an AI system yields consistent results under repeated executions with identical
+      inputs and environment.
+    flags:
+    - 'inventory term: Quality::reproducibility'
+    label: Reproducibility
+    type: QualityAttribute
+  reversibility:
+    definition: Ensuring that system actions can be undone or rolled back safely.
+    flags:
+    - 'inventory term: Principles::reversibility'
+    label: Reversibility
+    type: Principle
+  robustness:
+    definition: The ability of a system to maintain correct operation despite adverse conditions or unexpected inputs.
+    flags:
+    - 'inventory term: Quality::robustness'
+    label: Robustness
+    type: QualityAttribute
+  scalability:
+    definition: The capacity of a system to handle increasing loads by adding resources or optimizing performance.
+    flags:
+    - 'inventory term: Quality::scalability'
+    label: Scalability
+    type: QualityAttribute
+  security:
+    definition: Measures ensuring AI systems resist unauthorized access, tampering, and malicious exploitation.
+    flags:
+    - 'inventory term: Quality::security'
+    label: Security
+    type: QualityAttribute
+  self-rag:
+    definition: "A self\u2011contained RAG approach where the language model iteratively retrieves, updates its\
+      \ own internal knowledge, and generates without external retrieval services."
+    flags:
+    - 'inventory term: RAG::Self-RAG'
+    label: "Self\u2011RAG"
+    type: Technique
+  semantic-overengineering:
+    definition: Adding unnecessary semantic layers or annotations that complicate the system without clear benefit.
+    flags:
+    - 'inventory term: Anti-patterns::semantic overengineering'
+    label: Semantic Overengineering
+    type: AntiPattern
+  semantic-query-planning:
+    definition: Generating an execution plan for a query based on its semantic intent, often selecting appropriate
+      retrieval or reasoning components.
+    flags:
+    - 'inventory term: Query and ranking::semantic query planning'
+    label: Semantic query planning
+    type: Technique
+  separation-of-policy-and-mechanism:
+    definition: A design tenet that policies (what should be done) should be distinguished from mechanisms (how
+      it is done).
+    flags:
+    - 'inventory term: Principles::separation of policy and mechanism'
+    label: Separation of Policy and Mechanism
+    type: Principle
+  separation-of-retrieval-and-generation:
+    definition: "A guideline recommending that information retrieval and content generation be handled by distinct,\
+      \ loosely\u2011coupled components."
+    flags:
+    - 'inventory term: Principles::separation of retrieval and generation'
+    label: Separation of Retrieval and Generation
+    type: Principle
+  silent-failure:
+    definition: System failures that are not reported or logged, making detection difficult.
+    flags:
+    - 'inventory term: Anti-patterns::silent failure'
+    label: Silent Failure
+    type: AntiPattern
+  simplest-sufficient-solution:
+    definition: A guideline to implement the least complex solution that adequately meets the requirements.
+    flags:
+    - 'inventory term: Principles::simplest sufficient solution'
+    label: Simplest Sufficient Solution
+    type: Principle
+  single-source-of-truth-for-semantics:
+    definition: Ensuring that semantic definitions are maintained in one authoritative location to avoid inconsistencies
+      across the system.
+    flags:
+    - 'inventory term: Principles::single source of truth for semantics'
+    label: Single Source of Truth for Semantics
+    type: Principle
+  sparse-retrieval:
+    definition: "Searching using sparse term\u2011based representations such as inverted indexes rather than dense\
+      \ embeddings."
+    flags:
+    - 'inventory term: Retrieval::sparse'
+    label: Sparse Retrieval
+    type: Technique
+  temporal-retrieval:
+    definition: Incorporating time constraints or ordering to retrieve information relevant to a specific period.
+    flags:
+    - 'inventory term: Retrieval::temporal'
+    label: Temporal Retrieval
+    type: Technique
+  traceability:
+    definition: The capability to track the lineage of data and decisions throughout the system.
+    flags:
+    - 'inventory term: Quality::traceability'
+    label: Traceability
+    type: QualityAttribute
+  unbounded-tools:
+    definition: Integrating external tools without defining usage limits, risking uncontrolled behavior.
+    flags:
+    - 'inventory term: Anti-patterns::unbounded tools'
+    label: Unbounded Tools
+    type: AntiPattern

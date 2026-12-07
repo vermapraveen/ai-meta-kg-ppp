@@ -1,0 +1,80 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: semantic-overengineering
+type: AntiPattern
+label: Semantic Overengineering
+aliases:
+  - Semantic Over‑Engineering
+  - Excessive Semantic Layering
+definition: Introducing unnecessary semantic layers, annotations, or ontological mappings that increase system complexity without delivering clear improvements in relevance, correctness, or maintainability.
+classification_rationale: The pattern fits the AntiPattern meta‑class because it describes a counter‑productive practice that harms quality and performance. The borderline alternative would be a well‑designed semantic layer, but overengineering adds extra markup without a justified benefit, crossing the line into an anti‑pattern.
+domains:
+  - semantic-technologies
+  - search
+  - retrieval
+  - query-and-ranking
+  - rag
+  - data-and-knowledge
+  - quality
+  - governance
+lifecycle:
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Teams eager to showcase advanced semantic capabilities often sprinkle rich ontologies, custom RDF vocabularies, and extensive annotation pipelines throughout a retrieval system. When these additions are not tied to a concrete business need, they inflate latency, obscure debugging, and make the system brittle to schema changes.
+forces:
+  - Desire for rich, machine‑readable metadata
+  - Need for low latency and easy maintainability
+when_not_to_use:
+  - When the corpus already follows a standard ontology and extra layers add no value
+  - When strict latency budgets prohibit additional processing overhead
+  - When the team lacks expertise to maintain complex semantic mappings
+failure_modes:
+  - Increased query latency due to extra transformation steps
+  - Reduced recall because overly specific annotations filter out relevant documents
+  - Higher operational cost from maintaining custom vocabularies
+  - Silent failures when annotations become out‑of‑sync with source data
+worked_example: A news‑article search service adds a bespoke ‘event‑type’ taxonomy for every article, then rewrites every query to map user intent onto this taxonomy before retrieval. The extra mapping layer doubles indexing time and introduces frequent mismatches, causing query timeouts and missed articles.
+counter_example: A biomedical literature system adopts a vetted ontology (e.g., MeSH) to harmonize disease terms across sources, improving precision without adding unnecessary custom layers.
+misconceptions:
+  - More semantic annotations always improve relevance
+  - Complex ontologies are a substitute for good retrieval models
+self_test_question: If a system’s latency spikes after introducing a new annotation pipeline, which anti‑pattern might be responsible?
+apparent_benefit: Extra semantic layers seem to provide finer‑grained control over relevance scoring.
+consequences:
+  - Longer index build times
+  - Harder onboarding for new engineers
+  - Increased risk of schema drift
+symptoms:
+  - Query latency exceeding the P95 latency target
+  - Frequent mismatches between user queries and indexed terms
+  - Repeated changes to the annotation schema
+refactored_solution: 'Adopt the Simplest Sufficient Solution principle: keep the semantic layer minimal, reuse standard vocabularies, and only add custom annotations when a measurable gain is demonstrated.'
+relations:
+  alternative_to:
+    - simplest-sufficient-solution
+  conflicts_with:
+    - semantic-layer
+    - semantic-correctness
+  variant_of:
+    - agent-overengineering
+prerequisites:
+  - semantic-layer
+  - knowledge-graph
+distinguished_from:
+  - entity: semantic-layer
+    criterion: A purposeful Semantic Layer provides a clear abstraction aligned with business needs; Overengineering creates redundant layers without a justified purpose.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Anti-patterns::semantic overengineering'

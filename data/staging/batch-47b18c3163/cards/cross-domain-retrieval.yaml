@@ -1,0 +1,80 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: cross-domain-retrieval
+type: Technique
+label: Cross‑Domain Retrieval
+aliases:
+  - Cross‑Domain Search
+  - Multi‑Domain Retrieval
+definition: Technique for locating and returning information that resides in a different knowledge domain, data modality, or representation than the query’s original context.
+classification_rationale: It is a procedural method applied during the retrieval stage, fitting the Technique meta‑class; alternative meta‑classes such as Metric or Policy would not capture its operational nature.
+domains:
+  - retrieval
+  - semantic-technologies
+  - search
+  - rag
+  - data-and-knowledge
+  - context
+lifecycle:
+  - discover
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+context: Used when users need insights that span heterogeneous sources, for example combining scientific literature with corporate reports to answer a strategic question.
+forces:
+  - Breadth of coverage vs precision of domain‑specific relevance
+  - Latency constraints vs computational cost of cross‑modal encoding
+when_not_to_use:
+  - When the query is fully satisfied by a single, well‑curated domain
+  - When strict latency budgets prohibit heavyweight embedding alignment
+  - When only lexical matching on a homogeneous index is required
+failure_modes:
+  - Retrieving items from an unrelated domain that share surface terms
+  - Vocabulary mismatch leading to poor ranking of truly relevant cross‑domain documents
+  - Excessive latency caused by expensive modality translation steps
+  - Hallucinated relevance scores when embeddings are poorly aligned
+worked_example: A supply‑chain analyst asks, “How will rising sea levels affect warehouse locations in Southeast Asia?” The system first queries a climate‑impact database (geospatial modality) and then a logistics performance repository (tabular business reports), merges the results, and presents a ranked list of location‑risk assessments.
+counter_example: A customer looking for the price of a specific SKU in an internal catalog uses cross‑domain retrieval, which adds unnecessary overhead because the answer resides wholly within the product catalog domain.
+misconceptions:
+  - Cross‑domain retrieval is just running multiple single‑domain searches in parallel.
+  - It always improves recall regardless of the query.
+  - Lexical matching across domains is sufficient without embedding alignment.
+self_test_question: 'Which condition most strongly indicates that cross‑domain retrieval is appropriate: a) in‑domain training data, b) vocabulary mismatch, c) strict latency budget?'
+relations:
+  alternative_to:
+    - dense-retrieval
+  applicable_when:
+    - out-of-domain-zero-shot
+    - vocabulary-mismatch
+  contraindicated_when:
+    - strict-latency-budget
+    - cpu-only-inference
+  depends_on:
+    - knowledge-graph
+    - semantic-layer
+  requires:
+    - metadata-filtered-retrieval
+prerequisites:
+  - semantic-search
+  - dense-retrieval
+  - hybrid-search
+distinguished_from:
+  - entity: dense-retrieval
+    criterion: Dense retrieval assumes a homogeneous vector space; cross‑domain retrieval must align heterogeneous embeddings across different modalities or domains.
+  - entity: hybrid-search
+    criterion: Hybrid search mixes lexical and dense signals within a single domain, whereas cross‑domain retrieval explicitly bridges distinct knowledge domains or data formats.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Retrieval::cross-domain'
+    - 'pruned references: addresses -> semantic-search'

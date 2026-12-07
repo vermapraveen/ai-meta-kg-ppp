@@ -1,0 +1,78 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: freshness
+type: QualityAttribute
+label: Freshness
+aliases:
+  - Data Freshness
+  - Recency
+definition: The degree to which data or information reflects the most recent state of its underlying source, measured by how close the timestamp of the retrieved content is to the current time.
+classification_rationale: Freshness is a classic Quality Attribute because it describes a non‑functional property of the system’s output. It is distinct from accuracy (correctness) and completeness (coverage), though it can interact with them; the borderline alternative would be treating it as a performance metric, but its primary concern is data timeliness rather than speed.
+domains:
+  - quality
+  - retrieval
+  - rag
+  - data-and-knowledge
+  - semantic-technologies
+  - observability
+lifecycle:
+  - discover
+  - design
+  - implement
+  - validate
+  - deploy
+  - operate
+  - optimize
+  - research
+context: Freshness matters whenever a system draws on external data that evolves over time, such as news feeds, inventory levels, or user profiles.
+forces:
+  - Need for up‑to‑date information to support correct decisions
+  - Pressure to keep latency low and avoid expensive real‑time fetches
+when_not_to_use:
+  - The source data changes rarely or never (e.g., historical archives)
+  - Strict latency budgets make fresh fetches infeasible
+  - Legal or compliance rules require using only vetted snapshots
+failure_modes:
+  - Serving stale documents because cache expiration is set too long
+  - Excessive real‑time fetching increasing latency and cost
+  - Mismatched timestamps from heterogeneous sources causing inconsistent freshness judgments
+worked_example: An e‑commerce chatbot answers the question "What is the price of product X right now?". The system must retrieve the latest price from the inventory service, discard any cached price older than a few minutes, and present that value, otherwise the answer will be misleading.
+counter_example: A research analyst asks for "Trends in climate data from 1990‑2000". Here, older data is required; prioritizing freshness would unnecessarily filter out the needed historical records.
+misconceptions:
+  - Freshness is the same as accuracy – a recent record can still be wrong.
+  - Higher freshness always improves relevance – an outdated but highly relevant document may be preferred in some contexts.
+  - Caching always harms freshness – smart cache invalidation can preserve freshness while reducing latency.
+self_test_question: If a RAG system provides answers about today's stock market prices, which quality attribute must be ensured and why?
+relations:
+  conflicts_with:
+    - stale-context
+  requires:
+    - data-contract
+  complements:
+    - relevance
+    - accuracy
+  alternative_to:
+    - stale-context
+  applicable_when:
+    - frequently-changing-corpus
+  contraindicated_when:
+    - strict-latency-budget
+prerequisites:
+  - data-contract
+  - metadata-filtered-retrieval
+  - temporal-retrieval
+distinguished_from:
+  - entity: stale-context
+    criterion: Freshness measures how up‑to‑date the retrieved information is, whereas stale‑context denotes the presence of outdated information in the retrieval pipeline.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Quality::freshness'
+    - 'pruned references: addresses -> temporal-retrieval'

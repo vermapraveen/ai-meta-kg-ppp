@@ -1,0 +1,43 @@
+# Phase 3 seed manifest: exactly the 40 entries of spec §4 Phase 3, in spec order. `slice: true` marks the Phase 2 slice.
+# tests/unit/test_seed.py checks that the compiled seed graph contains exactly these ids with these types.
+seed:
+  - {n: 1, id: ground-before-generate, type: Principle}
+  - {n: 2, id: least-privilege, type: Principle}
+  - {n: 3, id: bounded-autonomy, type: Principle}
+  - {n: 4, id: measure-before-optimizing, type: Principle, slice: true}
+  - {n: 5, id: accuracy, type: QualityAttribute, slice: true}
+  - {n: 6, id: latency, type: QualityAttribute, slice: true}
+  - {n: 7, id: determinism, type: QualityAttribute}
+  - {n: 8, id: groundedness, type: QualityAttribute}
+  - {n: 9, id: cost-efficiency, type: QualityAttribute}
+  - {n: 10, id: semantic-correctness, type: QualityAttribute}
+  - {n: 11, id: hallucination, type: Problem}
+  - {n: 12, id: ambiguous-business-terminology, type: Problem}
+  - {n: 13, id: stale-context, type: Problem, borderline: AntiPattern}
+  - {n: 14, id: context-stuffing, type: AntiPattern, borderline: Problem}
+  - {n: 15, id: lexical-search, type: Technique, slice: true}
+  - {n: 16, id: semantic-search, type: Technique}
+  - {n: 17, id: hybrid-search, type: DesignPattern, slice: true}
+  - {n: 18, id: dense-retrieval, type: Technique, slice: true}
+  - {n: 19, id: bm25, type: Algorithm, slice: true}
+  - {n: 20, id: cross-encoder-reranking, type: Technique, slice: true}
+  - {n: 21, id: query-rewriting, type: Technique}
+  - {n: 22, id: permission-aware-retrieval, type: DesignPattern}
+  - {n: 23, id: semantic-caching, type: DesignPattern}
+  - {n: 24, id: context-compression, type: Technique}
+  - {n: 25, id: context-provenance, type: DesignPattern, borderline: Practice}
+  - {n: 26, id: structured-output, type: Technique}
+  - {n: 27, id: rag, type: Architecture, borderline: DesignPattern}
+  - {n: 28, id: graphrag, type: Architecture, borderline: DesignPattern}
+  - {n: 29, id: semantic-layer, type: Architecture, borderline: Technology}
+  - {n: 30, id: knowledge-graph, type: Concept, borderline: Architecture}
+  - {n: 31, id: owl, type: Standard}
+  - {n: 32, id: shacl, type: Standard}
+  - {n: 33, id: data-contract, type: Practice, borderline: Standard}
+  - {n: 34, id: plan-and-execute, type: DesignPattern}
+  - {n: 35, id: tool-routing, type: DesignPattern}
+  - {n: 36, id: rag-chatbot, type: ApplicationType}
+  - {n: 37, id: recall-at-k, type: Metric, slice: true}
+  - {n: 38, id: p95-latency, type: Metric, slice: true}
+  - {n: 39, id: metamorphic-testing, type: TestPattern}
+  - {n: 40, id: context-ablation-testing, type: TestPattern}

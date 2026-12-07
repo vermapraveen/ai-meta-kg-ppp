@@ -1,0 +1,74 @@
+# Staged by batch-47b18c3163 (agent draft, review: proposed). Promote with `aimkg promote batch-47b18c3163 --by <you>`.
+id: premature-vectorization
+type: AntiPattern
+label: Premature Vectorization
+aliases:
+  - early embedding
+  - over‑eager vectorization
+definition: Transforming raw textual or multimodal data into dense vector embeddings before the data has been cleaned, validated, and before the downstream retrieval or generation tasks have been definitively chosen, which locks the pipeline into a specific similarity metric and limits flexibility.
+classification_rationale: It fits the AntiPattern meta‑class because it describes a counter‑productive habit that harms system adaptability and quality; the borderline alternative would be an aggressive performance‑first optimization, but that is a strategy, not a habit.
+domains:
+  - data-and-knowledge
+  - semantic-technologies
+  - retrieval
+  - rag
+  - quality
+  - performance
+lifecycle:
+  - design
+  - implement
+  - validate
+context: Often arises in projects that rush to prototype a vector search layer before the corpus, schema, and query intent are stable.
+forces:
+  - speed‑to‑market pressure to show a working similarity search
+  - desire for early performance numbers from dense retrieval
+when_not_to_use:
+  - when the underlying corpus changes daily or weekly
+  - when you need to support both lexical and semantic search modes
+  - when downstream tasks include exact matching, filtering, or rule‑based boosting
+failure_modes:
+  - inflexible pipeline that cannot switch to lexical retrieval
+  - embeddings become stale as the corpus evolves
+  - loss of interpretability because raw text is never examined
+worked_example: A team indexes a product catalogue by directly feeding raw titles into a sentence‑transformer and stores only the embeddings. A month later the catalogue adds new fields and taxonomy changes, but the embedding pipeline is not re‑run; search relevance drops because the vectors no longer reflect the updated semantics.
+counter_example: A project first validates data quality, defines a taxonomy, and runs A/B tests comparing lexical BM25 versus dense retrieval before committing to any embedding step. This allows them to keep the option of swapping retrieval strategies later.
+misconceptions:
+  - Embedding early always yields faster downstream development
+  - Dense vectors are a universal replacement for all retrieval techniques
+self_test_question: What are two practical signs that you have applied premature vectorization in a retrieval pipeline?
+apparent_benefit: Provides an immediate impression of modern AI‑powered search capability and enables early latency benchmarks.
+consequences:
+  - Increased operational cost due to frequent re‑embedding
+  - Reduced ability to incorporate new business rules
+  - Higher risk of silent relevance degradation
+symptoms:
+  - Search relevance deteriorates after a small corpus update
+  - Team spends disproportionate time recomputing embeddings
+  - Feature requests for keyword filters are blocked by the vector‑only index
+refactored_solution: 'Adopt a staged pipeline: first cleanse and validate data, then run a lightweight lexical baseline, experiment with embeddings as an optional augmentation, and only cement the vector layer after evidence of superior recall/precision for the target queries.'
+relations:
+  conflicts_with:
+    - dense-retrieval
+  requires:
+    - data-contract
+  alternative_to:
+    - semantic-overengineering
+prerequisites:
+  - data-contract
+  - semantic-layer
+distinguished_from:
+  - entity: semantic-overengineering
+    criterion: Premature Vectorization locks the data representation too early, whereas Semantic Overengineering adds unnecessary complexity after a stable representation is already in place.
+sources: []
+evidence_status: unsupported
+implementation_maturity: discovered
+drafted_by: agent
+created: '2026-12-01'
+review:
+  status: proposed
+provenance:
+  run: batch-47b18c3163
+  sources: []
+  flags:
+    - 'inventory term: Anti-patterns::premature vectorization'
+    - 'pruned references: addresses -> robustness'
